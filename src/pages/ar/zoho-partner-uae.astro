@@ -1,0 +1,57 @@
+---
+import BaseAr from '@/layouts/BaseAr.astro';
+import PageHeadAr from '@/components/PageHeadAr.astro';
+import Faq from '@/components/Faq.astro';
+import CtaBandAr from '@/components/CtaBandAr.astro';
+import Icon from '@/components/Icon.astro';
+import { UAE_PAGE as P, UI } from '@/lib/ar';
+import { CLAIMS, SITE, abs } from '@/lib/site';
+import { pageGraph } from '@/lib/page';
+import { serviceNode } from '@/lib/schema';
+
+const jsonLd = pageGraph({
+  path: '/ar/zoho-partner-uae/',
+  title: P.title,
+  description: P.description,
+  lang: 'ar',
+  crumbs: [{ name: 'Zoho في الإمارات', path: '/ar/zoho-partner-uae/' }],
+  faq: P.faq.map((f) => ({ q: f.q, a: f.a })),
+  extra: [serviceNode({ url: abs('/ar/zoho-partner-uae/'), name: 'Zoho consulting and implementation in the UAE', description: P.description, serviceType: 'Zoho consulting and implementation' })],
+});
+---
+<BaseAr title={P.title} description={P.description} path="/ar/zoho-partner-uae/" jsonLd={jsonLd}>
+  <PageHeadAr title={P.h1} answer={P.answer} eyebrow="جاهزون لضريبة القيمة المضافة والفوترة الإلكترونية في الإمارات" crumbs={[{ name: UI.home, href: '/ar/' }, { name: P.h1 }]} />
+  <section class="section">
+    <div class="container layout-2">
+      <div class="prose">
+        <h2 id="what-we-do">{P.doTitle}</h2>
+        <ul>{P.doItems.map((i) => <li>{i}</li>)}</ul>
+        <h2 id="phases">{P.timelineTitle}</h2>
+        <p>{P.timelineIntro}</p>
+        <table tabindex="0" aria-labelledby="phases">
+          <thead><tr>{P.timelineHead.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+          <tbody>{P.timeline.map((r) => <tr><td>{r[0]}</td><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody>
+        </table>
+        <p>{P.timelineNote} <a href="/blogs/uae-e-invoicing-zoho-books-cfo-guide-2027/" hreflang="en">{P.timelineLink}</a></p>
+        <h2 id="data-location">{P.dataTitle}</h2>
+        <p>{P.dataText} (<a href="https://www.manageengine.com/news/zohocorporation-opens-datacentres-in-uae.html" rel="noopener" target="_blank" hreflang="en">Zoho Corporation</a>)</p>
+        <h2 id="dubai-address">{P.addressTitle}</h2>
+        <p class="addr"><Icon name="pin" size={18} /> <address dir="ltr" lang="en" style="text-align: start">{SITE.addressLines.map((l, i) => <>{i > 0 && <br />}{l}</>)}</address></p>
+        <p>{P.addressNote} <a href={SITE.bookingUrl} rel="noopener">{UI.book}</a> · <a href={SITE.whatsapp.url} rel="noopener" target="_blank">واتساب <span class="ltr">{SITE.phone.display}</span></a></p>
+        <h2 id="partner-status">{P.statusTitle}</h2>
+        <p dir="ltr" style="text-align: start">{CLAIMS.c1} · {CLAIMS.c2}</p>
+        <p><a href="/ar/about/#partner-status">ماذا تعني كل صفة لكم</a></p>
+        <Faq items={[...P.faq]} heading="أسئلة شائعة" />
+      </div>
+      <aside class="aside">
+        <div class="card">
+          <h3 id="talk">{P.asideTitle}</h3>
+          <p>{P.asideText}</p>
+          <a class="btn btn-primary" href={SITE.bookingUrl} rel="noopener" data-cta="uae-book">{UI.book}</a>
+          <p class="aside-alt">{P.asideAlt} <a href="/ar/contact/">{P.asideLink}</a>.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <section class="section" style="padding-top: 0"><div class="container"><CtaBandAr /></div></section>
+</BaseAr>

@@ -1,0 +1,70 @@
+---
+import '../styles/gulf.css';
+import { FINDER, NAV, SITE, otherLanguagePath } from '@/lib/site';
+import Icon from './Icon.astro';
+interface Props {
+  path: string;
+}
+const { path } = Astro.props;
+const arHref = otherLanguagePath(path);
+const current = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<header class="site-header" data-pagefind-ignore>
+  <div class="container header-row">
+    <a class="brand" href="/" aria-label={`${SITE.name}, home`}>
+      <img src="/brand/straits-mark.png" width="48" height="38" alt="" />
+      <span class="brand-name">{SITE.name}</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul class="nav-list">
+        {NAV.map((item, i) => (
+          <li class="nav-item">
+            {item.children ? (
+              <>
+                <button class="nav-btn" type="button" aria-expanded="false" aria-controls={`dd-${i}`} data-dropdown>
+                  {item.label}
+                  <Icon name="chevron" size={16} />
+                </button>
+                <ul class="dropdown" id={`dd-${i}`} hidden>
+                  {item.children.map((c) => (
+                    <li>
+                      <a href={c.href}>
+                        {c.label}
+                        {c.text && <small>{c.text}</small>}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <a class="nav-link" href={item.href} aria-current={current(item.href) ? 'page' : undefined}>{item.label}</a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <a class="lang-switch" href={arHref} hreflang="ar" lang="ar" data-cta="lang-ar" aria-label="عرض هذه الصفحة بالعربية (Arabic)">العربية</a>
+    <a class="header-phone" href={SITE.whatsapp.url} rel="noopener" target="_blank" aria-label={`WhatsApp ${SITE.phone.display}`}><Icon name="whatsapp" size={18} /><span class="hp-text">{SITE.phone.display}</span></a>
+    <a class="btn btn-primary header-cta" href={SITE.bookingUrl} rel="noopener" data-cta="header-book">Book a Consultation</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu" data-menu>
+      <Icon name="menu" size={26} />
+    </button>
+  </div>
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    {NAV.map((item) =>
+      item.children ? (
+        <details>
+          <summary>{item.label}</summary>
+          {item.children.map((c) => <a href={c.href}>{c.label}</a>)}
+        </details>
+      ) : (
+        <a href={item.href}>{item.label}</a>
+      ),
+    )}
+    <a href="/contact/">Contact</a>
+    <a href={arHref} hreflang="ar" lang="ar">العربية</a>
+    <a class="btn btn-primary" href={SITE.bookingUrl} rel="noopener" data-cta="menu-book">Book a Consultation</a>
+    <a href={FINDER.href}>{FINDER.label}</a>
+    <a class="btn btn-wa" href={SITE.whatsapp.url} rel="noopener" target="_blank">WhatsApp {SITE.phone.display}</a>
+  </div>
+</header>

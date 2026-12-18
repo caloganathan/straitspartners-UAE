@@ -1,0 +1,46 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import AppIcon from '@/components/AppIcon.astro';
+import Faq from '@/components/Faq.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { pageGraph } from '@/lib/page';
+
+const title = 'Zoho Products We Implement and Support | Straits Partners';
+const description = 'The Zoho applications Straits Partners implements and supports: CRM, Books, Inventory, Expense, People, Recruit, SalesIQ, Creator and Zoho One.';
+const answer = 'Straits Partners implements and supports nine Zoho applications, grouped by the job they do: Zoho CRM and SalesIQ to sell and engage, Books, Inventory and Expense for finance and operations, People and Recruit for HR, and Zoho One and Creator as platforms. Each page explains what Zoho states about the product and what we configure.';
+const products = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
+const groups = ['Sell and engage', 'Finance and operations', 'People', 'Platform'] as const;
+const faq = [
+  { q: 'How do I choose which Zoho application to start with?', a: 'Start with the process that costs you most time or money today, often sales follow-up or invoicing. We help you pick the first application and plan how later ones share its data.' },
+  { q: 'Do I have to buy Zoho through you?', a: 'You can buy licences directly from Zoho or through our partner links. We quote our implementation and maintenance separately from the licence, so you can compare.' },
+  { q: 'Are the product facts on these pages from Zoho?', a: 'Yes. Each product page lists its sources and the date we last checked them. Features and editions change, so confirm current details with Zoho or with us.' },
+  { q: 'Which products suit a small business?', a: 'Zoho CRM, Zoho Books and Zoho Inventory are common starting points. Zoho One suits businesses that want most departments on one platform. We advise after a short scoping call.' },
+];
+const jsonLd = pageGraph({ path: '/zoho-products/', title, description, crumbs: [{ name: 'Zoho products', path: '/zoho-products/' }], faq, type: 'CollectionPage', itemList: groups.flatMap((g) => products.filter((p) => p.data.category === g)).map((p) => ({ name: p.data.title, path: `/zoho-products/${p.id}/` })) });
+---
+<Base title={title} description={description} path="/zoho-products/" jsonLd={jsonLd}>
+  <PageHead title="Zoho products we implement and support" answer={answer} crumbs={[{ name: 'Home', href: '/' }, { name: 'Zoho products' }]} />
+  <section class="section">
+    <div class="container">
+      {groups.map((g) => (
+        <div style="margin-bottom: 2.5rem">
+          <h2 id={g.toLowerCase().replace(/[^a-z0-9]+/g, "-")}>{g}</h2>
+          <div class="grid grid-3">
+            {products.filter((p) => p.data.category === g).map((p) => (
+              <a class="card" href={`/zoho-products/${p.id}/`}>
+                <AppIcon product={p.id} />
+                <h3>{p.data.title}</h3>
+                <p>{p.data.description}</p>
+                <span class="more">View {p.data.title}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+      <div class="prose" style="margin-top: 1rem"><Faq items={faq} /></div>
+    </div>
+  </section>
+  <section class="section" style="padding-top: 0"><div class="container"><CtaBand /></div></section>
+</Base>

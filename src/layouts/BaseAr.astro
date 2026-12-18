@@ -1,0 +1,105 @@
+---
+/**
+ * Arabic page shell (right-to-left). Mirrors layouts/Base.astro: same head metadata, analytics and scripts,
+ * with lang="ar" dir="rtl", Arabic UI strings, hreflang pairs and the RTL stylesheet loaded last.
+ */
+import '../styles/global.css';
+import '../styles/ai.css';
+import '../styles/brand-motion.css';
+import '../styles/orbit.css';
+import '../styles/gcc.css';
+import '../styles/hero-map.css';
+import '../styles/gulf.css';
+import '../styles/rtl.css';
+import { SITE, abs, alternatesFor } from '@/lib/site';
+import { UI } from '@/lib/ar';
+import HeaderAr from '@/components/HeaderAr.astro';
+import FooterAr from '@/components/FooterAr.astro';
+import Icon from '@/components/Icon.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Path of this page with trailing slash, e.g. /ar/services/ */
+  path: string;
+  noindex?: boolean;
+  jsonLd?: string;
+  hasForm?: boolean;
+}
+const { title, description, path, noindex = false, jsonLd, hasForm = false } = Astro.props;
+const canonical = abs(path);
+const alternates = alternatesFor(path);
+const og = abs('/og/index.png');
+const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
+const gaId = (import.meta.env.PUBLIC_GA_ID ?? '').trim();
+const gscVerification = (import.meta.env.PUBLIC_GSC_VERIFICATION ?? '').trim();
+const bingVerification = (import.meta.env.PUBLIC_BING_VERIFICATION ?? '').trim();
+---
+<!doctype html>
+<html lang="ar" dir="rtl" data-turnstile={turnstileKey} data-ga={gaId || undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {!noindex && alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="ar_AE" />
+    <meta property="og:locale:alternate" content="en_AE" />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={og} />
+    <meta name="theme-color" content="#0b2447" />
+    {gscVerification && <meta name="google-site-verification" content={gscVerification} />}
+    {bingVerification && <meta name="msvalidate.01" content={bingVerification} />}
+    {gaId && <link rel="preconnect" href="https://www.googletagmanager.com" />}
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} insights (English)`} href="/blogs/feed.xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/ibm-plex-sans-arabic-arabic-400.woff2" crossorigin />
+    {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{UI.skip}</a>
+    <HeaderAr path={path} />
+    <main id="main" data-pagefind-body>
+      <slot />
+    </main>
+    <FooterAr />
+    <nav class="mobile-cta" aria-label={UI.quickContact} data-pagefind-ignore>
+      <a class="btn btn-primary" href={SITE.bookingUrl} rel="noopener" data-cta="sticky-book">{UI.book}</a>
+      <a class="mobile-cta-icon" href={SITE.whatsapp.url} rel="noopener" target="_blank" aria-label={`WhatsApp ${SITE.phone.display}`} data-cta="sticky-whatsapp"><Icon name="whatsapp" size={20} /><span>واتساب</span></a>
+      <a class="mobile-cta-icon" href="/ar/contact/" aria-label={UI.contact} data-cta="sticky-form"><Icon name="mail" size={20} /><span>{UI.formLabel}</span></a>
+    </nav>
+    <aside class="wa-float-region" aria-label="WhatsApp">
+      <a class="wa-float" href={`${SITE.whatsapp.url}?text=${encodeURIComponent(UI.whatsappHello)}`} rel="noopener" target="_blank" aria-label={`واتساب ${SITE.phone.display}`} data-pagefind-ignore>
+        <Icon name="whatsapp" size={28} />
+      </a>
+    </aside>
+    {gaId && (
+      <div class="consent-banner" id="consent" role="region" aria-label="الموافقة على التحليلات" hidden data-pagefind-ignore>
+        <p>نستخدم Google Analytics لفهم الصفحات التي تفيد الزوار. لا نستخدم ملفات تعريف الارتباط الإعلانية. <a href="/privacy-policy/">سياسة الخصوصية (بالإنجليزية)</a></p>
+        <div class="consent-actions">
+          <button type="button" class="btn btn-primary" data-consent="granted">قبول التحليلات</button>
+          <button type="button" class="btn btn-ghost" data-consent="denied">رفض</button>
+        </div>
+      </div>
+    )}
+    <script src="../scripts/nav.ts"></script>
+    <script src="../scripts/attribution.ts"></script>
+    <script src="../scripts/analytics.ts"></script>
+    {hasForm && <script src="../scripts/forms.ts"></script>}
+  </body>
+</html>

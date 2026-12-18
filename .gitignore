@@ -1,0 +1,25 @@
+# build output and caches
+dist/
+.astro/
+.wrangler/
+node_modules
+playwright-report/
+test-results/
+.lighthouseci/
+# secrets and local config
+.env
+.env.*
+!.env.example
+.dev.vars
+# never commit data dumps or archives (they contain personal data)
+*.sql
+*.sql.gz
+# ...except the Worker's own schema migrations
+!worker/migrations/*.sql
+*.tar.gz
+*.zip
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+

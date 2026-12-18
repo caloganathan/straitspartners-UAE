@@ -1,0 +1,72 @@
+---
+import AppIcon from '@/components/AppIcon.astro';
+import Icon from '@/components/Icon.astro';
+import { SITE } from '@/lib/site';
+import GccArch from '@/components/GccArch.astro';
+import { GCC_PHASES, GCC_COMPARE, GCC_MAIL } from '@/lib/gcc';
+
+/** Home page "point of view" on the two-vendor GCC stack, laid out like a consulting report: executive summary, then numbered exhibits. */
+const waText = encodeURIComponent('Hello Straits Partners, I would like a quick connect about the tech stack for our GCC in India.');
+---
+<section class="section gcc" id="gcc" aria-labelledby="gcc-title">
+  <div class="gcc-bg" aria-hidden="true"><span class="gcc-glow g1"></span><span class="gcc-glow g2"></span><span class="gcc-grid"></span></div>
+  <div class="container">
+    <header class="gcc-head reveal">
+      <p class="gcc-kicker"><span class="gcc-rule"></span> Point of view · Global Capability Centres in India</p>
+      <h2 id="gcc-title">Your complete tech stack for a GCC in India, <span class="grad">to start and scale economically</span></h2>
+      <p class="gcc-lead">End to end on a single business operating system, with no patchwork of vendors. As far as technology is concerned, you need only two: <strong>Zoho</strong> for the software and <strong>Straits Partners</strong> to design, implement and run it.</p>
+    </header>
+
+    <div class="gcc-takeaways">
+      <div class="gcc-take reveal"><span class="gcc-num">2</span><p><strong>vendors, not one per function.</strong> One software platform and one accountable implementation partner.</p></div>
+      <div class="gcc-take reveal"><span class="gcc-num">1</span><p><strong>operating system.</strong> Workplace, front office, finance, people and analytics on Zoho, under one sign-in.</p></div>
+      <div class="gcc-take reveal"><span class="gcc-num">8</span><p><strong>apps and Zia to start.</strong> Workplace, CRM, Books, Desk, Projects, People, Payroll and Analytics, with Zia for MIS.</p></div>
+    </div>
+
+    <GccArch />
+
+    <div class="gcc-two">
+      <figure class="gcc-exhibit reveal" aria-labelledby="gcc-ex2">
+        <figcaption id="gcc-ex2"><span class="gcc-exno">Exhibit 2</span> What changes when you consolidate</figcaption>
+        <div class="gcc-table-wrap">
+          <table class="gcc-table">
+            <thead><tr><th scope="col">Dimension</th><th scope="col">Typical multi-vendor setup</th><th scope="col" class="gcc-us">Zoho + Straits Partners</th></tr></thead>
+            <tbody>
+              {GCC_COMPARE.map((r) => (
+                <tr><th scope="row">{r[0]}</th><td>{r[1]}</td><td class="gcc-us"><Icon name="check" size={16} /> {r[2]}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </figure>
+
+      <figure class="gcc-exhibit reveal" aria-labelledby="gcc-ex3">
+        <figcaption id="gcc-ex3"><span class="gcc-exno">Exhibit 3</span> Start lean, then scale in three moves</figcaption>
+        <ol class="gcc-phases">
+          {GCC_PHASES.map((p, i) => (
+            <li style={`--i:${i}`}>
+              <span class="gcc-phase-step">{p.step}</span>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+              <div class="gcc-phase-apps">{p.apps.map((a) => <AppIcon product={a} size={26} />)}</div>
+            </li>
+          ))}
+        </ol>
+        <p class="gcc-source">Indicative sequence. Scope and timing are agreed after a scoping call. Licences are billed by Zoho; taxes extra.</p>
+      </figure>
+    </div>
+
+    <div class="gcc-cta reveal">
+      <div>
+        <p class="gcc-kicker"><span class="gcc-rule"></span> Your next Indian business journey</p>
+        <h3 id="gcc-quick-connect">Let's have a quick connect and see how best we can collaborate.</h3>
+        <p>Tell us where your GCC is today, from first hires to a running centre. We come back with a stack and a sequence, not a sales script.</p>
+      </div>
+      <div class="gcc-cta-actions">
+        <a class="btn btn-primary" href={GCC_MAIL}><Icon name="mail" size={18} /> {SITE.email}</a>
+        <a class="btn btn-wa" href={`${SITE.whatsapp.url}?text=${waText}`} rel="noopener" target="_blank" aria-label={`WhatsApp ${SITE.phone.display}`}><Icon name="whatsapp" size={18} /> {SITE.phone.display}</a>
+        <p class="gcc-cta-links"><a href="/services/gcc-tech-stack/">GCC tech stack service</a> · <a href="/blogs/gcc-india-tech-stack-on-zoho/">Read the full article</a></p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,22 @@
+---
+/**
+ * Visible byline and "Last reviewed" date for articles, service and product pages (SEO handover v2, AEO-03).
+ * Bound to JSON-LD: WebPage.lastReviewed / reviewedBy (src/lib/schema.ts) use the same date and the Organization.
+ * The byline is organisational by owner decision (docs/REVIEW.md A4): no named reviewer until the owner supplies one
+ * and lifts A4. The link goes to the About page, which is the team's profile.
+ */
+import { SITE } from '@/lib/site';
+import { fmtDate, fmtShortDate, isoDate } from '@/lib/page';
+interface Props {
+  dateReviewed: Date;
+  datePublished?: Date;
+  dateUpdated?: Date;
+}
+const { dateReviewed, datePublished, dateUpdated } = Astro.props;
+---
+<p class="meta review-line" data-review-line>
+  <span>By the <a href="/about/">{SITE.name} team</a></span>
+  {datePublished && <span>Published <time datetime={isoDate(datePublished)}>{fmtDate(datePublished)}</time></span>}
+  {dateUpdated && <span>Updated <time datetime={isoDate(dateUpdated)}>{fmtDate(dateUpdated)}</time></span>}
+  <span data-last-reviewed>Last reviewed: <time datetime={isoDate(dateReviewed)}>{fmtShortDate(dateReviewed)}</time></span>
+</p>

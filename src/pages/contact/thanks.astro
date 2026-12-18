@@ -1,0 +1,14 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import { SITE } from '@/lib/site';
+---
+<Base title="Thank you | Straits Partners" description="Your message to Straits Partners has been received. We will reply by email to arrange a scoping call." path="/contact/thanks/" noindex>
+  <PageHead title="Thank you" answer="We have received your message. We will reply by email to arrange a scoping call." crumbs={[{ name: 'Home', href: '/' }, { name: 'Contact', href: '/contact/' }, { name: 'Thank you' }]} />
+  <section class="section">
+    <div class="container prose">
+      <p>If you have not heard from us yet, message us on <a href={SITE.whatsapp.url} rel="noopener" target="_blank">WhatsApp {SITE.phone.display}</a>.</p>
+      <p><a class="btn btn-outline" href="/blogs/">Read our insights while you wait</a></p>
+    </div>
+  </section>
+</Base>

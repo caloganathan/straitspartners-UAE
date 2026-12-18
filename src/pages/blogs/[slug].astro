@@ -1,0 +1,73 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import Faq from '@/components/Faq.astro';
+import Sources from '@/components/Sources.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import ReviewLine from '@/components/ReviewLine.astro';
+import { abs, SITE } from '@/lib/site';
+import { pageGraph } from '@/lib/page';
+import { articleNode } from '@/lib/schema';
+
+export async function getStaticPaths() {
+  const all = await getCollection('articles');
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const path = `/blogs/${entry.id}/`;
+const product = d.product ? await getEntry('products', d.product) : undefined;
+const related = (await getCollection('articles')).filter((a) => a.id !== entry.id).sort((a, b) => b.data.date.getTime() - a.data.date.getTime()).slice(0, 3);
+const coverName = d.cover ?? entry.id;
+const cover = abs(`/images/blog/${coverName}.webp`);
+const jsonLd = pageGraph({
+  path,
+  title: d.seoTitle,
+  description: d.description,
+  crumbs: [{ name: 'Insights', path: '/blogs/' }, { name: d.title, path }],
+  faq: d.faq,
+  datePublished: d.date,
+  dateModified: d.updated,
+  lastReviewed: d.dateReviewed,
+  image: cover,
+  extra: [articleNode({ url: abs(path), headline: d.title, description: d.description, datePublished: d.date, dateModified: d.updated, image: cover, keywords: d.tags })],
+});
+---
+<Base title={d.seoTitle} description={d.description} path={path} jsonLd={jsonLd} ogType="article" datePublished={d.date} dateModified={d.updated}>
+  <PageHead title={d.title} answer={d.answer} keyFacts={d.keyFacts} eyebrow="Insight" crumbs={[{ name: 'Home', href: '/' }, { name: 'Insights', href: '/blogs/' }, { name: d.title }]}>
+    <ReviewLine datePublished={d.date} dateUpdated={d.updated} dateReviewed={d.dateReviewed} />
+  </PageHead>
+  <section class="section">
+    <div class="container layout-2">
+      <article>
+        <img class="article-cover" src={`/images/blog/${coverName}.webp`} width="1200" height="450" alt={d.coverAlt ?? d.title} />
+        <div class="prose"><Content /></div>
+        <div class="prose" style="margin-top: 2rem"><Faq items={d.faq ?? []} /></div>
+        <Sources sources={d.sources} dateReviewed={d.dateReviewed} />
+        <p class="byline">Facts in this article are checked against their sources under our <a href="/editorial-policy/">editorial policy</a>.</p>
+      </article>
+      <aside class="aside">
+        {product && (
+          <div class="card">
+            <h3>{product.data.title}</h3>
+            <p>{product.data.description}</p>
+            <a class="btn btn-outline" href={`/zoho-products/${product.id}/`}>About our {product.data.title} work</a>
+          </div>
+        )}
+        <div class="card">
+          <h3>Talk to us</h3>
+          <p>Planning a Zoho project? We reply with a scoping call.</p>
+          <a class="btn btn-primary" href={SITE.bookingUrl} rel="noopener" data-cta="aside-book">Book a Consultation</a>
+          <p class="aside-alt">Or <a href="/contact/">send an enquiry</a>.</p>
+        </div>
+        <div class="facts">
+          <h2 id="more-insights">More insights</h2>
+          <ul class="link-list">{related.map((a) => <li><a href={`/blogs/${a.id}/`}>{a.data.title}</a></li>)}</ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <section class="section" style="padding-top: 0"><div class="container"><CtaBand /></div></section>
+</Base>

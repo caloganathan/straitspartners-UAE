@@ -1,0 +1,17 @@
+---
+interface Props {
+  sources: { label: string; url: string }[];
+  dateReviewed: Date;
+}
+const { sources, dateReviewed } = Astro.props;
+const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+{sources.length > 0 && (
+  <aside class="sources" aria-labelledby="src-h">
+    <h2 id="src-h">Sources</h2>
+    <ul>
+      {sources.map((s) => <li><a href={s.url} rel="noopener">{s.label}</a></li>)}
+    </ul>
+    <p>Vendor facts checked against the sources above on <time datetime={dateReviewed.toISOString().slice(0, 10)}>{fmt.format(dateReviewed)}</time>. Vendor features, editions and limits change; confirm current details with Zoho or with us.</p>
+  </aside>
+)}

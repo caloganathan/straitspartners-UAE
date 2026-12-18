@@ -1,0 +1,112 @@
+---
+import '../styles/global.css';
+import '../styles/ai.css';
+import '../styles/brand-motion.css';
+import '../styles/orbit.css';
+import '../styles/gcc.css';
+import '../styles/hero-map.css';
+import { SITE, abs } from '@/lib/site';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import Icon from '@/components/Icon.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Path of this page, with trailing slash (e.g. /zoho-products/zoho-books/). */
+  path: string;
+  noindex?: boolean;
+  jsonLd?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  datePublished?: Date;
+  dateModified?: Date;
+  /** Pages with forms load the form script (and Turnstile, lazily). */
+  hasForm?: boolean;
+  /** Language versions of this page (market variants, e.g. straitspartners.ae): emitted as hreflang links, with x-default. */
+  alternates?: { hreflang: string; href: string }[];
+  /** og:locale for this page. Default: the site's own (SITE.ogLocale, else en_IN). */
+  locale?: string;
+}
+const { title, description, path, noindex = false, jsonLd, ogImage, ogType = 'website', datePublished, dateModified, hasForm = false, alternates = [], locale } = Astro.props;
+const ogLocale = locale ?? (SITE as { ogLocale?: string }).ogLocale ?? 'en_IN';
+const canonical = abs(path);
+const og = ogImage ?? (noindex ? abs('/og/index.png') : abs(`/og${path === '/' ? '/index' : path.replace(/\/$/, '')}.png`));
+const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
+/** Google Analytics 4 and Search Console verification are set at build time (docs/SETUP.md, step 7). */
+const gaId = (import.meta.env.PUBLIC_GA_ID ?? '').trim();
+const gscVerification = (import.meta.env.PUBLIC_GSC_VERIFICATION ?? '').trim();
+const bingVerification = (import.meta.env.PUBLIC_BING_VERIFICATION ?? '').trim();
+---
+<!doctype html>
+<html lang="en" data-turnstile={turnstileKey} data-ga={gaId || undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {!noindex && alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={og} />
+    {datePublished && <meta property="article:published_time" content={datePublished.toISOString()} />}
+    {dateModified && <meta property="article:modified_time" content={dateModified.toISOString()} />}
+    <meta name="theme-color" content="#0b2447" />
+    {gscVerification && <meta name="google-site-verification" content={gscVerification} />}
+    {bingVerification && <meta name="msvalidate.01" content={bingVerification} />}
+    {gaId && <link rel="preconnect" href="https://www.googletagmanager.com" />}
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} insights`} href="/blogs/feed.xml" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-latin-wght.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-wght.woff2" crossorigin />
+    {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header path={path} />
+    <main id="main" data-pagefind-body>
+      <slot />
+    </main>
+    <Footer />
+    <nav class="mobile-cta" aria-label="Quick contact" data-pagefind-ignore>
+      <a class="btn btn-primary" href={SITE.bookingUrl} rel="noopener" data-cta="sticky-book">Book a Consultation</a>
+      {SITE.phone.tel && <a class="mobile-cta-icon" href={`tel:${SITE.phone.tel}`} aria-label={`Call ${SITE.phone.display}`} data-cta="sticky-call"><Icon name="phone" size={20} /><span>Call</span></a>}
+      {SITE.email && <a class="mobile-cta-icon" href={`mailto:${SITE.email}`} aria-label={`Email ${SITE.email}`} data-cta="sticky-email"><Icon name="mail" size={20} /><span>Email</span></a>}
+      {!SITE.phone.tel && <a class="mobile-cta-icon" href={SITE.whatsapp.url} rel="noopener" target="_blank" aria-label={`WhatsApp ${SITE.phone.display}`} data-cta="sticky-whatsapp"><Icon name="whatsapp" size={20} /><span>WhatsApp</span></a>}
+      {!SITE.email && <a class="mobile-cta-icon" href="/contact/" aria-label="Send an enquiry" data-cta="sticky-form"><Icon name="mail" size={20} /><span>Enquire</span></a>}
+    </nav>
+    <aside class="wa-float-region" aria-label="WhatsApp">
+      <a class="wa-float" href={`${SITE.whatsapp.url}?text=${encodeURIComponent('Hello Straits Partners, I would like to talk about Zoho.')}`} rel="noopener" target="_blank" aria-label={`Chat on WhatsApp, ${SITE.phone.display}`} data-pagefind-ignore>
+        <Icon name="whatsapp" size={28} />
+      </a>
+    </aside>
+    {gaId && (
+      <div class="consent-banner" id="consent" role="region" aria-label="Analytics consent" hidden data-pagefind-ignore>
+        <p>We use Google Analytics to understand which pages help visitors. No advertising cookies. <a href="/privacy-policy/">Privacy policy</a></p>
+        <div class="consent-actions">
+          <button type="button" class="btn btn-primary" data-consent="granted">Accept analytics</button>
+          <button type="button" class="btn btn-ghost" data-consent="denied">Decline</button>
+        </div>
+      </div>
+    )}
+    <script src="../scripts/nav.ts"></script>
+    <script src="../scripts/attribution.ts"></script>
+    <script src="../scripts/analytics.ts"></script>
+    {hasForm && <script src="../scripts/forms.ts"></script>}
+  </body>
+</html>

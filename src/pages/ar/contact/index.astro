@@ -1,0 +1,38 @@
+---
+import BaseAr from '@/layouts/BaseAr.astro';
+import PageHeadAr from '@/components/PageHeadAr.astro';
+import ContactFormAr from '@/components/ContactFormAr.astro';
+import Faq from '@/components/Faq.astro';
+import Icon from '@/components/Icon.astro';
+import { CONTACT as C, UI } from '@/lib/ar';
+import { SITE } from '@/lib/site';
+import { pageGraph } from '@/lib/page';
+
+const jsonLd = pageGraph({ path: '/ar/contact/', title: C.title, description: C.description, lang: 'ar', type: 'ContactPage', crumbs: [{ name: 'تواصل معنا', path: '/ar/contact/' }], faq: C.faq.map((f) => ({ q: f.q, a: f.a })) });
+---
+<BaseAr title={C.title} description={C.description} path="/ar/contact/" jsonLd={jsonLd} hasForm>
+  <PageHeadAr title={C.h1} answer={C.answer} crumbs={[{ name: UI.home, href: '/ar/' }, { name: 'تواصل معنا' }]} />
+  <section class="section">
+    <div class="container layout-2">
+      <div>
+        <h2 id="enquiry">{C.formTitle}</h2>
+        <ContactFormAr idPrefix="contact" />
+      </div>
+      <aside class="aside">
+        <div class="facts">
+          <h2 id="direct">{C.directTitle}</h2>
+          <ul class="link-list">
+            <li><Icon name="whatsapp" size={16} /> <a href={SITE.whatsapp.url} rel="noopener" target="_blank">واتساب <span class="ltr">{SITE.phone.display}</span></a></li>
+            <li class="addr"><Icon name="pin" size={16} /> <address dir="ltr" lang="en" style="text-align: start">{SITE.addressLines.map((l, i) => <>{i > 0 && <br />}{l}</>)}</address></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 id="talk">{C.talkTitle}</h3>
+          <p>{C.talkText}</p>
+          <a class="btn btn-primary" href={SITE.bookingUrl} rel="noopener" data-cta="contact-book">{UI.book}</a>
+        </div>
+      </aside>
+    </div>
+    <div class="container prose" style="margin-top: 2rem"><Faq items={[...C.faq]} heading="أسئلة شائعة" /></div>
+  </section>
+</BaseAr>

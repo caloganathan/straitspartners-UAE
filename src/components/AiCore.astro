@@ -1,0 +1,101 @@
+---
+/**
+ * Hero visual (v3.3): a Zia/AI core with official Zoho product icons (Zoho branding kit, unaltered, on white tiles)
+ * in two orbits. Each icon sits in a glass disc with a spinning colour halo and a soft breathing glow; the orbits turn
+ * together and every icon counter-rotates so it stays upright; light pulses run along the spokes to the core.
+ * Layers: SVG for rings, spokes and pulses; HTML for the icon nodes. Transform, opacity and stroke offset only;
+ * everything is still under prefers-reduced-motion.
+ */
+import { APP_ICONS } from '@/lib/site';
+
+type App = { label: string; key: string };
+const C = 300;
+const place = (r: number, apps: App[], start: number) =>
+  apps.map((a, i) => {
+    const deg = start + (i * 360) / apps.length;
+    const rad = (deg * Math.PI) / 180;
+    return { ...a, icon: APP_ICONS[a.key], deg, x: C + r * Math.cos(rad), y: C + r * Math.sin(rad) };
+  });
+const inner = place(
+  150,
+  [
+    { label: 'CRM', key: 'zoho-crm' },
+    { label: 'Books', key: 'zoho-books' },
+    { label: 'Payroll', key: 'zoho-payroll' },
+    { label: 'People', key: 'zoho-people' },
+  ],
+  -45,
+);
+const outer = place(
+  262,
+  [
+    { label: 'Creator', key: 'zoho-creator' },
+    { label: 'Workplace', key: 'zoho-workplace' },
+    { label: 'Zoho One', key: 'zoho-one' },
+    { label: 'Desk', key: 'zoho-desk' },
+    { label: 'Analytics', key: 'zoho-analytics' },
+    { label: 'Projects', key: 'zoho-projects' },
+  ],
+  -90,
+);
+const pct = (v: number) => `${((v / 600) * 100).toFixed(3)}%`;
+const nodes = [...inner.map((n, i) => ({ ...n, ring: 'in', i })), ...outer.map((n, i) => ({ ...n, ring: 'out', i: i + 4 }))];
+---
+<div class="ai-stage" aria-hidden="true">
+  <div class="ai-orbit-wrap">
+    <svg class="ai-core" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" focusable="false">
+      <defs>
+        <radialGradient id="core-fill" cx=".4" cy=".35" r=".75">
+          <stop offset="0" stop-color="#ffffff" />
+          <stop offset=".1" stop-color="#b8f0ff" />
+          <stop offset=".34" stop-color="#4f7cff" />
+          <stop offset=".85" stop-color="#3b1f8f" />
+          <stop offset="1" stop-color="#140a3a" />
+        </radialGradient>
+        <radialGradient id="core-halo">
+          <stop offset="0" stop-color="#7fdbff" stop-opacity=".55" />
+          <stop offset=".45" stop-color="#7b61ff" stop-opacity=".22" />
+          <stop offset="1" stop-color="#7b61ff" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="ring-grad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fba841" />
+          <stop offset=".5" stop-color="#7fdbff" />
+          <stop offset="1" stop-color="#a78bfa" />
+        </linearGradient>
+      </defs>
+      <circle class="halo" cx={C} cy={C} r="220" fill="url(#core-halo)" />
+      <circle class="track" cx={C} cy={C} r="150" />
+      <circle class="track track-outer" cx={C} cy={C} r="262" />
+      <circle class="comet comet-in" cx={C} cy={C} r="150" stroke="url(#ring-grad)" />
+      <circle class="comet comet-out" cx={C} cy={C} r="262" stroke="url(#ring-grad)" />
+      <circle class="scan" cx={C} cy={C} r="96" stroke="url(#ring-grad)" />
+      <g class="orbit">
+        {inner.map((n) => <line class="spoke" x1={C} y1={C} x2={n.x.toFixed(1)} y2={n.y.toFixed(1)} />)}
+        {inner.map((n, i) => <line class="pulse" style={`--i:${i}`} x1={n.x.toFixed(1)} y1={n.y.toFixed(1)} x2={C} y2={C} />)}
+        {outer.map((n, i) => <line class="pulse pulse-out" style={`--i:${i}`} x1={n.x.toFixed(1)} y1={n.y.toFixed(1)} x2={C} y2={C} />)}
+      </g>
+      <circle class="core" cx={C} cy={C} r="78" fill="url(#core-fill)" />
+      <circle class="core-ring" cx={C} cy={C} r="88" />
+      <text class="core-label" x={C} y={C + 16} text-anchor="middle">Zoho</text>
+      <text class="core-sub" x={C} y={C + 40} text-anchor="middle">+ AI</text>
+    </svg>
+    <span class="core-icon"><img src={APP_ICONS.zia} alt="" width="40" height="40" /></span>
+    <div class="node-layer">
+      {nodes.map((n) => (
+        <span class={`app-node app-node-${n.ring}`} style={`left:${pct(n.x)};top:${pct(n.y)};--i:${n.i}`}>
+          <span class="app-node-spin">
+            <span class="app-node-halo"></span>
+            <span class="app-node-disc"><img src={n.icon} alt="" width="40" height="40" /></span>
+            <span class="app-node-label">{n.label}</span>
+          </span>
+        </span>
+      ))}
+    </div>
+  </div>
+  <div class="ai-console">
+    <p class="ai-console-head"><span class="live"></span> AI assistant · illustration</p>
+    <p class="ai-line" style="--d:1.2s">Monthly MIS for the parent: dashboards refreshed</p>
+    <p class="ai-line" style="--d:2.4s">Payroll inputs checked: exceptions flagged</p>
+    <p class="ai-line" style="--d:3.6s">Service request near SLA: escalated to owner</p>
+  </div>
+</div>

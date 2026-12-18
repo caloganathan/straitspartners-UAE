@@ -1,0 +1,166 @@
+/* v3.2 (14 Oct 2026): official Zoho app icons in the hero orbit, and the animated Straits Partners wordmark. */
+
+/* Orbit nodes: dark pill, official icon on a white tile, white label (overrides the v3.1 text-only nodes). */
+.ai-core .node .pill,
+.ai-core .node-out .pill {
+  fill: rgb(14 34 66 / 94%);
+  stroke: rgb(127 219 255 / 55%);
+  stroke-width: 1.5;
+}
+.ai-core .node-out .pill {
+  stroke: rgb(167 139 250 / 60%);
+}
+.ai-core .node .tile,
+.ai-core .core-tile {
+  fill: #fff;
+  stroke: none;
+}
+.ai-core .node text,
+.ai-core .node-out text {
+  fill: #fff;
+  font-size: 15px;
+}
+.ai-core .core-label {
+  font-size: 24px;
+}
+
+/* Wordmark: larger, with the logo colours flowing through the letters. */
+.brand {
+  font-size: 1.32rem;
+  gap: 0.7rem;
+}
+.brand img {
+  height: 48px;
+}
+.brand-name {
+  background: linear-gradient(90deg, #0b2447 0%, #0b2447 30%, #e52326 42%, #1d6db7 52%, #b86a00 62%, #0d9549 72%, #0b2447 84%, #0b2447 100%);
+  background-size: 300% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@media (min-width: 1024px) {
+  .brand {
+    font-size: 1.45rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brand-name {
+    animation: brand-flow 7s ease-in-out infinite;
+  }
+  @keyframes brand-flow {
+    0%,
+    15% {
+      background-position: 100% 0;
+    }
+    60%,
+    100% {
+      background-position: 0% 0;
+    }
+  }
+}
+/* Windows high contrast and forced colours: plain text */
+@media (forced-colors: active) {
+  .brand-name {
+    background: none;
+    color: CanvasText;
+  }
+}
+
+/* Analytics consent banner (only rendered when PUBLIC_GA_ID is set). Not `.consent`: that class is the form consent checkbox in global.css. */
+.consent-banner {
+  position: fixed;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 60;
+  max-width: 440px;
+  padding: 1rem 1.1rem;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: 0 20px 50px rgb(11 36 71 / 25%);
+  font-size: 0.95rem;
+}
+.consent-banner[hidden] {
+  display: none;
+}
+.consent-banner p {
+  margin: 0 0 0.8rem;
+}
+.consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+@media (max-width: 639px) {
+  .consent-banner {
+    right: 16px;
+    bottom: 84px;
+  }
+}
+
+/* Header fit with the larger wordmark: the call to action never wraps; the phone shows only on wide screens. */
+.header-cta {
+  white-space: nowrap;
+}
+@media (max-width: 1359px) {
+  .header-phone {
+    display: none;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .nav-link,
+  .nav-btn {
+    padding-inline: 0.55rem;
+  }
+  .brand {
+    font-size: 1.3rem;
+  }
+}
+
+/* Footer: no underlines; underline only on hover and keyboard focus so links still read as links. */
+.site-footer a {
+  text-decoration: none;
+}
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.site-footer .footer-list a {
+  color: #e7eefb;
+}
+.site-footer .footer-list a:hover {
+  color: #fff;
+}
+.contact-phone {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.site-footer .wa-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-left: 0.3rem;
+  border-radius: 50%;
+  background: #1e7a46;
+  color: #fff;
+}
+.site-footer .wa-icon:hover {
+  background: #17623a;
+  text-decoration: none;
+}
+
+/* Floating WhatsApp: icon only, everywhere */
+.wa-float {
+  width: 60px;
+  height: 60px;
+  min-height: 60px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 50%;
+}

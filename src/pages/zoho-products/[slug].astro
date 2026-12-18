@@ -1,0 +1,77 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import Faq from '@/components/Faq.astro';
+import Sources from '@/components/Sources.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import AppIcon from '@/components/AppIcon.astro';
+import ReviewLine from '@/components/ReviewLine.astro';
+import { abs, SITE } from '@/lib/site';
+import { pageGraph } from '@/lib/page';
+import { serviceNode } from '@/lib/schema';
+
+export async function getStaticPaths() {
+  const all = await getCollection('products');
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const path = `/zoho-products/${entry.id}/`;
+/** Internal links to the newest Insights for this product (articles whose `product` is this slug), newest first. */
+const insights = (await getCollection('articles')).filter((a) => a.data.product === entry.id).sort((a, b) => b.data.date.getTime() - a.data.date.getTime()).slice(0, 4);
+const jsonLd = pageGraph({
+  path,
+  title: d.seoTitle,
+  description: d.description,
+  crumbs: [{ name: 'Zoho products', path: '/zoho-products/' }, { name: d.title, path }],
+  faq: d.faq,
+  dateModified: d.dateReviewed,
+  lastReviewed: d.dateReviewed,
+  extra: [serviceNode({ url: abs(path), name: `${d.title} implementation and support`, description: d.description, serviceType: `${d.title} implementation` })],
+});
+---
+<Base title={d.seoTitle} description={d.description} path={path} jsonLd={jsonLd} dateModified={d.dateReviewed}>
+  <PageHead title={`${d.title} implementation and support`} answer={d.answer} eyebrow={d.category} crumbs={[{ name: 'Home', href: '/' }, { name: 'Zoho products', href: '/zoho-products/' }, { name: d.title }]}>
+    <ReviewLine dateReviewed={d.dateReviewed} />
+  </PageHead>
+  <section class="section">
+    <div class="container layout-2">
+      <div>
+        <div class="prose"><Content /></div>
+        <h2 id="what-we-do" style="margin-top: 2rem">What we do for {d.title}</h2>
+        <ul class="checklist">{d.offer.map((o) => <li>{o}</li>)}</ul>
+        <Faq items={d.faq} />
+        <Sources sources={d.sources} dateReviewed={d.dateReviewed} />
+      </div>
+      <aside class="aside">
+        <div class="facts">
+          <h2 id="summary">Summary</h2>
+          <ul>{d.keyFacts.map((f) => <li>{f}</li>)}</ul>
+        </div>
+        {insights.length > 0 && (
+          <div class="facts">
+            <h2 id="latest-insights">Latest {d.title} insights</h2>
+            <ul class="link-list">{insights.map((a) => <li><a href={`/blogs/${a.id}/`}>{a.data.title}</a></li>)}</ul>
+          </div>
+        )}
+        <div class="card">
+          <AppIcon product={entry.id} size={44} />
+          <h3>Plan your {d.title} project</h3>
+          <p>Tell us your goal and current tools. We reply with a scoping call.</p>
+          <a class="btn btn-primary" href={SITE.bookingUrl} rel="noopener" data-cta="aside-book">Book a Consultation</a>
+          <p class="aside-alt">Or <a href="/contact/">send an enquiry</a>.</p>
+        </div>
+        {d.signupUrl && (
+          <div class="card">
+            <h3>Try {d.title} with Zoho</h3>
+            <p>Sign up through our partner link so we can support you from the start.</p>
+            <a class="btn btn-outline" href={d.signupUrl} rel="sponsored noopener" target="_blank">Sign up for {d.title}</a>
+          </div>
+        )}
+      </aside>
+    </div>
+  </section>
+  <section class="section" style="padding-top: 0"><div class="container"><CtaBand /></div></section>
+</Base>

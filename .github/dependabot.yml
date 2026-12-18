@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: Asia/Kolkata
+    open-pull-requests-limit: 5
+    groups:
+      astro:
+        patterns: ['astro', '@astrojs/*']
+      tooling:
+        patterns: ['wrangler', '@cloudflare/*', 'vitest', '@playwright/*', '@lhci/*']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

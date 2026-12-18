@@ -1,0 +1,21 @@
+---
+import { SITE } from '@/lib/site';
+import { HOME, UI } from '@/lib/ar';
+import Icon from './Icon.astro';
+interface Props {
+  title?: string;
+  text?: string;
+}
+const { title = HOME.cta.title, text = HOME.cta.text } = Astro.props;
+---
+<div class="cta-band">
+  <div>
+    <h2>{title}</h2>
+    <p>{text}</p>
+  </div>
+  <div class="cta-actions">
+    <a class="btn btn-primary" href={SITE.bookingUrl} rel="noopener" data-cta="band-book">{UI.book}</a>
+    <a class="btn btn-ghost-light" href="/ar/contact/" data-cta="band-form">{UI.formLabel}</a>
+    <a class="btn btn-wa" href={SITE.whatsapp.url} rel="noopener" target="_blank" data-cta="band-whatsapp"><Icon name="whatsapp" size={18} /> {HOME.cta.whatsapp}</a>
+  </div>
+</div>

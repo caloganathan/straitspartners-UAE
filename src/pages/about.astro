@@ -1,0 +1,84 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import Faq from '@/components/Faq.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import Icon from '@/components/Icon.astro';
+import PartnerBadges from '@/components/PartnerBadges.astro';
+import { alternatesFor, CLAIMS, SITE } from '@/lib/site';
+import { pageGraph } from '@/lib/page';
+import { founderPersonNode } from '@/lib/schema';
+
+const title = 'About Straits Partners | Zoho Implementation Team';
+const description = 'Straits Partners LLP delivers Zoho + AI solutions as a Zoho Authorised Partner and Zoho Finance Premium Partner.';
+const answer = `Straits Partners LLP delivers Zoho + AI solutions as a Zoho Authorised Partner, Zoho Finance Premium Partner and Zoho Creator Registered Partner. Our in-house technical, financial and functional consultants work from ${SITE.offices.join(', ')} with SME and mid-size clients in ${SITE.marketsText}.`;
+const faq = [
+  { q: 'Who runs Straits Partners?', a: 'Straits Partners LLP is led by its founder and supported by an in-house technical, financial and functional delivery team.' },
+  { q: 'Where is Straits Partners based?', a: `We have offices in ${SITE.offices.join(', ')} and serve SME and mid-size clients in ${SITE.marketsText}.` },
+  { q: 'What is your relationship with Zoho?', a: 'We are an independent Zoho partner holding the Zoho Authorised Partner, Zoho Finance Premium Partner and Zoho Creator Registered Partner badges. We implement and support Zoho products; we are not Zoho Corporation.' },
+  { q: 'Can we work with you on a small project?', a: 'Yes. Many engagements start with a single application or a single process, such as a CRM pipeline or VAT-ready invoicing.' },
+];
+const jsonLd = pageGraph({ path: '/about/', title, description, crumbs: [{ name: 'About', path: '/about/' }], faq, type: 'AboutPage', extra: [founderPersonNode()] });
+---
+<Base title={title} description={description} path="/about/" jsonLd={jsonLd} alternates={alternatesFor('/about/')}>
+  <PageHead title="About Straits Partners" answer={answer} crumbs={[{ name: 'Home', href: '/' }, { name: 'About' }]} />
+  <section class="section">
+    <div class="container layout-2">
+      <div class="prose">
+        <h2 id="what-we-are-here-to-do">What we are here to do</h2>
+        <p>We help businesses run on Zoho without fighting it. That means understanding how your team works first, choosing the right applications, configuring and connecting them, moving your data safely, and making sure people use the system.</p>
+        <h2 id="how-we-think-about-the-work">How we think about the work</h2>
+        <ul>
+          <li><strong>Process before product.</strong> Software follows the process, so we map the process first.</li>
+          <li><strong>Plain scoping.</strong> You approve what is in and out of scope in writing before we build.</li>
+          <li><strong>Controls built in.</strong> Our finance, audit, information systems and data privacy experience shapes how we design access, approvals and audit trails.</li>
+          <li><strong>Reviewed and documented.</strong> Configuration and code are reviewed and handed over with documentation, so your system does not depend on one person.</li>
+          <li><strong>Honest about limits.</strong> If a Zoho feature does not fit, or depends on your plan, we say so before you buy.</li>
+        </ul>
+        <h2 id="where-we-work">Where we work</h2>
+        <p>Our offices are in {SITE.offices.join(', ')}, with a correspondence address in Dubai (<a href="/zoho-partner-uae/">Zoho partner in the UAE</a>). We serve SME and mid-size clients in {SITE.marketsText}, and agree working hours and language with each client at the start of a project.</p>
+        <h2 id="founder">Leadership</h2>
+        <p><strong>{SITE.credentialLine}</strong> is the founder of Straits Partners. A chartered accountant, certified information systems auditor, certified data privacy solutions engineer and certified fraud examiner, he sets the standards for how we design and review client systems.</p>
+        <ul class="chips" aria-label="Founder profiles">
+          {SITE.founderProfiles.map((p) => <li><a href={p.url} rel="noopener me" target="_blank">{p.name}</a></li>)}
+        </ul>
+        <h2 id="partner-status">What our Zoho partner status means for you</h2>
+        <PartnerBadges variant="band" />
+        <dl class="claim-list">
+          <dt>{CLAIMS.c1}</dt>
+          <dd>Zoho recognises us as an authorised partner for its products. You can buy Zoho licences through us, billed by Zoho, and have the same team plan, implement and support them, so one partner is accountable from licence to go-live.</dd>
+          <dt>{CLAIMS.c2}</dt>
+          <dd>A Zoho partner status for its finance applications, such as Zoho Books, Zoho Expense and Zoho Inventory. Your accounting, invoicing, approvals and stock control are set up by a team that works on these products every day, with a finance and audit background behind the design.</dd>
+          <dt>Zoho Creator Registered Partner</dt>
+          <dd>When a standard Zoho app does not fit a process, we can build a custom application on Zoho Creator that shares data with the rest of your Zoho system.</dd>
+          {CLAIMS.c3Enabled && (<>
+            <dt>{CLAIMS.c3}</dt>
+            <dd>Clients in {SITE.marketsText} work with one partner and one method, with working hours and language agreed at the start of each project.</dd>
+          </>)}
+        </dl>
+      </div>
+      <aside class="aside">
+        <div class="facts">
+          <h2 id="company-details">Company details</h2>
+          <ul>
+            <li>{SITE.legalName}</li>
+            <li>Offices: {SITE.offices.join(', ')}</li>
+            <li>Dubai address: {SITE.addressLines.join(', ')}</li>
+            <li>Markets: {SITE.marketsText}</li>
+            <li>WhatsApp: <a href={SITE.whatsapp.url} rel="noopener" target="_blank"><span class="ltr">{SITE.phone.display}</span></a></li>
+            <li>Social: {SITE.social.map((s, i) => <>{i > 0 && ' · '}<a href={s.url} rel="noopener me" target="_blank">{s.name}</a></>)}</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="icon-tile"><Icon name="globe" /></span>
+          <h3 id="work-with-us">Work with us</h3>
+          <p>Tell us what you want to achieve. We reply with a scoping call.</p>
+          <a class="btn btn-primary" href={SITE.bookingUrl} rel="noopener" data-cta="aside-book">Book a Consultation</a>
+          <p class="aside-alt">Or <a href="/contact/">send an enquiry</a>.</p>
+        </div>
+      </aside>
+    </div>
+    <div class="container prose" style="margin-top: -1rem"><Faq items={faq} /></div>
+  </section>
+  <section class="section" style="padding-top: 0"><div class="container"><CtaBand /></div></section>
+</Base>

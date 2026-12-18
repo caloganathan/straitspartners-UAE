@@ -1,0 +1,15 @@
+---
+import { APP_ICONS } from '@/lib/site';
+/** Official Zoho product icon on a white tile (Zoho branding kit, unaltered). Decorative: the product name is always in the text next to it. */
+interface Props {
+  product: string;
+  size?: number;
+}
+const { product, size = 36 } = Astro.props;
+const src = APP_ICONS[product];
+---
+{src && (
+  <span class="app-icon" style={`--s:${size}px`}>
+    <img src={src} alt="" width={size} height={size} loading="lazy" decoding="async" />
+  </span>
+)}

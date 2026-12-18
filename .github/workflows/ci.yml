@@ -1,0 +1,84 @@
+name: CI
+
+# Every pull request (including Decap CMS drafts, which are pull requests) must pass these checks before it can be merged.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Secrets and personal data scan
+        run: npm run test:secrets
+
+      - name: Content rules (answer length, sources, banned terms, links)
+        run: npm run test:content
+
+      - name: Type check
+        run: npm run check
+
+      - name: Build (redirect table, site, CMS bundle)
+        run: npm run build
+
+      - name: Validate the built site (h1, canonical, JSON-LD per template, OG, links to non-final URLs, images, JS budget, sitemap, llms.txt, entity)
+        # Copy-length rules (title 50-60, description 140-160) print as warnings until the owner approves
+        # seo/meta-proposals.csv; `npm run seo:lint` turns them into failures.
+        run: npm run test:dist
+
+      - name: Banned terms in the built site
+        run: npm run test:banned
+
+      - name: Unit tests (redirects, Worker, lead queue)
+        run: npm test
+
+      - name: Install browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Start the real Worker locally and run the live checks
+        run: |
+          printf 'ENVIRONMENT=development\nSITE_ORIGIN=http://127.0.0.1:8788\n' > .dev.vars
+          npx wrangler d1 migrations apply straitspartners-leads-ae --local
+          npx wrangler dev --local --port 8788 --ip 127.0.0.1 > wrangler.log 2>&1 &
+          for i in $(seq 1 60); do curl -fs http://127.0.0.1:8788/api/health && break || sleep 2; done
+          node scripts/test-redirects-live.mjs http://127.0.0.1:8788
+          node scripts/check-sitemap-live.mjs http://127.0.0.1:8788
+          npx playwright test --project=desktop --project=mobile --workers=2
+
+      - name: Lighthouse (mobile) against the performance budgets
+        run: |
+          export CHROME_PATH=$(node -e "console.log(require('@playwright/test').chromium.executablePath())")
+          npx lhci autorun
+
+      - name: Upload reports
+        if: always()
+        # Reports are diagnostics, not a gate: a full artifact quota must not fail a green run
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: reports
+          path: |
+            playwright-report
+            test-results
+            .lighthouseci
+            wrangler.log
+          if-no-files-found: ignore
+          retention-days: 7

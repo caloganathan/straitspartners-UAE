@@ -1,0 +1,86 @@
+---
+import { SITE } from '@/lib/site';
+import { JOBS, JOB_LOCATIONS } from '@/lib/jobs';
+/** Job application with CV upload. Posts multipart to /api/apply; the Worker stores the CV in Zoho WorkDrive. */
+interface Props {
+  role?: string;
+}
+const { role = '' } = Astro.props;
+const id = (n: string) => `apply-${n}`;
+---
+<form class="form apply-form" method="post" action="/api/apply" enctype="multipart/form-data" data-apply-form data-thanks="/careers/thanks/">
+  <input type="hidden" name="ts" value="" />
+  <input type="hidden" name="page" value="" />
+  <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+  <div class="field">
+    <label for={id('role')}>Role <span class="req" aria-hidden="true">*</span></label>
+    <select id={id('role')} name="role" required>
+      <option value="">Select a role</option>
+      {JOBS.map((j) => <option value={j.slug} selected={j.slug === role}>{j.title}</option>)}
+    </select>
+  </div>
+  <div class="row row-2">
+    <div class="field">
+      <label for={id('name')}>Full name <span class="req" aria-hidden="true">*</span></label>
+      <input id={id('name')} name="name" type="text" autocomplete="name" required maxlength="120" />
+    </div>
+    <div class="field">
+      <label for={id('email')}>Email <span class="req" aria-hidden="true">*</span></label>
+      <input id={id('email')} name="email" type="email" autocomplete="email" required maxlength="254" />
+    </div>
+  </div>
+  <div class="row row-2">
+    <div class="field">
+      <label for={id('phone')}>Mobile / WhatsApp <span class="req" aria-hidden="true">*</span></label>
+      <input id={id('phone')} name="phone" type="tel" autocomplete="tel" required maxlength="40" />
+    </div>
+    <div class="field">
+      <label for={id('location')}>Preferred location <span class="req" aria-hidden="true">*</span></label>
+      <select id={id('location')} name="location" required>
+        <option value="">Select</option>
+        {JOB_LOCATIONS.map((l) => <option value={l}>{l}</option>)}
+      </select>
+    </div>
+  </div>
+  <div class="row row-2">
+    <div class="field">
+      <label for={id('experience')}>Relevant experience</label>
+      <input id={id('experience')} name="experience" type="text" maxlength="80" placeholder="For example: 1 year 6 months" />
+    </div>
+    <div class="field">
+      <label for={id('qualification')}>Highest qualification</label>
+      <input id={id('qualification')} name="qualification" type="text" maxlength="120" placeholder="For example: B.Com, CA Inter, B.E." />
+    </div>
+  </div>
+  <div class="row row-2">
+    <div class="field">
+      <label for={id('notice')}>Notice period / availability</label>
+      <input id={id('notice')} name="notice" type="text" maxlength="80" placeholder="For example: immediate, 30 days" />
+    </div>
+    <div class="field">
+      <label for={id('linkedin')}>LinkedIn profile</label>
+      <input id={id('linkedin')} name="linkedin" type="url" maxlength="200" placeholder="https://linkedin.com/in/..." />
+    </div>
+  </div>
+  <div class="field">
+    <label for={id('cv')}>Upload your CV <span class="req" aria-hidden="true">*</span></label>
+    <input id={id('cv')} name="cv" type="file" required accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+    <p class="help">PDF, DOC or DOCX, up to 4 MB.</p>
+  </div>
+  <div class="field">
+    <label for={id('cover')}>Upload a cover letter or certificates (optional)</label>
+    <input id={id('cover')} name="cover" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+  </div>
+  <div class="field">
+    <label for={id('message')}>Why this role? Tell us about a project or piece of work you are proud of</label>
+    <textarea id={id('message')} name="message" maxlength="3000"></textarea>
+  </div>
+  <label class="consent">
+    <input type="checkbox" name="consent" required />
+    <span>I agree that {SITE.name} may store my application and CV for recruitment and contact me about it, as described in the <a href="/privacy-policy/">privacy policy</a>.</span>
+  </label>
+  <div data-turnstile-host></div>
+  <noscript><p class="notice">The spam check needs JavaScript. If you cannot enable it, please email your CV to <a href={`mailto:${SITE.email}?subject=Job%20application`}>{SITE.email}</a>.</p></noscript>
+  <div><button class="btn btn-primary" type="submit">Submit application</button></div>
+  <p class="form-status" role="status" aria-live="polite" data-status></p>
+</form>

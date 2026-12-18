@@ -1,0 +1,24 @@
+---
+interface Props {
+  title: string;
+  answer?: string;
+  eyebrow?: string;
+  crumbs: { name: string; href?: string }[];
+}
+const { title, answer, eyebrow, crumbs } = Astro.props;
+---
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="مسار التنقل">
+      <ol>
+        {crumbs.map((it, i) => (
+          <li>{it.href && i < crumbs.length - 1 ? <a href={it.href}>{it.name}</a> : <span aria-current={i === crumbs.length - 1 ? 'page' : undefined}>{it.name}</span>}</li>
+        ))}
+      </ol>
+    </nav>
+    {eyebrow && <span class="kicker" style="color: var(--link)">{eyebrow}</span>}
+    <h1>{title}</h1>
+    {answer && <p class="answer" data-answer>{answer}</p>}
+    <slot />
+  </div>
+</section>

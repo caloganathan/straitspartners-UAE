@@ -1,0 +1,59 @@
+---
+import { CLAIMS, SITE } from '@/lib/site';
+import { UI } from '@/lib/ar';
+import Icon from './Icon.astro';
+import PartnerBadges from './PartnerBadges.astro';
+const year = new Date().getFullYear();
+const f = UI.footer;
+---
+<footer class="site-footer" data-pagefind-ignore>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="footer-brand" href="/ar/">
+          <span class="mark"><img src="/brand/straits-mark.png" width="48" height="38" alt="" loading="lazy" /></span>
+          {SITE.name}
+        </a>
+        <p class="footer-partner"><strong dir="ltr">{CLAIMS.c1} · {CLAIMS.c2}</strong></p>
+        <p>{f.tagline}. {f.servesLine}</p>
+        <ul class="social" aria-label="Straits Partners">
+          {SITE.social.map((s) => (
+            <li><a href={s.url} rel="noopener me" target="_blank" aria-label={`${SITE.name} - ${s.name}`}><Icon name={s.icon} size={20} /></a></li>
+          ))}
+          <li><a href={SITE.whatsapp.url} rel="noopener" target="_blank" aria-label={`واتساب ${SITE.phone.display}`}><Icon name="whatsapp" size={20} /></a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>{f.services}</h2>
+        <ul class="footer-list">
+          <li><a href="/ar/services/">{f.allServices}</a></li>
+          <li><a href="/ar/zoho-partner-uae/">{f.uae}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>{f.company}</h2>
+        <ul class="footer-list">
+          <li><a href="/ar/about/">{f.about}</a></li>
+          <li><a href="/blogs/" hreflang="en" lang="en">{f.insights}</a></li>
+          <li><a href="/privacy-policy/" hreflang="en" lang="en">{f.privacy}</a></li>
+          <li><a href="/" hreflang="en" lang="en" dir="ltr">English</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>{f.contactHead}</h2>
+        <ul class="footer-list">
+          <li class="contact-phone"><Icon name="whatsapp" size={16} /> <a href={SITE.whatsapp.url} rel="noopener" target="_blank" aria-label={`واتساب ${SITE.phone.display}`}>واتساب <span class="ltr">{SITE.phone.display}</span></a></li>
+          <li class="addr"><Icon name="pin" size={16} /> <address dir="ltr" lang="en" style="text-align: start">{SITE.addressLines.map((l, i) => <>{i > 0 && <br />}{l}</>)}</address></li>
+          <li><a href="/ar/contact/">{f.form}</a> · <a href={SITE.bookingUrl} rel="noopener">{UI.book}</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-badges">
+      <PartnerBadges variant="footer" />
+    </div>
+    <div class="footer-legal">
+      <p>&copy; {year} <span class="ltr">{SITE.legalName}</span>. {f.rights}</p>
+      <p>{f.trademark}</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,138 @@
+{
+  "questions": [
+    {
+      "id": "industry",
+      "question": "Which best describes your business?",
+      "help": "Pick the closest match.",
+      "multiple": false,
+      "options": [
+        { "value": "manufacturing", "label": "Manufacturing" },
+        { "value": "trading", "label": "Trading and distribution" },
+        { "value": "retail", "label": "Retail and e-commerce" },
+        { "value": "services", "label": "Professional services" },
+        { "value": "healthcare", "label": "Healthcare" },
+        { "value": "education", "label": "Education" },
+        { "value": "nonprofit", "label": "Non-profit" },
+        { "value": "other", "label": "Something else" }
+      ]
+    },
+    {
+      "id": "size",
+      "question": "How many people would use the system?",
+      "help": "A rough number is fine.",
+      "multiple": false,
+      "options": [
+        { "value": "1-10", "label": "1 to 10" },
+        { "value": "11-50", "label": "11 to 50" },
+        { "value": "51-200", "label": "51 to 200" },
+        { "value": "200+", "label": "More than 200" }
+      ]
+    },
+    {
+      "id": "pains",
+      "question": "What is slowing your team down?",
+      "help": "Choose all that apply.",
+      "multiple": true,
+      "options": [
+        { "value": "customers", "label": "Customer and lead data is scattered" },
+        { "value": "sales", "label": "Follow-ups and the sales pipeline slip" },
+        { "value": "accounting", "label": "Invoicing, VAT or bookkeeping takes too long" },
+        { "value": "stock", "label": "Stock records do not match the warehouse" },
+        { "value": "expenses", "label": "Expense claims and approvals are slow" },
+        { "value": "hr", "label": "Attendance, leave and HR records are manual" },
+        { "value": "hiring", "label": "Hiring is hard to track" },
+        { "value": "website", "label": "Website visitors do not turn into enquiries" },
+        { "value": "silos", "label": "Our apps do not talk to each other" },
+        { "value": "custom", "label": "Our process does not fit standard software" },
+        { "value": "reports", "label": "Reports take days to prepare" }
+      ]
+    },
+    {
+      "id": "tools",
+      "question": "What do you use today?",
+      "help": "Choose all that apply.",
+      "multiple": true,
+      "options": [
+        { "value": "spreadsheets", "label": "Spreadsheets and chat apps" },
+        { "value": "tally", "label": "Another accounting package" },
+        { "value": "othercrm", "label": "Another CRM" },
+        { "value": "somezoho", "label": "Some Zoho apps already" },
+        { "value": "paper", "label": "Paper and manual registers" }
+      ]
+    },
+    {
+      "id": "ai",
+      "question": "Where could AI help you?",
+      "help": "Choose all that apply.",
+      "multiple": true,
+      "options": [
+        { "value": "zia", "label": "AI inside Zoho: Zia suggestions, summaries and alerts" },
+        { "value": "agents", "label": "AI agents and automations that take routine work off people" },
+        { "value": "insights", "label": "Faster answers from our own data" },
+        { "value": "notyet", "label": "Not now, the basics first" }
+      ]
+    },
+    {
+      "id": "timeline",
+      "question": "When would you like to start?",
+      "multiple": false,
+      "options": [
+        { "value": "now", "label": "Within a month" },
+        { "value": "quarter", "label": "In 1 to 3 months" },
+        { "value": "half", "label": "In 3 to 6 months" },
+        { "value": "exploring", "label": "Just exploring" }
+      ]
+    },
+    {
+      "id": "region",
+      "question": "Where is your business based?",
+      "multiple": false,
+      "options": [
+        { "value": "uae", "label": "UAE" },
+        { "value": "gulf", "label": "Other Gulf" },
+        { "value": "india", "label": "India" },
+        { "value": "usa", "label": "USA" },
+        { "value": "other", "label": "Other" }
+      ]
+    }
+  ],
+  "rules": [
+    { "q": "pains", "v": "customers", "p": "zoho-crm", "w": 3 },
+    { "q": "pains", "v": "sales", "p": "zoho-crm", "w": 3 },
+    { "q": "pains", "v": "accounting", "p": "zoho-books", "w": 3 },
+    { "q": "pains", "v": "stock", "p": "zoho-inventory", "w": 3 },
+    { "q": "pains", "v": "stock", "p": "zoho-books", "w": 1 },
+    { "q": "pains", "v": "expenses", "p": "zoho-expense", "w": 3 },
+    { "q": "pains", "v": "hr", "p": "zoho-people", "w": 3 },
+    { "q": "pains", "v": "hiring", "p": "zoho-recruit", "w": 3 },
+    { "q": "pains", "v": "website", "p": "zoho-salesiq", "w": 3 },
+    { "q": "pains", "v": "website", "p": "zoho-crm", "w": 1 },
+    { "q": "pains", "v": "silos", "p": "zoho-one", "w": 3 },
+    { "q": "pains", "v": "custom", "p": "zoho-creator", "w": 3 },
+    { "q": "pains", "v": "reports", "p": "zoho-one", "w": 1 },
+    { "q": "tools", "v": "tally", "p": "zoho-books", "w": 2 },
+    { "q": "tools", "v": "othercrm", "p": "zoho-crm", "w": 2 },
+    { "q": "tools", "v": "somezoho", "p": "zoho-one", "w": 1 },
+    { "q": "industry", "v": "manufacturing", "p": "zoho-inventory", "w": 1 },
+    { "q": "industry", "v": "trading", "p": "zoho-inventory", "w": 2 },
+    { "q": "industry", "v": "retail", "p": "zoho-inventory", "w": 2 },
+    { "q": "industry", "v": "retail", "p": "zoho-salesiq", "w": 1 },
+    { "q": "industry", "v": "services", "p": "zoho-crm", "w": 1 },
+    { "q": "industry", "v": "services", "p": "zoho-books", "w": 1 },
+    { "q": "industry", "v": "nonprofit", "p": "zoho-books", "w": 1 },
+    { "q": "size", "v": "51-200", "p": "zoho-one", "w": 1 },
+    { "q": "size", "v": "200+", "p": "zoho-one", "w": 2 }
+  ],
+  "services": [
+    { "q": "tools", "v": "tally", "s": "data-migration" },
+    { "q": "tools", "v": "othercrm", "s": "data-migration" },
+    { "q": "tools", "v": "spreadsheets", "s": "data-migration" },
+    { "q": "pains", "v": "silos", "s": "zoho-development" },
+    { "q": "pains", "v": "custom", "s": "zoho-development" },
+    { "q": "ai", "v": "zia", "s": "zoho-ai" },
+    { "q": "ai", "v": "agents", "s": "zoho-ai" },
+    { "q": "ai", "v": "insights", "s": "zoho-ai" },
+    { "q": "pains", "v": "website", "s": "web-design-marketing" }
+  ],
+  "maxResults": 4
+}

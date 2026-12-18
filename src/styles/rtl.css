@@ -1,0 +1,203 @@
+/* =====================================================================================================
+   Right-to-left layer for the Arabic pages (/ar/). Loaded only by BaseAr.astro, after the shared styles.
+   Strategy: the shared CSS is mostly flex and grid, which mirror by themselves under dir="rtl". This file fixes the
+   ~25 physical-direction rules (left, right, margin-left ...) found in global.css, ai.css and brand-motion.css,
+   switches the type to Arabic faces, and removes letter-spacing and uppercasing (they break Arabic letter joining).
+   ===================================================================================================== */
+html[dir='rtl'] {
+  --font-text: var(--font-ar-text);
+  --font-display: var(--font-ar-display);
+}
+html[dir='rtl'] body {
+  font-family: var(--font-ar-text);
+  line-height: 1.85;
+}
+/* Arabic joins letters: tracking and capitals must be off everywhere */
+html[dir='rtl'] *,
+html[dir='rtl'] *::before,
+html[dir='rtl'] *::after {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+html[dir='rtl'] h1,
+html[dir='rtl'] h2,
+html[dir='rtl'] h3,
+html[dir='rtl'] h4,
+html[dir='rtl'] .brand-name,
+html[dir='rtl'] .kicker,
+html[dir='rtl'] .btn {
+  font-family: var(--font-ar-display);
+  line-height: 1.5;
+}
+html[dir='rtl'] h1 {
+  font-size: clamp(1.9rem, 4.4vw, 3.2rem);
+  line-height: 1.45;
+}
+html[dir='rtl'] h2 {
+  line-height: 1.5;
+}
+html[dir='rtl'] .btn {
+  font-weight: 700;
+}
+html[dir='rtl'] .lead,
+html[dir='rtl'] .answer,
+html[dir='rtl'] p,
+html[dir='rtl'] li {
+  line-height: 1.9;
+}
+/* The brand name and the badge images stay Latin and left-to-right */
+html[dir='rtl'] .brand-name {
+  font-family: var(--font-display-latin, 'Plus Jakarta Sans', system-ui, sans-serif);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* ---------- Physical properties from the shared CSS, mirrored ---------- */
+/* header */
+html[dir='rtl'] .nav {
+  margin-left: 0;
+  margin-right: auto;
+}
+html[dir='rtl'] .menu-toggle {
+  margin-left: 0;
+  margin-right: auto;
+}
+html[dir='rtl'] .header-cta {
+  margin-left: 0;
+  margin-right: 0.5rem;
+}
+html[dir='rtl'] .dropdown {
+  left: auto;
+  right: 0;
+}
+/* breadcrumb separator */
+html[dir='rtl'] .breadcrumbs li + li::before {
+  margin-right: 0;
+  margin-left: 0.35rem;
+  display: inline-block;
+  transform: scaleX(-1);
+}
+/* lists and rules */
+html[dir='rtl'] .key-facts ul,
+html[dir='rtl'] .facts ul,
+html[dir='rtl'] .sources ul,
+html[dir='rtl'] .prose ol,
+html[dir='rtl'] .glass ul {
+  padding-left: 0;
+  padding-right: 1.2rem;
+}
+html[dir='rtl'] .facts {
+  border-left: 0;
+  border-right: 5px solid var(--blue);
+}
+html[dir='rtl'] .prose blockquote {
+  border-left: 0;
+  border-right: 4px solid var(--blue);
+}
+html[dir='rtl'] .checklist li {
+  padding-left: 0;
+  padding-right: 1.9rem;
+}
+html[dir='rtl'] .checklist li::before {
+  left: auto;
+  right: 0;
+}
+html[dir='rtl'] .steps li::before {
+  left: auto;
+  right: 1.2rem;
+}
+html[dir='rtl'] .ai-line::before {
+  left: auto;
+  right: 0;
+}
+html[dir='rtl'] .prose td,
+html[dir='rtl'] .prose th {
+  text-align: right;
+}
+html[dir='rtl'] .site-footer .footer-legal {
+  padding-right: 0;
+  padding-left: 4.5rem;
+}
+html[dir='rtl'] .site-footer .wa-icon {
+  margin-left: 0;
+  margin-right: 0.3rem;
+}
+/* floating WhatsApp button and consent banner move to the start side (left in RTL) */
+html[dir='rtl'] .wa-float {
+  right: auto;
+  left: max(16px, env(safe-area-inset-left));
+}
+html[dir='rtl'] .consent-banner {
+  left: auto;
+  right: max(16px, env(safe-area-inset-right));
+}
+/* arrows and chevrons that point "forward" point left in RTL */
+html[dir='rtl'] .btn svg,
+html[dir='rtl'] .more::after {
+  transform: scaleX(-1);
+}
+html[dir='rtl'] .nav-btn svg {
+  transform: none;
+}
+html[dir='rtl'] .nav-btn[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+/* "Learn more" style links carry an arrow added by CSS; keep its spacing logical */
+html[dir='rtl'] .more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* ---------- Form ---------- */
+html[dir='rtl'] .form input,
+html[dir='rtl'] .form select,
+html[dir='rtl'] .form textarea {
+  font-family: var(--font-ar-text);
+  text-align: right;
+}
+/* Email, phone and URL values are Latin: keep them left-to-right inside the right-aligned field */
+html[dir='rtl'] .form input[type='email'],
+html[dir='rtl'] .form input[type='tel'] {
+  direction: ltr;
+  text-align: right;
+}
+html[dir='rtl'] .form .req {
+  margin-inline-start: 0.2rem;
+}
+
+/* ---------- Orbit graphic stays physically centred and is not mirrored ---------- */
+html[dir='rtl'] .hero-visual {
+  direction: ltr;
+}
+
+/* ---------- Dates, phone numbers and prices read left-to-right ---------- */
+html[dir='rtl'] .num {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+html[dir='rtl'] a[href^='tel:'],
+html[dir='rtl'] a[href^='mailto:'] {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+/* ---------- Off-screen helpers must park on the RIGHT in RTL ----------
+   `left: -9999px` makes the page scroll ~10,000px to the left in a right-to-left document (the horizontal scrollbar
+   appears and some browsers render the first screen blank). Park them on the inline-start side instead. */
+html[dir='rtl'] .skip-link,
+html[dir='rtl'] .hp {
+  left: auto;
+  right: -9999px;
+}
+html[dir='rtl'] .skip-link:focus,
+html[dir='rtl'] .skip-link:focus-visible {
+  left: auto;
+  right: 8px;
+}
+
+/* Latin runs isolated by scripts/market-postbuild.mjs stay on one line, so "(Zoho Creator Registered Partner)" never splits across lines. */
+html[dir='rtl'] bdi[dir='ltr'] {
+  white-space: nowrap;
+}

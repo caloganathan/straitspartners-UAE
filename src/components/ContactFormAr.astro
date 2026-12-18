@@ -1,0 +1,115 @@
+---
+import { SITE } from '@/lib/site';
+import { FORM, UI } from '@/lib/ar';
+interface Props {
+  source?: 'contact-form' | 'resource-library';
+  idPrefix?: string;
+}
+const { source = 'contact-form', idPrefix = 'fa' } = Astro.props;
+const id = (n: string) => `${idPrefix}-${n}`;
+const opts = (rows: readonly (readonly [string, string])[], selected = '') => rows.map(([v, l]) => ({ v, l, s: v === selected }));
+---
+<form class="form" method="post" action="/api/lead" data-lead-form data-thanks="/ar/contact/thanks/"
+  data-msg-sending={FORM.sending} data-msg-too-many={FORM.tooMany} data-msg-failed={FORM.failed} data-msg-network={FORM.network}>
+  <input type="hidden" name="source" value={source} />
+  <input type="hidden" name="ts" value="" />
+  <input type="hidden" name="page" value="" />
+  <input type="hidden" name="utm" value="{}" />
+  <input type="hidden" name="lang" value="ar" />
+  <div class="hp" aria-hidden="true"><label>{FORM.honeypot} <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+  <div class="row row-2">
+    <div class="field">
+      <label for={id('name')}>{FORM.name} <span class="req" aria-hidden="true">*</span></label>
+      <input id={id('name')} name="name" type="text" autocomplete="name" required maxlength="120" />
+    </div>
+    <div class="field">
+      <label for={id('company')}>{FORM.company} <span class="req" aria-hidden="true">*</span></label>
+      <input id={id('company')} name="company" type="text" autocomplete="organization" required maxlength="160" />
+    </div>
+  </div>
+  <div class="row row-2">
+    <div class="field">
+      <label for={id('email')}>{FORM.email} <span class="req" aria-hidden="true">*</span></label>
+      <input id={id('email')} name="email" type="email" dir="ltr" autocomplete="email" required maxlength="254" />
+    </div>
+    <div class="field">
+      <label for={id('phone')}>{FORM.phone}</label>
+      <input id={id('phone')} name="phone" type="tel" dir="ltr" autocomplete="tel" maxlength="40" />
+    </div>
+  </div>
+  {source === 'contact-form' && (
+    <>
+      <div class="row row-2">
+        <div class="field">
+          <label for={id('country')}>{FORM.country} <span class="req" aria-hidden="true">*</span></label>
+          <select id={id('country')} name="country" required>
+            <option value="">{FORM.select}</option>
+            {opts(FORM.countries, 'uae').map((o) => <option value={o.v} selected={o.s}>{o.l}</option>)}
+          </select>
+        </div>
+        <div class="field">
+          <label for={id('companySize')}>{FORM.size} <span class="req" aria-hidden="true">*</span></label>
+          <select id={id('companySize')} name="companySize" required>
+            <option value="">{FORM.select}</option>
+            {opts(FORM.sizes).map((o) => <option value={o.v}>{o.l}</option>)}
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for={id('products')}>{FORM.products} <span class="req" aria-hidden="true">*</span></label>
+        <select id={id('products')} name="products" multiple required size={6} dir="ltr" style="text-align: start">
+          <option value="zoho-books">Zoho Books</option>
+          <option value="zoho-crm">Zoho CRM</option>
+          <option value="zoho-inventory">Zoho Inventory</option>
+          <option value="zoho-one">Zoho One</option>
+          <option value="zoho-creator">Zoho Creator</option>
+          <option value="zoho-desk">Zoho Desk</option>
+          <option value="zoho-people">Zoho People</option>
+          <option value="not-sure">{FORM.notSure}</option>
+        </select>
+        <p class="help">{FORM.productsHelp}</p>
+      </div>
+      <div class="row row-2">
+        <div class="field">
+          <label for={id('currentSystem')}>{FORM.system} <span class="req" aria-hidden="true">*</span></label>
+          <select id={id('currentSystem')} name="currentSystem" required>
+            <option value="">{FORM.select}</option>
+            {opts(FORM.systems).map((o) => <option value={o.v}>{o.l}</option>)}
+          </select>
+        </div>
+        <div class="field">
+          <label for={id('timeline')}>{FORM.timeline} <span class="req" aria-hidden="true">*</span></label>
+          <select id={id('timeline')} name="timeline" required>
+            <option value="">{FORM.select}</option>
+            {opts(FORM.timelines).map((o) => <option value={o.v}>{o.l}</option>)}
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for={id('budget')}>{FORM.budget}</label>
+        <select id={id('budget')} name="budget">
+          <option value="">{FORM.selectOptional}</option>
+          {opts(FORM.budgets).map((o) => <option value={o.v}>{o.l}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label for={id('service')}>{FORM.service}</label>
+        <select id={id('service')} name="service">
+          {opts(FORM.services).map((o) => <option value={o.v}>{o.l}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label for={id('message')}>{FORM.message}</label>
+        <textarea id={id('message')} name="message" maxlength="4000"></textarea>
+      </div>
+    </>
+  )}
+  <label class="consent">
+    <input type="checkbox" name="consent" required />
+    <span>{FORM.consent} <a href="/privacy-policy/" hreflang="en" lang="en">{FORM.consentLink}</a> {UI.englishOnly}.</span>
+  </label>
+  <div data-turnstile-host></div>
+  <noscript><p class="notice">{FORM.noscript} <a href={SITE.whatsapp.url} rel="noopener"><span class="ltr">{SITE.phone.display}</span></a>.</p></noscript>
+  <div><button class="btn btn-primary" type="submit">{FORM.submit}</button></div>
+  <p class="form-status" role="status" aria-live="polite" data-status></p>
+</form>

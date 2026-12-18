@@ -1,0 +1,45 @@
+{
+  // straitspartners.ae (UAE, English + Arabic): Astro site in ./dist served by this Worker, with its own D1 database and secrets.
+  // Deploy: npm run deploy (build, Turnstile key check, wrangler deploy). Go-live checklist: docs/UAE-SITE.md section 6.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "straitspartners-ae",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/*", "!/_astro/*", "!/fonts/*", "!/brand/*", "!/images/*", "!/og/*", "!/pagefind/*", "!/favicon*", "!/apple-touch-icon.png"]
+  },
+  "observability": { "enabled": true },
+  "vars": {
+    "ENVIRONMENT": "production",
+    "SITE_ORIGIN": "https://straitspartners.ae",
+    // OWNER TO CONFIRM: the Zoho data centre of the account that should receive UAE leads. These are the India
+    // deployment's values (US .com account); change them if the UAE leads go to a different Zoho account or region.
+    "ZOHO_ACCOUNTS_URL": "https://accounts.zoho.com",
+    "ZOHO_API_URL": "https://www.zohoapis.com",
+    "ZOHO_CUSTOM_FIELDS": "false",
+    "ZOHO_MAIL_API_URL": "https://mail.zoho.com",
+    // Inbox that receives every enquiry. It exists ONLY here, server-side (owner instruction, 15 Dec 2026):
+    // it must never appear in page HTML, mailto links or schema. npm run test:dist checks the built site for it.
+    // MAIL_FROM is deliberately unset: the Worker then sends from MAIL_TO, which must be a mailbox in the
+    // Zoho Mail account behind ZOHO_MAIL_ACCOUNT_ID (set that as a secret/var once the mailbox exists).
+    "MAIL_TO": "connect@straitspartners.in",
+    // No careers pages on the UAE site: /api/apply answers 404 and the daily careers digest is not sent.
+    "CAREERS_ENABLED": "false"
+    // ZOHO_LEAD_OWNER_ID intentionally omitted: the India value is a user id in the India team's CRM.
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "straitspartners-leads-ae",
+      // OWNER STEP: run `npx wrangler d1 create straitspartners-leads-ae` and paste the returned id here before deploying.
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "migrations_dir": "worker/migrations"
+    }
+  ],
+  // Lead retry queue every 15 minutes (CAREERS_ENABLED=false: the 17:00 IST tick retries leads instead of sending the careers digest).
+  "triggers": { "crons": ["*/15 * * * *"] }
+}

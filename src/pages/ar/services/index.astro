@@ -1,0 +1,55 @@
+---
+import BaseAr from '@/layouts/BaseAr.astro';
+import PageHeadAr from '@/components/PageHeadAr.astro';
+import CtaBandAr from '@/components/CtaBandAr.astro';
+import Icon from '@/components/Icon.astro';
+import { HOME, SERVICES_PAGE as S, UI } from '@/lib/ar';
+import { SITE, abs } from '@/lib/site';
+import { pageGraph } from '@/lib/page';
+import { serviceNode } from '@/lib/schema';
+
+const icons: Record<string, string> = {
+  'consulting-implementation': 'consult',
+  'data-migration': 'migrate',
+  'training-support': 'support',
+  'zoho-development': 'dev',
+  'web-design-marketing': 'web',
+};
+const jsonLd = pageGraph({
+  path: '/ar/services/',
+  title: S.title,
+  description: S.description,
+  lang: 'ar',
+  type: 'CollectionPage',
+  crumbs: [{ name: 'الخدمات', path: '/ar/services/' }],
+  extra: [serviceNode({ url: abs('/ar/services/'), name: 'Zoho + AI services', description: S.description, serviceType: 'Zoho consulting and implementation' })],
+});
+---
+<BaseAr title={S.title} description={S.description} path="/ar/services/" jsonLd={jsonLd}>
+  <PageHeadAr title={S.h1} answer={S.answer} crumbs={[{ name: UI.home, href: '/ar/' }, { name: 'الخدمات' }]} />
+  <section class="section">
+    <div class="container">
+      <h2 class="sr-only">خدماتنا</h2>
+      <div class="grid grid-3">
+        {HOME.services.map((s) => (
+          <a class="card" href={`/services/${s.id}/`} hreflang="en">
+            <span class="icon-tile"><Icon name={icons[s.id]} /></span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            <span class="more">{S.cardAction}</span>
+          </a>
+        ))}
+      </div>
+      <div class="section-head" style="margin-top: 3rem">
+        <h2 id="method">{S.method.title}</h2>
+      </div>
+      <ol class="grid grid-4 steps">
+        {S.method.steps.map((st, i) => (
+          <li class="card"><span class="step-n" aria-hidden="true">{i + 1}</span><h3>{st.title}</h3><p>{st.text}</p></li>
+        ))}
+      </ol>
+      <p class="section-exit" style="margin-top: 1.5rem"><a class="btn btn-primary" href={SITE.bookingUrl} rel="noopener" data-cta="services-book">{UI.book}</a></p>
+    </div>
+  </section>
+  <section class="section" style="padding-top: 0"><div class="container"><CtaBandAr /></div></section>
+</BaseAr>

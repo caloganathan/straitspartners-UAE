@@ -1,0 +1,257 @@
+/* v3.3 (14 Oct 2026): larger official Zoho icons in the hero orbit, each in a glass disc with a spinning colour halo,
+   a breathing glow and a staggered pop-in. Comet arcs travel round both orbits. Transform and opacity only. */
+.ai-stage {
+  max-width: 600px;
+}
+.ai-orbit-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+}
+.ai-orbit-wrap .ai-core {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ai-core .comet {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+.ai-core .comet-in {
+  stroke-dasharray: 70 810;
+}
+.ai-core .comet-out {
+  stroke-dasharray: 110 1436;
+}
+.core-icon {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -112%);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgb(255 255 255 / 18%), 0 8px 24px rgb(0 0 0 / 30%);
+}
+.core-icon img {
+  width: 36px;
+  height: 36px;
+}
+.ai-core .core-label {
+  font-size: 26px;
+}
+.node-layer {
+  position: absolute;
+  inset: 0;
+}
+.app-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 0;
+  height: 0;
+}
+.app-node-spin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  --r: 32px;
+  display: grid;
+  justify-items: center;
+  transform: translate(-50%, calc(var(--r) * -1));
+  transform-origin: 50% var(--r);
+}
+.app-node-out .app-node-spin {
+  --r: 28px;
+}
+.app-node-disc::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  box-shadow: 0 0 30px 6px rgb(167 139 250 / 65%);
+  opacity: 0.25;
+}
+.app-node-halo {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 74px;
+  height: 74px;
+  margin-left: -37px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #7fdbff, #a78bfa, #fba841, #e52326, #0d9549, #7fdbff);
+  opacity: 0.85;
+  -webkit-mask: radial-gradient(circle, transparent 31px, #000 32px);
+  mask: radial-gradient(circle, transparent 31px, #000 32px);
+}
+.app-node-disc {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgb(11 36 71 / 60%), 0 10px 28px rgb(0 0 0 / 35%), 0 0 26px rgb(127 219 255 / 35%);
+}
+.app-node-disc img {
+  width: 40px;
+  height: 40px;
+}
+.app-node-label {
+  margin-top: 0.45rem;
+  padding: 0.12rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: rgb(7 26 53 / 80%);
+  border: 1px solid rgb(127 219 255 / 30%);
+  color: #fff;
+  font: 700 0.78rem var(--font-display);
+  white-space: nowrap;
+}
+.app-node-out .app-node-disc {
+  width: 56px;
+  height: 56px;
+}
+.app-node-out .app-node-disc img {
+  width: 34px;
+  height: 34px;
+}
+.app-node-out .app-node-halo {
+  top: -5px;
+  width: 66px;
+  height: 66px;
+  margin-left: -33px;
+  -webkit-mask: radial-gradient(circle, transparent 27px, #000 28px);
+  mask: radial-gradient(circle, transparent 27px, #000 28px);
+}
+@media (max-width: 1279px) {
+  .app-node-spin {
+    --r: 27px;
+  }
+  .app-node-out .app-node-spin {
+    --r: 24px;
+  }
+  .app-node-disc {
+    width: 54px;
+    height: 54px;
+  }
+  .app-node-disc img {
+    width: 34px;
+    height: 34px;
+  }
+  .app-node-halo {
+    width: 64px;
+    height: 64px;
+    margin-left: -32px;
+    -webkit-mask: radial-gradient(circle, transparent 26px, #000 27px);
+    mask: radial-gradient(circle, transparent 26px, #000 27px);
+  }
+  .app-node-out .app-node-disc {
+    width: 48px;
+    height: 48px;
+  }
+  .app-node-out .app-node-disc img {
+    width: 30px;
+    height: 30px;
+  }
+  .app-node-out .app-node-halo {
+    width: 58px;
+    height: 58px;
+    margin-left: -29px;
+    -webkit-mask: radial-gradient(circle, transparent 23px, #000 24px);
+    mask: radial-gradient(circle, transparent 23px, #000 24px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .node-layer {
+    animation: spin 110s linear infinite;
+  }
+  .app-node-spin {
+    animation: spin-upright 110s linear infinite;
+  }
+  .app-node-halo {
+    animation: spin 5s linear infinite;
+    animation-delay: calc(var(--i) * -0.6s);
+  }
+  .app-node-disc {
+    animation: node-pop 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+    animation-delay: calc(0.3s + var(--i) * 0.09s);
+  }
+  .app-node-disc::after {
+    animation: glow-breathe 4s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -0.5s);
+  }
+  .ai-core .comet-in {
+    transform-origin: 300px 300px;
+    animation: spin 7s linear infinite;
+  }
+  .ai-core .comet-out {
+    transform-origin: 300px 300px;
+    animation: spin 12s linear infinite reverse;
+  }
+  .core-icon {
+    animation: core-float 6s ease-in-out infinite;
+  }
+  @keyframes spin-upright {
+    from {
+      transform: translate(-50%, calc(var(--r) * -1)) rotate(0deg);
+    }
+    to {
+      transform: translate(-50%, calc(var(--r) * -1)) rotate(-360deg);
+    }
+  }
+  @keyframes node-pop {
+    from {
+      transform: scale(0.4);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  @keyframes glow-breathe {
+    50% {
+      opacity: 0.9;
+    }
+  }
+  @keyframes core-float {
+    50% {
+      transform: translate(-50%, -122%);
+    }
+  }
+}
+
+/* Official Zoho icon tile used on product cards and pages */
+.app-icon {
+  display: inline-grid;
+  place-items: center;
+  width: calc(var(--s, 36px) + 18px);
+  height: calc(var(--s, 36px) + 18px);
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 14px rgb(11 36 71 / 8%);
+  margin-bottom: 1rem;
+}
+.app-icon img {
+  width: var(--s, 36px);
+  height: var(--s, 36px);
+}
+
+/* Keep the AI console clear of the outer orbit */
+.ai-orbit-wrap + .ai-console {
+  margin-top: 2.2rem;
+}
+.ai-core .comet-in {
+  stroke-dasharray: 76 867;
+}
+.ai-core .comet-out {
+  stroke-dasharray: 120 1526;
+}

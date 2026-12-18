@@ -1,0 +1,32 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import { SITE } from '@/lib/site';
+import { pageGraph } from '@/lib/page';
+
+const title = 'Editorial Policy: How We Check Facts | Straits Partners';
+const description = 'How Straits Partners writes and checks the content on this website: vendor sources, review dates, no invented figures and how to report an error.';
+const answer = 'Every Zoho fact on this website is checked against Zoho\'s own material and dated. We do not publish invented figures, client names without permission, or ranking claims. Vendor facts are re-checked at least every 90 days. If you spot an error, tell us through the contact form and we will correct it.';
+const jsonLd = pageGraph({ path: '/editorial-policy/', title, description, crumbs: [{ name: 'Editorial policy', path: '/editorial-policy/' }] });
+---
+<Base title={title} description={description} path="/editorial-policy/" jsonLd={jsonLd}>
+  <PageHead title="Editorial policy" answer={answer} crumbs={[{ name: 'Home', href: '/' }, { name: 'Editorial policy' }]} />
+  <section class="section">
+    <div class="container prose">
+      <h2 id="sources">Sources</h2>
+      <p>On product and service pages, when we describe what a Zoho product does, we write "Zoho states" or "Zoho lists" and link the Zoho page we read. Insights articles are our own analysis, written in our own words: before publishing, we check every vendor, legal and regulatory fact against the vendor's or regulator's own material and keep those references on internal record. Each page shows the date its facts were last checked.</p>
+      <h2 id="what-we-will-not-publish">What we will not publish</h2>
+      <ul>
+        <li>Statistics, client names or testimonials that we cannot prove or have no permission to use</li>
+        <li>Ranking or exclusivity claims about ourselves</li>
+        <li>Prices: we quote after scoping</li>
+      </ul>
+      <h2 id="review-cycle">Review cycle</h2>
+      <p>Vendor facts are re-checked at least every 90 days, and whenever a section that makes a vendor claim is edited. Our build refuses to publish a page whose review date is older than 90 days.</p>
+      <h2 id="corrections">Corrections</h2>
+      <p>Use the <a href="/contact/">contact form</a> or <a href={SITE.whatsapp.url} rel="noopener" target="_blank">WhatsApp</a> with the page and the error. We correct confirmed errors and update the review date.</p>
+      <h2 id="ai-assistance">AI assistance</h2>
+      <p>We may use AI tools to draft or edit text. A person checks every fact against its source before anything is published, whether or not the source is linked on the page.</p>
+    </div>
+  </section>
+</Base>

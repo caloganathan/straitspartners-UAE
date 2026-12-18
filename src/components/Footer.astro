@@ -1,0 +1,67 @@
+---
+import { CLAIMS, FINDER, SITE } from '@/lib/site';
+import Icon from './Icon.astro';
+import PartnerBadges from './PartnerBadges.astro';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer" data-pagefind-ignore>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="footer-brand" href="/">
+          <span class="mark"><img src="/brand/straits-mark.png" width="48" height="38" alt="" loading="lazy" /></span>
+          {SITE.name}
+        </a>
+        <p class="footer-partner"><strong>{CLAIMS.c1} · {CLAIMS.c2}</strong>{CLAIMS.c3Enabled && <> · {CLAIMS.c3}</>}</p>
+        <p>{SITE.tagline}. Serving SME and mid-size clients in {SITE.marketsText}. Offices in {SITE.offices.join(', ')}.</p>
+        <ul class="social" aria-label="Straits Partners on social media">
+          {SITE.social.map((s) => (
+            <li><a href={s.url} rel="noopener me" target="_blank" aria-label={`${SITE.name} on ${s.name}`}><Icon name={s.icon} size={20} /></a></li>
+          ))}
+          <li><a href={SITE.whatsapp.url} rel="noopener" target="_blank" aria-label={`WhatsApp ${SITE.phone.display}`}><Icon name="whatsapp" size={20} /></a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <ul class="footer-list">
+          <li><a href="/services/">All services</a></li>
+          <li><a href="/zoho-ai/">Zoho + AI</a></li>
+          <li><a href="/services/consulting-implementation/">Consulting and implementation</a></li>
+          <li><a href="/services/data-migration/">Data migration</a></li>
+          <li><a href="/services/training-support/">Training and support</a></li>
+          <li><a href="/services/zoho-development/">Zoho development</a></li>
+          <li><a href="/services/web-design-marketing/">Web, design and marketing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Company</h2>
+        <ul class="footer-list">
+          <li><a href={FINDER.href}>{FINDER.label}</a></li>
+          <li><a href="/zoho-products/">Zoho products</a></li>
+          <li><a href="/blogs/">Insights</a></li>
+          <li><a href="/free-n8n-workflows/">Free n8n workflows</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/zoho-partner-uae/">Zoho partner in the UAE</a></li>
+          <li><a href="/ar/" hreflang="ar" lang="ar">العربية</a></li>
+          <li><a href="/editorial-policy/">Editorial policy</a></li>
+          <li><a href="/privacy-policy/">Privacy policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul class="footer-list">
+          <li class="contact-phone"><Icon name="whatsapp" size={16} /> <a href={SITE.whatsapp.url} rel="noopener" target="_blank" aria-label={`WhatsApp ${SITE.phone.display}`}>WhatsApp <span class="ltr">{SITE.phone.display}</span></a></li>
+          <li class="addr"><Icon name="pin" size={16} /> <address>{SITE.addressLines.map((l, i) => <>{i > 0 && <br />}{l}</>)}</address></li>
+          <li><a href="/contact/">Enquiry form</a> · <a href={SITE.bookingUrl} rel="noopener">Book a Consultation</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-badges">
+      <PartnerBadges variant="footer" />
+    </div>
+    <div class="footer-legal">
+      <p>&copy; {year} {SITE.legalName}. All rights reserved.</p>
+      <p>{SITE.trademark}</p>
+    </div>
+  </div>
+</footer>

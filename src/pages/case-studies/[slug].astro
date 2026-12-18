@@ -1,0 +1,60 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import Faq from '@/components/Faq.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { abs } from '@/lib/site';
+import { pageGraph } from '@/lib/page';
+
+/** One page per approved case study. No entries, no pages. */
+export async function getStaticPaths() {
+  return (await getCollection('caseStudies')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const path = `/case-studies/${entry.id}/`;
+const jsonLd = pageGraph({
+  path,
+  title: d.seoTitle,
+  description: d.description,
+  crumbs: [{ name: 'Case studies', path: '/case-studies/' }, { name: d.title, path }],
+  faq: d.faq,
+  type: 'Article',
+  datePublished: d.date,
+});
+---
+<Base title={d.seoTitle} description={d.description} path={path} jsonLd={jsonLd} ogType="article" datePublished={d.date}>
+  <PageHead title={d.title} answer={d.answer} eyebrow="Case study" crumbs={[{ name: 'Home', href: '/' }, { name: 'Case studies', href: '/case-studies/' }, { name: d.title }]} />
+  <section class="section">
+    <div class="container layout-2">
+      <article class="prose">
+        <h2>The challenge</h2>
+        <p>{d.challenge}</p>
+        <h2>What we did</h2>
+        <ul>{d.approach.map((a) => <li>{a}</li>)}</ul>
+        <h2>Results</h2>
+        <table>
+          <thead><tr><th>Measure</th><th>Result</th><th>Basis</th></tr></thead>
+          <tbody>{d.results.map((r) => <tr><td>{r.metric}</td><td>{r.value}</td><td>{r.evidence}</td></tr>)}</tbody>
+        </table>
+        <Content />
+        {d.quote && <blockquote><p>{d.quote.text}</p><footer>{d.quote.name}, {d.quote.role}</footer></blockquote>}
+        {d.faq && <Faq items={d.faq} />}
+      </article>
+      <aside class="aside">
+        <div class="facts">
+          <h2>At a glance</h2>
+          <ul>
+            <li>Client: {d.client}</li>
+            <li>Industry: {d.industry}</li>
+            <li>Country: {d.country}</li>
+            <li>Zoho products: {d.products.join(', ')}</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <section class="section" style="padding-top: 0"><div class="container"><CtaBand /></div></section>
+</Base>

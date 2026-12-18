@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { pageGraph, fmtDate, contentDate } from '@/lib/page';
+
+const title = 'Zoho Insights and Guides | Straits Partners';
+const description = 'Practical guides on Zoho CRM, Books, Inventory, SalesIQ and integrations, written by Straits Partners with each vendor fact tied to a source.';
+const answer = 'Straits Partners publishes practical guides on running your business with Zoho: CRM, accounting, inventory, live chat, recruitment and integration. Each guide states what the vendor documents, links to the source and shows the date we last checked it, so you can rely on the facts and check them.';
+const articles = (await getCollection('articles')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+// Same rule as the /blogs/ sitemap lastmod: the later of the page's own last change and the newest article it lists.
+const hubModified = new Date(Math.max(contentDate('/blogs/')?.getTime() ?? 0, ...articles.map((a) => a.data.updated.getTime())));
+const jsonLd = pageGraph({ path: '/blogs/', title, description, crumbs: [{ name: 'Insights', path: '/blogs/' }], type: 'CollectionPage', dateModified: hubModified, itemList: articles.map((a) => ({ name: a.data.title, path: `/blogs/${a.id}/` })) });
+---
+<Base title={title} description={description} path="/blogs/" jsonLd={jsonLd}>
+  <PageHead title="Zoho insights and guides" answer={answer} crumbs={[{ name: 'Home', href: '/' }, { name: 'Insights' }]} />
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-3">
+        {articles.map((a) => (
+          <a class="card" href={`/blogs/${a.id}/`}>
+            <img class="card-cover" src={`/images/blog/${a.data.cover ?? a.id}.webp`} width="1200" height="450" alt="" loading="lazy" />
+            <h2 style="font-size: 1.2rem">{a.data.title}</h2>
+            <p>{a.data.description}</p>
+            <span class="more">{fmtDate(a.data.date)}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section" style="padding-top: 0"><div class="container"><CtaBand /></div></section>
+</Base>

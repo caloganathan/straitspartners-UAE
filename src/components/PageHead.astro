@@ -1,0 +1,28 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+interface Props {
+  title: string;
+  /** Answer block (handover v2 AEO-04): a direct answer to the page's main question, from existing page copy only. */
+  answer?: string;
+  /** Optional "Key facts" list shown under the answer. Only facts already stated in the page's own content. */
+  keyFacts?: readonly string[];
+  eyebrow?: string;
+  crumbs: { name: string; href?: string }[];
+}
+const { title, answer, keyFacts = [], eyebrow, crumbs } = Astro.props;
+---
+<section class="page-head">
+  <div class="container">
+    <Breadcrumbs items={crumbs} />
+    {eyebrow && <span class="kicker" style="color: var(--link)">{eyebrow}</span>}
+    <h1>{title}</h1>
+    {answer && <p class="answer" data-answer>{answer}</p>}
+    {keyFacts.length > 0 && (
+      <div class="key-facts" data-key-facts>
+        <p class="key-facts-title">Key facts</p>
+        <ul>{keyFacts.map((f) => <li>{f}</li>)}</ul>
+      </div>
+    )}
+    <slot />
+  </div>
+</section>

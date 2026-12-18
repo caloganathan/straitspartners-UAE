@@ -1,0 +1,141 @@
+---
+import BaseAr from '@/layouts/BaseAr.astro';
+import AiCore from '@/components/AiCore.astro';
+import PartnerBadges from '@/components/PartnerBadges.astro';
+import Icon from '@/components/Icon.astro';
+import Faq from '@/components/Faq.astro';
+import CtaBandAr from '@/components/CtaBandAr.astro';
+import { HOME, UI } from '@/lib/ar';
+import { CLAIMS, SITE } from '@/lib/site';
+import { pageGraph } from '@/lib/page';
+import { serviceNode } from '@/lib/schema';
+import { abs } from '@/lib/site';
+
+const { title, description, hero } = HOME;
+const icons: Record<string, string> = {
+  'consulting-implementation': 'consult',
+  'data-migration': 'migrate',
+  'training-support': 'support',
+  'zoho-development': 'dev',
+  'web-design-marketing': 'web',
+};
+const roleIcons = ['dev', 'books', 'consult'];
+const jsonLd = pageGraph({
+  path: '/ar/',
+  title,
+  description,
+  lang: 'ar',
+  crumbs: [],
+  faq: HOME.faq.map((f) => ({ q: f.q, a: f.a })),
+  extra: [serviceNode({ url: abs('/ar/'), name: 'Zoho + AI consulting', description, serviceType: 'Zoho consulting and implementation' })],
+});
+---
+<BaseAr title={title} description={description} path="/ar/" jsonLd={jsonLd}>
+  <section class="hero-ai hero-light hero-gulf">
+    <div class="container hero-ai-grid">
+      <div class="hero-copy">
+        <ul class="proof-strip rise" style="--d: 0.1s" aria-label="صفة شراكتنا مع Zoho">
+          <li dir="ltr" lang="en"><span class="pulse-dot" aria-hidden="true"></span>{CLAIMS.c1}</li>
+          <li dir="ltr" lang="en">{CLAIMS.c2}</li>
+          {CLAIMS.c3Enabled && <li dir="ltr" lang="en">{CLAIMS.c3}</li>}
+        </ul>
+        <h1><span class="grad">{hero.h1Lead}</span> {hero.h1Tail}</h1>
+        <p class="lead rise" style="--d: 0.2s">{hero.lead}</p>
+        <div class="hero-actions rise" style="--d: 0.3s">
+          <a class="btn btn-primary btn-lg" href={SITE.bookingUrl} rel="noopener" data-cta="hero-book">{hero.primary} <Icon name="arrow" size={18} /></a>
+          <a class="btn btn-ghost-light btn-lg" href="/ar/services/" data-cta="hero-services">{hero.secondary}</a>
+        </div>
+        <div class="hero-team rise" style="--d: 0.4s">
+          <p class="hero-team-title" id="hero-team-title"><span class="hero-team-rule" aria-hidden="true"></span>{hero.teamTitle}</p>
+          <ul class="hero-team-roles" aria-labelledby="hero-team-title">
+            {hero.roles.map((r, i) => (
+              <li class={['role-tech', 'role-fin', 'role-func'][i]}><span class="role-icon" aria-hidden="true"><Icon name={roleIcons[i]} size={18} /></span><span class="role-text"><strong>{r.name}</strong><small>{r.text}</small></span></li>
+            ))}
+          </ul>
+          <p class="hero-team-note">{hero.teamNote}</p>
+        </div>
+      </div>
+      <div class="stage-in hero-visual" aria-hidden="true"><div class="parallax"><AiCore /></div></div>
+    </div>
+  </section>
+
+  <section class="proof-bar" aria-labelledby="proof-title">
+    <div class="container proof-bar-row">
+      <p class="proof-bar-title" id="proof-title">{HOME.badges.title}</p>
+      <PartnerBadges variant="band" />
+      <a class="proof-bar-link" href="/ar/about/#partner-status">{HOME.badges.link}</a>
+    </div>
+  </section>
+
+  <section class="section section-alt router" aria-labelledby="router-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">{HOME.router.kicker}</p>
+        <h2 id="router-title">{HOME.router.title}</h2>
+      </div>
+      <ul class="router-grid">
+        {HOME.router.items.map((s) => (
+          <li>
+            <a class="card router-card reveal" href={s.href} hreflang={s.href.startsWith('/ar/') ? 'ar' : 'en'}>
+              <span class="router-who">{s.who}</span>
+              <h3>{s.need}</h3>
+              <p>{s.text}</p>
+              <span class="more">{s.action}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 id="what-we-do">{HOME.what.title}</h2>
+        <p>{HOME.what.answer}</p>
+      </div>
+      <div class="grid grid-3">
+        {HOME.services.map((s) => (
+          <a class="card reveal" href={`/services/${s.id}/`} hreflang="en">
+            <span class="icon-tile"><Icon name={icons[s.id]} /></span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            <span class="more">{UI.readMore} {UI.englishOnly}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section uae-band" aria-labelledby="uae-title">
+    <div class="container uae-grid">
+      <div class="reveal">
+        <p class="kicker" style="color: var(--orange)">{HOME.uae.kicker}</p>
+        <h2 id="uae-title">{HOME.uae.title}</h2>
+        <p>{HOME.uae.p1}</p>
+        <p>{HOME.uae.p2}</p>
+        <p>{HOME.uae.p3}</p>
+        <p class="hero-actions" style="margin: 1.2rem 0 0">
+          <a class="btn btn-primary" href={HOME.uae.ctaHref} hreflang="en" data-cta="uae-guide">{HOME.uae.cta}</a>
+          <a class="btn btn-ghost-light" href="/ar/zoho-partner-uae/" data-cta="uae-page">{HOME.uae.cta2}</a>
+        </p>
+      </div>
+      <ul class="phase-list reveal" aria-label="مراحل الفوترة الإلكترونية في الإمارات">
+        <li><span class="phase-date">1 يناير 2027</span><span class="phase-who">إيرادات 50 مليون درهم إماراتي فأكثر</span><span class="phase-note">المرحلة 1، إلزامية</span></li>
+        <li><span class="phase-date">1 يوليو 2027</span><span class="phase-who">إيرادات أقل من 50 مليون درهم إماراتي</span><span class="phase-note">المرحلة 2، إلزامية. تعيين مزوّد الخدمة قبل 31 مارس 2027</span></li>
+        <li><span class="phase-date">1 أكتوبر 2027</span><span class="phase-who">الجهات الحكومية</span><span class="phase-note">المرحلة 3، إلزامية. تعيين مزوّد الخدمة قبل 31 مارس 2027</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container prose" style="max-width: 52rem">
+      <Faq items={[...HOME.faq]} heading={HOME.faqTitle} />
+      <p class="section-exit">سؤال آخر؟ <a href="/ar/contact/">راسلونا عبر النموذج</a> أو تواصلوا معنا عبر <a href={SITE.whatsapp.url} rel="noopener" target="_blank">واتساب <span class="ltr">{SITE.phone.display}</span></a>.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="container"><CtaBandAr /></div>
+  </section>
+</BaseAr>

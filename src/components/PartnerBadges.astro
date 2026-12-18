@@ -1,0 +1,23 @@
+---
+import { PARTNER_BADGES } from '@/lib/site';
+/**
+ * Official Zoho partner badges, unaltered, each on a white plate. Height is capped below the site logo size
+ * and the badges never sit beside Zoho app icons (Zoho partner branding guidelines).
+ */
+interface Props {
+  variant?: 'hero' | 'band' | 'footer';
+  heading?: string;
+}
+const { variant = 'band', heading } = Astro.props;
+const h = variant === 'footer' ? 30 : 40;
+---
+<div class={`badges badges-${variant}`}>
+  {heading && <p class="badges-head">{heading}</p>}
+  <ul class="badge-list">
+    {PARTNER_BADGES.map((b) => (
+      <li class="badge-plate">
+        <img src={b.src} alt={b.name} width={Math.round((b.w / b.h) * h)} height={h} loading={variant === 'footer' ? 'lazy' : 'eager'} decoding="async" />
+      </li>
+    ))}
+  </ul>
+</div>

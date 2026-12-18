@@ -1,0 +1,20 @@
+---
+import { FINDER, SITE } from '@/lib/site';
+import Icon from './Icon.astro';
+interface Props {
+  title?: string;
+  text?: string;
+}
+const { title = 'Tell us what you want Zoho + AI to do for your business', text = `Book a consultation with our team, get an instant suggested plan from the requirement finder, or reach us on WhatsApp at ${SITE.phone.display}.` } = Astro.props;
+---
+<div class="cta-band">
+  <div>
+    <h2>{title}</h2>
+    <p>{text}</p>
+  </div>
+  <div class="cta-actions">
+    <a class="btn btn-primary" href={SITE.bookingUrl} rel="noopener" data-cta="band-book">Book a Consultation</a>
+    <a class="btn btn-ghost-light" href={FINDER.href} data-cta="band-finder">{FINDER.label}</a>
+    <a class="btn btn-wa" href={SITE.whatsapp.url} rel="noopener" target="_blank" data-cta="band-whatsapp"><Icon name="whatsapp" size={18} /> WhatsApp</a>
+  </div>
+</div>

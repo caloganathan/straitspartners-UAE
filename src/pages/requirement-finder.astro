@@ -1,0 +1,77 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import PartnerBadges from '@/components/PartnerBadges.astro';
+import Icon from '@/components/Icon.astro';
+import Faq from '@/components/Faq.astro';
+import { APP_ICONS, SITE } from '@/lib/site';
+import { pageGraph } from '@/lib/page';
+import finder from '@/data/finder.json';
+
+const title = 'Zoho Requirement Finder: Your Zoho Plan | Straits Partners';
+const description = 'Answer seven questions and get a suggested Zoho + AI plan instantly, then send it to Straits Partners by form or WhatsApp.';
+const answer = 'The requirement finder asks seven plain questions about your business, your tools and where AI could help. It suggests the Zoho applications and services that fit, instantly and without sign-up. If you want, send the plan to our team: it reaches our team and our CRM, or you can share it on WhatsApp at +971 52 150 6786.';
+
+const products = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
+const payload = {
+  ...finder,
+  products: Object.fromEntries(products.map((p) => [p.id, { name: p.data.title, href: `/zoho-products/${p.id}/`, icon: APP_ICONS[p.id], desc: p.data.description }])),
+  serviceInfo: {
+    'consulting-implementation': { name: 'Consulting and implementation', href: '/services/consulting-implementation/' },
+    'data-migration': { name: 'Data migration', href: '/services/data-migration/' },
+    'training-support': { name: 'Training and support', href: '/services/training-support/' },
+    'zoho-development': { name: 'Zoho development', href: '/services/zoho-development/' },
+    'web-design-marketing': { name: 'Web, design and marketing', href: '/services/web-design-marketing/' },
+    'zoho-ai': { name: 'Zoho + AI', href: '/zoho-ai/' },
+  },
+  contact: { email: SITE.email, phone: SITE.phone.display, tel: SITE.phone.tel, whatsapp: SITE.whatsapp.url },
+};
+const faq = [
+  { q: 'Is the requirement finder free?', a: 'Yes. You see your suggested plan immediately, without sign-up. Sending it to us is optional.' },
+  { q: 'Does it use AI to decide?', a: 'No. It uses simple published rules that match your answers to Zoho applications and services. A person on our team reviews every plan you send.' },
+  { q: 'What happens after I send my plan?', a: 'It is delivered to our team inbox and recorded in our CRM. We reply by email to arrange a scoping call. You can also message us on WhatsApp.' },
+  { q: 'Is the plan a quote?', a: 'No. It is a starting point. We confirm the right Zoho editions and scope in a short call, then quote licence, implementation and maintenance separately.' },
+];
+const jsonLd = pageGraph({ path: '/requirement-finder/', title, description, crumbs: [{ name: 'Requirement finder', path: '/requirement-finder/' }], faq });
+---
+<Base title={title} description={description} path="/requirement-finder/" jsonLd={jsonLd}>
+  <section class="finder-page">
+    <div class="container">
+      <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Requirement finder' }]} />
+      <span class="kicker">Zoho + AI requirement finder</span>
+      <h1>Find the Zoho + AI stack that fits your business</h1>
+      <p class="answer">{answer}</p>
+      <div class="finder-layout">
+        <div class="finder-shell" data-finder>
+          <noscript>
+            <p>The finder needs JavaScript. You can still reach us: <a href="/contact/">contact form</a> or <a href={SITE.whatsapp.url}>WhatsApp {SITE.phone.display}</a>.</p>
+          </noscript>
+        </div>
+        <aside class="finder-side">
+          <div class="glass">
+            <h2>What you get</h2>
+            <ul>
+              <li>Suggested Zoho applications, with the reason for each</li>
+              <li>The services around them: migration, development, AI</li>
+              <li>A summary you can send or keep</li>
+            </ul>
+          </div>
+          <div class="glass">
+            <h2>Talk to a person</h2>
+            <a class="btn btn-wa" href={SITE.whatsapp.url} rel="noopener" target="_blank"><Icon name="whatsapp" size={18} /> WhatsApp us</a>
+          </div>
+          <div class="glass">
+            <h2>Zoho partner credentials</h2>
+            <PartnerBadges variant="hero" />
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose"><Faq items={faq} /></div>
+  </section>
+  <script type="application/json" id="finder-data" set:html={JSON.stringify(payload).replace(/</g, '\\u003c')} />
+  <script src="../scripts/finder.ts"></script>
+</Base>

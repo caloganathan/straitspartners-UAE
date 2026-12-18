@@ -1,0 +1,34 @@
+---
+/** Hero visual: Zoho apps connected around the customer's own process. Pure SVG and CSS; no images. */
+const nodes = [
+  { id: 'crm', label: 'CRM', x: 260, y: 40 },
+  { id: 'books', label: 'Books', x: 440, y: 130 },
+  { id: 'inv', label: 'Inventory', x: 440, y: 300 },
+  { id: 'people', label: 'People', x: 260, y: 390 },
+  { id: 'chat', label: 'SalesIQ', x: 80, y: 300 },
+  { id: 'creator', label: 'Creator', x: 80, y: 130 },
+];
+const cx = 260;
+const cy = 215;
+const w = 104;
+const h = 40;
+const colors = ['#1d6db7', '#fba841', '#0d9549', '#e52326', '#1d6db7', '#fba841'];
+---
+<svg class="system-map rise" style="--d: 0.3s" viewBox="0 0 520 430" role="img" aria-labelledby="map-t map-d">
+  <title id="map-t">Zoho applications connected around your process</title>
+  <desc id="map-d">Zoho CRM, Books, Inventory, People, SalesIQ and Creator, each connected to a central node labelled Your process.</desc>
+  <g class="map-lines" fill="none" stroke="#9fb3ce" stroke-width="1.5" opacity="0.7">
+    {nodes.map((n) => <path d={`M${cx} ${cy} L${n.x} ${n.y}`} />)}
+  </g>
+  <circle cx={cx} cy={cy} r="62" fill="#13315c" stroke="#fba841" stroke-width="2" />
+  <circle cx={cx} cy={cy} r="78" fill="none" stroke="#fff" stroke-opacity="0.18" />
+  <text x={cx} y={cy - 4} text-anchor="middle" fill="#fff" font-size="15">Your</text>
+  <text x={cx} y={cy + 16} text-anchor="middle" fill="#fff" font-size="15">process</text>
+  {nodes.map((n, i) => (
+    <g class="map-node" style={`--d: ${i * 0.6}s`}>
+      <rect x={n.x - w / 2} y={n.y - h / 2} width={w} height={h} rx="20" fill="#fff" />
+      <circle cx={n.x - w / 2 + 20} cy={n.y} r="6" fill={colors[i]} />
+      <text x={n.x + 8} y={n.y + 5} text-anchor="middle" fill="#0b2447" font-size="13">{n.label}</text>
+    </g>
+  ))}
+</svg>

@@ -1,0 +1,5 @@
+# Changes to the Worker, redirects, workflows and security headers need the owner's review.
+/worker/ @caloganathan
+/redirects/ @caloganathan
+/.github/ @caloganathan
+/wrangler.jsonc @caloganathan

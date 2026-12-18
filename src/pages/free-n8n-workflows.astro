@@ -1,0 +1,54 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import ContactForm from '@/components/ContactForm.astro';
+import Faq from '@/components/Faq.astro';
+import { pageGraph } from '@/lib/page';
+
+const title = 'Free n8n Workflows for Zoho | Straits Partners';
+const description = 'Free n8n workflow files for Zoho CRM, Zoho Desk and related tools, from Straits Partners. Request the JSON files by email.';
+const answer = 'Straits Partners shares free n8n workflow files for Zoho automation, such as meeting scheduling from Zoho CRM leads, CRM data-quality reports and AI-assisted deal follow-ups. Request the JSON files with the form below and we will email them to you. Test every workflow in a sandbox before using it with live data.';
+const flows = [
+  { t: 'Smart Meeting Scheduler', d: 'Schedule lead meetings using Zoho CRM, Google Calendar and Gemini AI.' },
+  { t: 'Data Quality Guardian', d: 'Audit Zoho CRM lead data quality and email an HTML report through Gmail.' },
+  { t: 'Jotform to Telegram Order Sync', d: 'Sync Jotform orders with a Telegram confirmation and a Zoho invoice.' },
+  { t: 'Buyer Persona Matcher', d: 'Match Zoho CRM contacts to buyer personas using LinkedIn, Phantombuster and OpenAI.' },
+  { t: 'AI-Personalised Deal Follow-ups', d: 'Draft follow-up messages from Zoho CRM deals and send them by email, Slack and WhatsApp using Gemini AI.' },
+  { t: 'Shopify Customer Sync and Lead Scoring', d: 'Sync Shopify customers into Zoho CRM and calculate customer value scores.' },
+  { t: 'AI Ticket Scoring and Upsell Alerts', d: 'Analyse Zoho Desk tickets with OpenAI, detect upsell opportunities and notify account managers in Zoho CRM.' },
+];
+const faq = [
+  { q: 'What is n8n?', a: 'n8n is a workflow automation tool that connects apps and services. Workflows are shared as JSON files that you import into your own n8n instance.' },
+  { q: 'Are the workflows free?', a: 'Yes. We share the files free of charge. Third-party services they connect to, such as AI providers, may have their own costs and terms.' },
+  { q: 'Can I use them with live data straight away?', a: 'We recommend testing each workflow in a sandbox first. You are responsible for credentials, permissions and the data you connect.' },
+  { q: 'Can you adapt a workflow to my process?', a: 'Yes. See our Zoho development service, or contact us with your requirement.' },
+];
+const jsonLd = pageGraph({ path: '/free-n8n-workflows/', title, description, crumbs: [{ name: 'Free n8n workflows', path: '/free-n8n-workflows/' }], faq });
+---
+<Base title={title} description={description} path="/free-n8n-workflows/" jsonLd={jsonLd} hasForm>
+  <PageHead title="Free n8n workflows for Zoho" answer={answer} crumbs={[{ name: 'Home', href: '/' }, { name: 'Free n8n workflows' }]} />
+  <section class="section">
+    <div class="container layout-2">
+      <div>
+        <h2 id="workflows-in-the-library">Workflows in the library</h2>
+        <div class="grid grid-2">
+          {flows.map((f) => (
+            <div class="card">
+              <span class="tag">n8n workflow · JSON</span>
+              <h3 style="margin-top: 0.7rem">{f.t}</h3>
+              <p class="mb-0">{f.d}</p>
+            </div>
+          ))}
+        </div>
+        <div class="prose" style="margin-top: 2.5rem"><Faq items={faq} /></div>
+      </div>
+      <aside class="aside">
+        <div class="card">
+          <h3 id="request-the-files">Request the files</h3>
+          <p>Fill in your details and we will email the workflow files.</p>
+          <ContactForm source="resource-library" submitLabel="Request the files" idPrefix="n8n" />
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>

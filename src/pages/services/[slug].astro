@@ -1,0 +1,71 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import Faq from '@/components/Faq.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import Sources from '@/components/Sources.astro';
+import Icon from '@/components/Icon.astro';
+import GccArch from '@/components/GccArch.astro';
+import ReviewLine from '@/components/ReviewLine.astro';
+import { abs, SITE } from '@/lib/site';
+import { pageGraph } from '@/lib/page';
+import { serviceNode } from '@/lib/schema';
+
+export async function getStaticPaths() {
+  const all = await getCollection('services');
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const path = `/services/${entry.id}/`;
+const jsonLd = pageGraph({
+  path,
+  title: d.seoTitle,
+  description: d.description,
+  crumbs: [{ name: 'Services', path: '/services/' }, { name: d.title, path }],
+  faq: d.faq,
+  dateModified: d.dateReviewed,
+  lastReviewed: d.dateReviewed,
+  extra: [serviceNode({ url: abs(path), name: d.title, description: d.description, serviceType: d.title })],
+});
+---
+<Base title={d.seoTitle} description={d.description} path={path} jsonLd={jsonLd} dateModified={d.dateReviewed}>
+  <PageHead title={d.title} answer={d.answer} keyFacts={d.keyFacts} eyebrow="Service" crumbs={[{ name: 'Home', href: '/' }, { name: 'Services', href: '/services/' }, { name: d.title }]}>
+    <ReviewLine dateReviewed={d.dateReviewed} />
+  </PageHead>
+  <section class="section">
+    <div class="container layout-2">
+      <div>
+        {entry.id === 'gcc-tech-stack' && <GccArch />}
+        <div class="prose"><Content /></div>
+        <h2 id="how-it-works" style="margin-top: 2rem">How it works</h2>
+        <ol class="steps">{d.steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
+        <h2 id="what-you-receive" style="margin-top: 2.5rem">What you receive</h2>
+        <ul class="checklist">{d.deliverables.map((x) => <li>{x}</li>)}</ul>
+        <Faq items={d.faq} />
+        <Sources sources={d.sources} dateReviewed={d.dateReviewed} />
+      </div>
+      <aside class="aside">
+        <div class="card">
+          <span class="icon-tile"><Icon name={d.icon} /></span>
+          <h3>Start with a scoping call</h3>
+          <p>Tell us what you want to achieve. We reply with questions, not a sales script.</p>
+          <a class="btn btn-primary" href={SITE.bookingUrl} rel="noopener" data-cta="aside-book">Book a Consultation</a>
+          <p class="aside-alt">Or <a href={`/contact/?service=${entry.id}`}>send an enquiry about this service</a>.</p>
+        </div>
+        <div class="facts">
+          <h2 id="how-we-quote">How we quote</h2>
+          <ul>
+            <li>Zoho licence, billed by Zoho</li>
+            <li>Our implementation work</li>
+            <li>Annual maintenance</li>
+            <li>Taxes extra. Figures on request after scoping.</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <section class="section" style="padding-top: 0"><div class="container"><CtaBand /></div></section>
+</Base>

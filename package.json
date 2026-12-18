@@ -1,0 +1,56 @@
+{
+  "name": "straitspartners-ae",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "straitspartners.ae (UAE, English + Arabic): Astro static build served by one Cloudflare Worker.",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/build-redirects.mjs && node scripts/build-lastmod.mjs && node scripts/build-map.mjs && node scripts/build-covers.mjs && astro build && node scripts/post-build.mjs && node scripts/market-postbuild.mjs",
+    "preview": "wrangler dev",
+    "check": "astro check",
+    "redirects": "node scripts/build-redirects.mjs",
+    "test": "node scripts/build-redirects.mjs && vitest run",
+    "test:e2e": "playwright test",
+    "test:banned": "node scripts/banned-terms.mjs",
+    "test:claims": "node scripts/check-claims.mjs",
+    "test:content": "node scripts/validate-content.mjs",
+    "test:dist": "node scripts/validate-dist.mjs",
+    "lighthouse": "lhci autorun",
+    "validate": "npm run test:secrets && npm run test:content && npm run check && npm run build && npm run test:dist && npm run test:banned && npm run test:claims && npm test",
+    "deploy": "npm run build && node scripts/require-turnstile.mjs && wrangler deploy",
+    "test:secrets": "node scripts/scan-secrets.mjs",
+    "test:live": "node scripts/test-redirects-live.mjs",
+    "covers": "node scripts/build-covers.mjs",
+    "preview:build": "wrangler preview",
+    "seo:audit": "node scripts/seo-audit.mjs",
+    "seo:lint": "node scripts/validate-dist.mjs --strict"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/plus-jakarta-sans": "^5.2.0",
+    "astro": "^7.3.8"
+  },
+  "devDependencies": {
+    "@astrojs/check": "latest",
+    "@axe-core/playwright": "^4.10.0",
+    "@cloudflare/workers-types": "latest",
+    "@fontsource/plus-jakarta-sans": "^5.3.0",
+    "@lhci/cli": "^0.15.0",
+    "@playwright/test": "^1.50.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "decap-cms": "^3.16.3",
+    "gray-matter": "^4.0.3",
+    "node-html-parser": "^9.0.4",
+    "pagefind": "^1.5.2",
+    "satori": "^0.47.1",
+    "sharp": "^0.35.5",
+    "typescript": "^5.9.0",
+    "vitest": "^5.0.3",
+    "wrangler": "^4.149.0",
+    "yaml": "^2.9.1"
+  }
+}

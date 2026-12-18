@@ -1,0 +1,49 @@
+---
+import { abs, alternatesFor, SITE } from '@/lib/site';
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import Icon from '@/components/Icon.astro';
+import Faq from '@/components/Faq.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { pageGraph } from '@/lib/page';
+import { serviceNode } from '@/lib/schema';
+
+const title = 'Zoho + AI Services for the UAE | Straits Partners';
+const description = 'Zoho + AI consulting, migration, training, development and support for SME and mid-size firms in the UAE and the wider Gulf, scoped in writing first.';
+const answer = `Straits Partners offers five Zoho + AI services for SME and mid-size firms in ${SITE.marketsText}: consulting and implementation, data migration, training and support, development with Deluge and APIs, and web, design and marketing work that feeds your CRM. Each is scoped in writing first and quoted in three parts: licence, implementation and maintenance.`;
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const faq = [
+  { q: 'Do you only work with Zoho?', a: 'Zoho is our focus. We also build websites and marketing that connect to Zoho CRM, and integrations between Zoho and other tools.' },
+  { q: 'How are projects priced?', a: 'We quote three parts separately: the Zoho licence, billed by Zoho; our implementation work; and annual maintenance. We share figures on request after scoping. Taxes are extra.' },
+  { q: 'Can you take over a Zoho set-up that someone else built?', a: 'Often yes. We review the current configuration first, tell you what we find, and agree what to keep, fix or rebuild.' },
+  { q: 'Which markets do you serve?', a: `We serve SME and mid-size firms in ${SITE.marketsText}, and agree working hours and language at the start of each project.` },
+];
+const jsonLd = pageGraph({ path: '/services/', title, description, crumbs: [{ name: 'Services', path: '/services/' }], faq, type: 'CollectionPage', itemList: services.map((s) => ({ name: s.data.title, path: `/services/${s.id}/` })), extra: [serviceNode({ url: abs('/services/'), name: 'Zoho + AI services', description, serviceType: 'Zoho consulting and implementation' })] });
+---
+<Base title={title} description={description} path="/services/" jsonLd={jsonLd} alternates={alternatesFor('/services/')}>
+  <PageHead title="Zoho + AI services for the UAE and the Gulf" answer={answer} crumbs={[{ name: 'Home', href: '/' }, { name: 'Services' }]} />
+  <section class="section">
+    <div class="container">
+      <h2 id="our-services" class="sr-only">Our services</h2>
+      <div class="grid grid-3">
+        {services.map((s) => (
+          <a class="card" href={`/services/${s.id}/`}>
+            <span class="icon-tile"><Icon name={s.data.icon} /></span>
+            <h3>{s.data.title}</h3>
+            <p>{s.data.description}</p>
+            <span class="more">Learn more</span>
+          </a>
+        ))}
+        <div class="card card-cta">
+          <h3 id="not-sure-which-service-you-need">Not sure which service you need?</h3>
+          <p>Describe the problem. We will tell you honestly where we can help and where we cannot.</p>
+          <a class="btn btn-primary" href={SITE.bookingUrl} rel="noopener" data-cta="aside-book">Book a Consultation</a>
+          <p class="aside-alt">Or <a href="/contact/">send an enquiry</a>.</p>
+        </div>
+      </div>
+      <div class="prose" style="margin-top: 3rem"><Faq items={faq} /></div>
+    </div>
+  </section>
+  <section class="section" style="padding-top: 0"><div class="container"><CtaBand /></div></section>
+</Base>

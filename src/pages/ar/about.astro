@@ -1,0 +1,49 @@
+---
+import BaseAr from '@/layouts/BaseAr.astro';
+import PageHeadAr from '@/components/PageHeadAr.astro';
+import CtaBandAr from '@/components/CtaBandAr.astro';
+import Icon from '@/components/Icon.astro';
+import { ABOUT as A, UI } from '@/lib/ar';
+import { SITE } from '@/lib/site';
+import { pageGraph } from '@/lib/page';
+
+const jsonLd = pageGraph({ path: '/ar/about/', title: A.title, description: A.description, lang: 'ar', type: 'AboutPage', crumbs: [{ name: 'عن الشركة', path: '/ar/about/' }] });
+---
+<BaseAr title={A.title} description={A.description} path="/ar/about/" jsonLd={jsonLd}>
+  <PageHeadAr title={A.h1} answer={A.answer} crumbs={[{ name: UI.home, href: '/ar/' }, { name: 'عن الشركة' }]} />
+  <section class="section">
+    <div class="container layout-2">
+      <div class="prose">
+        {A.sections.map((s) => <><h2>{s.h}</h2><p>{s.p}</p></>)}
+        <h2 id="how-we-work">{A.howTitle}</h2>
+        <ul>{A.how.map((h) => <li><strong>{h[0]}</strong> {h[1]}</li>)}</ul>
+        <h2 id="leadership">{A.leadTitle}</h2>
+        <p>{A.leadText}</p>
+        <p dir="ltr" style="text-align: start"><strong>CA Loganathan Anandan, FCA · CISA · CDPSE · CFE</strong></p>
+        <h2 id="partner-status">{A.statusTitle}</h2>
+        <dl class="claim-list">
+          {A.status.map((s) => <><dt dir="ltr" style="text-align: start">{s[0]}</dt><dd>{s[1]}</dd></>)}
+        </dl>
+      </div>
+      <aside class="aside">
+        <div class="facts">
+          <h2 id="company-details">{A.factsTitle}</h2>
+          <ul>
+            <li><span class="ltr">{SITE.legalName}</span></li>
+            <li>{A.factOffices}: <span class="ltr">{SITE.offices.join('، ')}</span></li>
+            <li>{A.factDubai}: <span dir="ltr" lang="en">{SITE.addressLines.join(', ')}</span></li>
+            <li>واتساب: <a href={SITE.whatsapp.url} rel="noopener" target="_blank"><span class="ltr">{SITE.phone.display}</span></a></li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="icon-tile"><Icon name="globe" /></span>
+          <h3 id="work-with-us">{A.workTitle}</h3>
+          <p>{A.workText}</p>
+          <a class="btn btn-primary" href={SITE.bookingUrl} rel="noopener" data-cta="aside-book">{UI.book}</a>
+          <p class="aside-alt">أو <a href="/ar/contact/">أرسلوا استفساراً</a>.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <section class="section" style="padding-top: 0"><div class="container"><CtaBandAr /></div></section>
+</BaseAr>

@@ -1,0 +1,79 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import Faq from '@/components/Faq.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import Icon from '@/components/Icon.astro';
+import { alternatesFor, CLAIMS, SITE, abs } from '@/lib/site';
+import { pageGraph } from '@/lib/page';
+import { serviceNode } from '@/lib/schema';
+
+/**
+ * Market page for the UAE. Facts on e-invoicing are the ones already published and reviewed in the UAE e-invoicing guide
+ * (27 Nov 2026); the data-centre line cites Zoho Corporation's announcement. Nothing here is new vendor claim.
+ */
+const title = 'Zoho + AI Partner in the UAE | Straits Partners';
+const description = 'Zoho Authorised Partner and Finance Premium Partner for SME and mid-size firms in the UAE: Zoho Books for UAE VAT and e-invoicing, CRM, migration and AI.';
+const answer = 'Straits Partners LLP is a Zoho Authorised Partner and Zoho Finance Premium Partner serving SME and mid-size firms in the UAE and the wider Gulf. We plan, implement and support Zoho + AI, including Zoho Books set up for UAE VAT and e-invoicing, Zoho CRM, Inventory, People, Creator and Zoho One, with data moved in from spreadsheets and your current accounting package.';
+const faq = [
+  { q: 'Is Straits Partners a Zoho partner in the UAE?', a: 'Yes. Straits Partners LLP is a Zoho Authorised Partner and a Zoho Finance Premium Partner, and we serve SME and mid-size firms in the UAE and the wider Gulf. We are an independent partner, not Zoho Corporation.' },
+  { q: 'Can you set up Zoho Books for UAE VAT and e-invoicing?', a: 'Yes. We configure the chart of accounts, VAT and invoice settings for UAE requirements, and prepare customer and supplier masters, invoice and credit note flows and rejection handling for UAE e-invoicing. Your accountant or tax adviser remains responsible for VAT return decisions and for confirming your e-invoicing phase.' },
+  { q: 'Which UAE e-invoicing phase are we in?', a: 'It depends on revenue in your most recent accounting period: businesses with AED 50 million or more go live on 1 January 2027, businesses below that on 1 July 2027, and government entities on 1 October 2027. Confirm your own phase and transaction types with your tax adviser.' },
+  { q: 'Can you migrate us from our current accounting package?', a: 'Yes. We migrate masters and balances from spreadsheets and other accounting packages into Zoho Books, run trial migrations, and reconcile the trial balance with you before go-live.' },
+  { q: 'Is the website available in Arabic?', a: 'The home, services, UAE, about and contact pages are available in Arabic at /ar/. Detail pages for services, products and insights are in English, and our consultants work in English.' },
+];
+const jsonLd = pageGraph({
+  path: '/zoho-partner-uae/',
+  title,
+  description,
+  crumbs: [{ name: 'Zoho partner in the UAE', path: '/zoho-partner-uae/' }],
+  faq,
+  extra: [serviceNode({ url: abs('/zoho-partner-uae/'), name: 'Zoho consulting and implementation in the UAE', description, serviceType: 'Zoho consulting and implementation' })],
+});
+const phases = [
+  ['Phase 1', 'Revenue of AED 50 million or more', '1 January 2027'],
+  ['Phase 2', 'Revenue below AED 50 million', '1 July 2027'],
+  ['Phase 3', 'Government entities', '1 October 2027'],
+];
+---
+<Base title={title} description={description} path="/zoho-partner-uae/" jsonLd={jsonLd} alternates={alternatesFor('/zoho-partner-uae/')}>
+  <PageHead title="Zoho + AI partner in the UAE" answer={answer} eyebrow="UAE VAT and e-invoicing ready" crumbs={[{ name: 'Home', href: '/' }, { name: 'Zoho + AI partner in the UAE' }]} />
+  <section class="section">
+    <div class="container layout-2">
+      <div class="prose">
+        <h2 id="what-we-do-for-uae-businesses">What we do for UAE businesses</h2>
+        <ul>
+          <li><a href="/zoho-products/zoho-books/">Zoho Books</a> set up for UAE VAT and e-invoicing, with your chart of accounts and approvals.</li>
+          <li><a href="/zoho-products/zoho-crm/">Zoho CRM</a> configured around your sales process, connected to Books for quotes and invoices.</li>
+          <li><a href="/services/data-migration/">Data migration</a> from spreadsheets and other systems, with trial runs and reconciliation.</li>
+          <li><a href="/zoho-ai/">Zoho + AI</a>: Zia, automation and agents inside the apps your team already uses.</li>
+        </ul>
+        <h2 id="uae-e-invoicing-phases">UAE e-invoicing phases</h2>
+        <p>UAE e-invoicing becomes mandatory in phases under two <a href="https://mof.gov.ae/ministry-of-finance-announces-the-issuance-of-two-ministerial-decisions-on-the-scope-of-obligations-and-the-timelines-for-implementing-the-electronic-invoicing-system-2" rel="noopener" target="_blank">Ministry of Finance Ministerial Decisions</a>, and every in-scope business must appoint an Accredited Service Provider. Your phase depends on revenue in your most recent accounting period.</p>
+        <table tabindex="0" aria-labelledby="uae-e-invoicing-phases">
+          <thead><tr><th scope="col">Phase</th><th scope="col">Who</th><th scope="col">Mandatory from</th></tr></thead>
+          <tbody>{phases.map((r) => <tr><td>{r[0]}</td><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody>
+        </table>
+        <p>What to prepare, and what Zoho Books UAE supports, is in our <a href="/blogs/uae-e-invoicing-zoho-books-cfo-guide-2027/">UAE e-invoicing guide</a>.</p>
+        <h2 id="data-location">Data location</h2>
+        <p>Zoho announced data centres in Dubai and Abu Dhabi on 13 January 2026 (<a href="https://www.manageengine.com/news/zohocorporation-opens-datacentres-in-uae.html" rel="noopener" target="_blank">Zoho Corporation announcement</a>). Availability differs by application and plan, so we confirm it with Zoho for the apps you choose before we recommend them.</p>
+        <h2 id="our-dubai-address">Our Dubai address</h2>
+        <p class="addr"><Icon name="pin" size={18} /> <address>{SITE.addressLines.map((l, i) => <>{i > 0 && <br />}{l}</>)}</address></p>
+        <p>This is our correspondence address, c/o Kothai Consulting FZCO. Working hours and language are agreed with each client at the start of a project. To meet the team, <a href={SITE.bookingUrl} rel="noopener">book a consultation</a> or message us on <a href={SITE.whatsapp.url} rel="noopener" target="_blank">WhatsApp <span class="ltr">{SITE.phone.display}</span></a>.</p>
+        <h2 id="zoho-partner-status">Zoho partner status</h2>
+        <p>{CLAIMS.c1} and {CLAIMS.c2}. <a href="/about/#partner-status">What each status means for you</a>.</p>
+        <p>This page is also available <a href="/ar/zoho-partner-uae/" hreflang="ar" lang="ar">بالعربية</a>.</p>
+        <Faq items={faq} />
+      </div>
+      <aside class="aside">
+        <div class="card">
+          <h3 id="talk-to-a-zoho-expert-in-the-uae">Talk to a Zoho expert</h3>
+          <p>Tell us what you want Zoho to do. We reply with a scoping call.</p>
+          <a class="btn btn-primary" href={SITE.bookingUrl} rel="noopener" data-cta="uae-book">Book a Consultation</a>
+          <p class="aside-alt">Or <a href="/contact/">send an enquiry</a>.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <section class="section" style="padding-top: 0"><div class="container"><CtaBand /></div></section>
+</Base>

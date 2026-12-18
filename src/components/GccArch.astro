@@ -1,0 +1,36 @@
+---
+import AppIcon from '@/components/AppIcon.astro';
+import { GCC_LAYERS } from '@/lib/gcc';
+/** Exhibit 1: the two-vendor GCC stack (home page and the GCC service page). */
+---
+<figure class="gcc-exhibit reveal" aria-labelledby="gcc-ex1">
+  <figcaption id="gcc-ex1"><span class="gcc-exno">Exhibit 1</span> The two-vendor GCC stack: one Zoho platform, one partner across every layer</figcaption>
+  <div class="gcc-arch">
+    <div class="gcc-layers">
+      <span class="gcc-rail" aria-hidden="true"><span></span><span></span><span></span></span>
+      {GCC_LAYERS.map((l, i) => (
+        <div class={`gcc-layer tone-${i}`} style={`--i:${i}`}>
+          <div class="gcc-layer-label"><span class="gcc-layer-no">0{GCC_LAYERS.length - i}</span><span><strong>{l.name}</strong><small>{l.job}</small></span></div>
+          <ul class="gcc-apps">
+            {l.apps.map((a) => (
+              <li><AppIcon product={a.id} size={30} /><span>{a.name}</span></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <div class="gcc-foundation"><strong>Vendor 1 · Zoho</strong> One sign-in and central administration across the apps above</div>
+    </div>
+    <div class="gcc-partner">
+      <span class="gcc-partner-tag">Vendor 2</span>
+      <strong>Straits Partners</strong>
+      <ol>
+        <li>Design the stack</li>
+        <li>Implement and migrate</li>
+        <li>Integrate with the parent</li>
+        <li>Train your teams</li>
+        <li>Support and scale</li>
+      </ol>
+    </div>
+  </div>
+  <p class="gcc-source">Source: Zoho product pages (reviewed 15 October 2026); Straits Partners analysis. Hardware, connectivity and your engineering toolchain sit outside this stack.</p>
+</figure>

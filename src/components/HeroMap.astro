@@ -1,0 +1,89 @@
+---
+/**
+ * Hero background: a digital dot map with the five offices (Coimbatore, Pune, Kolkata, Jakarta, Tokyo)
+ * as live points and light travelling along the routes between them. Land from Natural Earth (public domain),
+ * built by scripts/build-map.mjs into src/data/hero-map.json. Decorative. Served markets are stated in text.
+ * Motion: transform, opacity and stroke offset only, and only under prefers-reduced-motion: no-preference.
+ */
+import map from '@/data/hero-map.json';
+import { SITE } from '@/lib/site';
+
+const offices = map.places.filter((p) => p.kind === 'office');
+const markets = map.places.filter((p) => p.kind === 'market');
+const labelPos = (p: { x: number; y: number; label: string }) => {
+  if (p.label === 'left') return { x: p.x - 9, y: p.y + 3, anchor: 'end' };
+  if (p.label === 'right') return { x: p.x + 9, y: p.y + 3, anchor: 'start' };
+  if (p.label === 'above') return { x: p.x, y: p.y - 10, anchor: 'middle' };
+  return { x: p.x, y: p.y + 16, anchor: 'middle' };
+};
+// Graticule every 10 degrees (8 units per degree; the map starts at 30 E / 48 N)
+const meridians = Array.from({ length: 13 }, (_, i) => i * 80);
+const parallels = Array.from({ length: 7 }, (_, i) => 8 * 8 + i * 80);
+// Labels only east of Singapore: further west the points sit behind the hero copy. Jakarta and Tokyo stay labelled.
+const labelled = (p: { lon: number }) => p.lon > 105;
+---
+<div class="hero-map" aria-hidden="true">
+  <div class="map-cam">
+    <svg class="map-svg" viewBox={map.viewBox} preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" focusable="false">
+      <defs>
+        <radialGradient id="hm-glow">
+          <stop offset="0" stop-color="#ffffff" stop-opacity="0.95" />
+          <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="hm-arc" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#c8161d" stop-opacity="0" />
+          <stop offset="0.55" stop-color="#e8590c" />
+          <stop offset="1" stop-color="#1d6db7" />
+        </linearGradient>
+      </defs>
+      <g class="map-grat">
+        {meridians.map((x) => <line x1={x} y1="0" x2={x} y2={map.h} />)}
+        {parallels.map((y) => <line x1="0" y1={y} x2={map.w} y2={y} />)}
+      </g>
+      <path class="map-land" d={map.land} />
+      <path class="map-markets" d={map.markets} />
+      <g class="map-routes">
+        {map.arcs.map((a, i) => (
+          <g>
+            <path class="route-base" d={a.d} pathLength="100" />
+            <path class="route-run" d={a.d} pathLength="100" style={`--i:${i}`} />
+          </g>
+        ))}
+      </g>
+      <g class="map-market-pts">
+        {markets.map((p) => {
+          const l = labelPos(p);
+          return (
+            <g class="mk">
+              <circle class="mk-ring" cx={p.x} cy={p.y} r="6" />
+              <circle class="mk-dot" cx={p.x} cy={p.y} r="2.6" />
+              {labelled(p) && <text class="mk-label" x={l.x} y={l.y} text-anchor={l.anchor}>{p.name}</text>}
+            </g>
+          );
+        })}
+      </g>
+      <g class="map-offices">
+        {offices.map((p, i) => {
+          const l = labelPos(p);
+          return (
+            <g class={`office${p.hq ? ' office-hq' : ''}${labelled(p) ? '' : ' office-west'}`} style={`--i:${i}`}>
+              <circle class="office-glow" cx={p.x} cy={p.y} r="18" fill="url(#hm-glow)" />
+              <circle class="office-ping" cx={p.x} cy={p.y} r="5" />
+              <circle class="office-ping office-ping-2" cx={p.x} cy={p.y} r="5" />
+              <circle class="office-dot" cx={p.x} cy={p.y} r="3.6" />
+              {labelled(p) && <text class="office-label" x={l.x} y={l.y} text-anchor={l.anchor}>{p.name}</text>}
+            </g>
+          );
+        })}
+      </g>
+    </svg>
+  </div>
+  <span class="map-sweep"></span>
+  <span class="map-haze map-haze-1"></span>
+  <span class="map-haze map-haze-2"></span>
+  <span class="map-scrim"></span>
+</div>
+<div class="map-legend">
+  <p><span class="lg-office" aria-hidden="true"></span><strong>Offices</strong> {SITE.offices.join(' · ')}</p>
+  <p><span class="lg-market" aria-hidden="true"></span><strong>Markets</strong> {SITE.countries.map((c) => c.code === 'AE' ? 'UAE' : c.name).join(' · ')}</p>
+</div>

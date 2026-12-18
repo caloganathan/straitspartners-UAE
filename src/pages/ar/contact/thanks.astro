@@ -1,0 +1,14 @@
+---
+import BaseAr from '@/layouts/BaseAr.astro';
+import PageHeadAr from '@/components/PageHeadAr.astro';
+import { CONTACT as C, UI } from '@/lib/ar';
+import { SITE } from '@/lib/site';
+---
+<BaseAr title={`${C.thanks.title} | Straits Partners`} description={C.thanks.answer} path="/ar/contact/thanks/" noindex>
+  <PageHeadAr title={C.thanks.title} answer={C.thanks.answer} crumbs={[{ name: UI.home, href: '/ar/' }, { name: 'تواصل معنا', href: '/ar/contact/' }, { name: C.thanks.title }]} />
+  <section class="section">
+    <div class="container prose">
+      <p>{C.thanks.note} <a href={SITE.whatsapp.url} rel="noopener" target="_blank"><span class="ltr">{SITE.phone.display}</span></a>.</p>
+    </div>
+  </section>
+</BaseAr>

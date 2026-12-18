@@ -1,0 +1,502 @@
+/* =====================================================================================================
+   Light hero with the digital market map (owner brief, 16 Oct 2026). Loaded after ai.css and orbit.css and
+   overrides the dark hero. Contrast on the hero background (#f3f8fe to #e4eefa): navy #0b2447 15.2:1,
+   muted #3a4b63 8.6:1, link #0f4c8a 7.6:1, white on action red 5.9:1.
+   Motion: transform, opacity and stroke offset only; every loop sits inside prefers-reduced-motion: no-preference.
+   ===================================================================================================== */
+.hero-ai.hero-light {
+  color: var(--navy);
+  background:
+    radial-gradient(900px 520px at 78% 18%, rgb(127 219 255 / 30%) 0%, transparent 62%),
+    radial-gradient(700px 480px at 8% 92%, rgb(251 168 65 / 16%) 0%, transparent 60%),
+    linear-gradient(180deg, #f6faff 0%, #eaf2fc 55%, #e2edf9 100%);
+  border-bottom: 1px solid #d6e3f2;
+}
+
+/* ---------- Map layer ---------- */
+.hero-map {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.map-cam {
+  position: absolute;
+  inset: -4% -3%;
+  transform-origin: 62% 48%;
+}
+.map-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.map-grat line {
+  stroke: #1d6db7;
+  stroke-opacity: 0.07;
+  stroke-width: 0.6;
+  stroke-dasharray: 2 5;
+}
+.map-land {
+  fill: none;
+  stroke: #9db4cf;
+  stroke-opacity: 0.55;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+.map-markets {
+  fill: none;
+  stroke: #1d6db7;
+  stroke-opacity: 0.78;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.route-base {
+  fill: none;
+  stroke: #0f4c8a;
+  stroke-opacity: 0.28;
+  stroke-width: 1.1;
+  stroke-dasharray: 1.2 1.6;
+}
+.route-run {
+  fill: none;
+  stroke: url(#hm-arc);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 14 86;
+  stroke-dashoffset: 100;
+  opacity: 0;
+}
+.mk-ring {
+  fill: rgb(10 122 59 / 12%);
+  stroke: #0a7a3b;
+  stroke-opacity: 0.55;
+  stroke-width: 1;
+}
+.mk-dot {
+  fill: #0a7a3b;
+}
+.office-glow {
+  opacity: 0.9;
+}
+.office-dot {
+  fill: #c8161d;
+  stroke: #fff;
+  stroke-width: 1.6;
+}
+.office-hq .office-dot {
+  r: 4.4;
+}
+.office-ping {
+  fill: none;
+  stroke: #c8161d;
+  stroke-width: 1.2;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.mk-label,
+.office-label {
+  font: 700 9.5px var(--font-display);
+  letter-spacing: 0.02em;
+  paint-order: stroke;
+  stroke: #f4f9ff;
+  stroke-width: 3.2px;
+  stroke-linejoin: round;
+}
+.office-label {
+  fill: #0b2447;
+}
+.mk-label {
+  fill: #0a5c2e;
+  font-weight: 600;
+}
+
+/* Atmosphere: a soft light sweep and two drifting hazes give depth without video */
+.map-sweep {
+  position: absolute;
+  top: -30%;
+  left: -45%;
+  width: 38%;
+  height: 160%;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 55%), transparent);
+  transform: rotate(14deg);
+  opacity: 0;
+}
+.map-haze {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+}
+.map-haze-1 {
+  width: 58vmax;
+  height: 58vmax;
+  right: -20vmax;
+  top: -28vmax;
+  background: radial-gradient(circle, rgb(167 139 250 / 18%) 0%, transparent 62%);
+}
+.map-haze-2 {
+  width: 50vmax;
+  height: 50vmax;
+  left: 30%;
+  bottom: -34vmax;
+  background: radial-gradient(circle, rgb(29 109 183 / 14%) 0%, transparent 62%);
+}
+/* Keeps the copy column calm and readable over the map */
+.map-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(246 250 255 / 82%) 0%, rgb(246 250 255 / 62%) 36%, rgb(246 250 255 / 12%) 56%, transparent 70%);
+}
+.map-legend {
+  position: absolute;
+  right: max(16px, calc((100vw - 1200px) / 2 + 28px));
+  bottom: clamp(1rem, 2.4vw, 1.6rem);
+  display: grid;
+  gap: 0.3rem;
+  max-width: 30rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: rgb(255 255 255 / 80%);
+  border: 1px solid #d6e3f2;
+  box-shadow: 0 12px 30px -16px rgb(11 36 71 / 30%);
+  backdrop-filter: blur(6px);
+  color: #3a4b63;
+  font-size: 0.8rem;
+}
+.map-legend p {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+.map-legend strong {
+  color: var(--navy);
+  font: 700 0.72rem var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  min-width: 4.8rem;
+}
+.lg-office,
+.lg-market {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.lg-office {
+  background: #c8161d;
+  box-shadow: 0 0 0 3px rgb(200 22 29 / 18%);
+}
+.lg-market {
+  background: #1d6db7;
+  box-shadow: 0 0 0 3px rgb(29 109 183 / 18%);
+}
+/* The illustrative AI console would cover the map's south-east; the light hero lets the map speak instead */
+.hero-light .ai-console {
+  display: none;
+}
+
+/* ---------- Copy on light ---------- */
+/* The official badges below the hero must stay inside a 1440 x 900 first screen (tested) */
+.hero-light .hero-actions {
+  margin-bottom: 1.1rem;
+}
+.hero-light h1 {
+  color: var(--navy);
+}
+.hero-light .grad {
+  background: linear-gradient(92deg, var(--action) 0%, #e8590c 32%, var(--blue) 70%, #6d28d9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero-light .lead {
+  color: #3a4b63;
+}
+.hero-light .proof-strip li {
+  border-color: rgb(29 109 183 / 28%);
+  background: rgb(255 255 255 / 78%);
+  color: var(--navy);
+  box-shadow: 0 2px 10px rgb(11 36 71 / 6%);
+}
+.hero-light .proof-strip .pulse-dot {
+  background: #0a7a3b;
+}
+.hero-light .btn-ghost-light {
+  color: var(--navy);
+  border-color: rgb(11 36 71 / 35%);
+  background: rgb(255 255 255 / 60%);
+}
+.hero-light .btn-ghost-light:hover {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+
+/* In-house team panel on light */
+.hero-light .hero-team {
+  border-color: #d3e1f1;
+  background: linear-gradient(135deg, rgb(255 255 255 / 88%), rgb(255 255 255 / 66%));
+  box-shadow: 0 18px 40px -18px rgb(11 36 71 / 28%), inset 0 1px 0 #fff;
+}
+.hero-light .hero-team-title {
+  color: var(--navy);
+}
+.hero-light .hero-team-roles li {
+  background: #fff;
+  border-color: #dce6f2;
+  box-shadow: 0 2px 8px rgb(11 36 71 / 5%);
+}
+.hero-light .hero-team-roles li:hover {
+  border-color: rgb(29 109 183 / 45%);
+}
+.hero-light .role-text strong {
+  color: var(--navy);
+}
+.hero-light .role-text small,
+.hero-light .hero-team-note {
+  color: #3a4b63;
+}
+.hero-light .role-tech .role-icon {
+  color: #0f4c8a;
+  background: rgb(29 109 183 / 12%);
+}
+.hero-light .role-fin .role-icon {
+  color: #a24d00;
+  background: rgb(251 168 65 / 22%);
+}
+.hero-light .role-func .role-icon {
+  color: #5b21b6;
+  background: rgb(167 139 250 / 20%);
+}
+
+/* ---------- Orbit on light ---------- */
+.hero-light .ai-core .track {
+  stroke: rgb(29 109 183 / 30%);
+}
+.hero-light .ai-core .track-outer {
+  stroke: rgb(109 40 217 / 22%);
+}
+.hero-light .ai-core .spoke {
+  stroke: rgb(29 109 183 / 22%);
+}
+.hero-light .ai-core .pulse {
+  stroke: #1d6db7;
+}
+.hero-light .ai-core .pulse-out {
+  stroke: #6d28d9;
+}
+.hero-light .ai-core .halo {
+  opacity: 0.7;
+}
+.hero-light .app-node-disc {
+  box-shadow: 0 0 0 3px #fff, 0 10px 26px rgb(11 36 71 / 18%), 0 0 22px rgb(29 109 183 / 18%);
+}
+.hero-light .app-node-label {
+  background: rgb(255 255 255 / 92%);
+  border-color: #d3e1f1;
+  color: var(--navy);
+  box-shadow: 0 2px 8px rgb(11 36 71 / 8%);
+}
+.hero-light .ai-console {
+  background: rgb(255 255 255 / 86%);
+  border-color: #d3e1f1;
+  box-shadow: 0 16px 40px -14px rgb(11 36 71 / 30%);
+  color: var(--navy);
+}
+.hero-light .ai-console .ai-console-head {
+  color: #0f4c8a;
+}
+.hero-light .ai-console .live {
+  background: #0a7a3b;
+}
+.hero-light .ai-line::before {
+  background: #6d28d9;
+}
+
+/* ---------- Small screens: the orbit is hidden, the map carries the hero ---------- */
+@media (max-width: 1023px) {
+  .map-scrim {
+    background: linear-gradient(180deg, rgb(246 250 255 / 82%) 0%, rgb(246 250 255 / 58%) 38%, rgb(246 250 255 / 8%) 70%, transparent 100%);
+  }
+  .map-cam {
+    inset: auto -70% -2% -45%;
+    height: 72%;
+    transform-origin: 50% 70%;
+  }
+  .mk-label,
+  .office-label {
+    display: none;
+  }
+  .map-land {
+    stroke-opacity: 0.7;
+  }
+  .hero-light .hero-team {
+    background: rgb(255 255 255 / 62%);
+    backdrop-filter: blur(4px);
+  }
+  .hero-light .hero-team-roles li {
+    background: rgb(255 255 255 / 86%);
+  }
+  .hero-ai.hero-light {
+    display: flex;
+    flex-direction: column;
+  }
+  .map-legend {
+    position: relative;
+    order: 2;
+    right: auto;
+    bottom: auto;
+    margin: 1.2rem 16px 0;
+    max-width: none;
+  }
+}
+
+/* ---------- Cinematic motion (only when motion is welcome) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .map-cam {
+    animation: map-dolly 38s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  .route-run {
+    animation: route-run 5.6s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+    animation-delay: calc(var(--i) * 0.8s + 1s);
+  }
+  .office-ping {
+    animation: office-ping 3.2s ease-out infinite;
+    animation-delay: calc(var(--i) * 0.45s);
+  }
+  .office-ping-2 {
+    animation-delay: calc(var(--i) * 0.45s + 1.6s);
+  }
+  .office-glow {
+    animation: office-breathe 4s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 0.6s);
+  }
+  .mk-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: market-breathe 5s ease-in-out infinite;
+  }
+  .map-sweep {
+    animation: map-sweep 14s ease-in-out infinite 2.5s;
+  }
+  .map-haze-1 {
+    animation: haze-a 26s ease-in-out infinite alternate;
+  }
+  .map-haze-2 {
+    animation: haze-b 32s ease-in-out infinite alternate;
+  }
+  .map-markets {
+    animation: market-glow 6s ease-in-out infinite;
+  }
+  .hero-map {
+    animation: map-in 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+@keyframes map-dolly {
+  from {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.1) translate3d(-1.6%, -1.2%, 0);
+  }
+}
+@keyframes route-run {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -14;
+    opacity: 0;
+  }
+}
+/* Offices behind the copy column pulse smaller and softer so the headline stays calm */
+@media (min-width: 1024px) {
+  .office-west .office-glow {
+    opacity: 0.5;
+    animation: none;
+  }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .office-west .office-ping {
+    animation-name: office-ping-soft;
+  }
+}
+@keyframes office-ping-soft {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+@keyframes office-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(4.2);
+    opacity: 0;
+  }
+}
+@keyframes office-breathe {
+  50% {
+    opacity: 0.45;
+  }
+}
+@keyframes market-breathe {
+  50% {
+    transform: scale(1.5);
+    opacity: 0.5;
+  }
+}
+@keyframes market-glow {
+  50% {
+    stroke-opacity: 0.95;
+  }
+}
+@keyframes map-sweep {
+  0% {
+    transform: translateX(0) rotate(14deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  55% {
+    transform: translateX(420%) rotate(14deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(420%) rotate(14deg);
+    opacity: 0;
+  }
+}
+@keyframes haze-a {
+  to {
+    transform: translate3d(-8vmax, 6vmax, 0) scale(1.1);
+  }
+}
+@keyframes haze-b {
+  to {
+    transform: translate3d(10vmax, -5vmax, 0) scale(0.92);
+  }
+}
+@keyframes map-in {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}

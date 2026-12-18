@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { pageGraph } from '@/lib/page';
+
+/** The index exists only once at least one approved case study is published (XP-04). */
+export async function getStaticPaths() {
+  const all = await getCollection('caseStudies');
+  return all.length ? [{ params: { index: undefined } }] : [];
+}
+const studies = (await getCollection('caseStudies')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const title = 'Zoho Case Studies | Straits Partners';
+const description = 'Zoho projects delivered by Straits Partners, published with each client\'s permission and with results the client has confirmed.';
+const answer = 'Each case study describes a real Zoho project: the client\'s problem, what we configured or built, and the results the client confirmed. We publish only with written permission.';
+const jsonLd = pageGraph({ path: '/case-studies/', title, description, crumbs: [{ name: 'Case studies', path: '/case-studies/' }], type: 'CollectionPage' });
+---
+<Base title={title} description={description} path="/case-studies/" jsonLd={jsonLd}>
+  <PageHead title="Case studies" answer={answer} crumbs={[{ name: 'Home', href: '/' }, { name: 'Case studies' }]} />
+  <section class="section">
+    <div class="container grid grid-3">
+      {studies.map((s) => (
+        <a class="card" href={`/case-studies/${s.id}/`}>
+          <h3>{s.data.title}</h3>
+          <p>{s.data.description}</p>
+          <span class="more">{s.data.industry} · {s.data.country}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="section" style="padding-top: 0"><div class="container"><CtaBand /></div></section>
+</Base>

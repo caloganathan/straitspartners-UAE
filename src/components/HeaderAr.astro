@@ -1,0 +1,38 @@
+---
+import { SITE, otherLanguagePath } from '@/lib/site';
+import { UI } from '@/lib/ar';
+import Icon from './Icon.astro';
+interface Props {
+  path: string;
+}
+const { path } = Astro.props;
+const enHref = otherLanguagePath(path);
+const current = (href: string) => path.startsWith(href);
+---
+<header class="site-header" data-pagefind-ignore>
+  <div class="container header-row">
+    <a class="brand" href="/ar/" aria-label={`${SITE.name}, ${UI.home}`}>
+      <img src="/brand/straits-mark.png" width="48" height="38" alt="" />
+      <span class="brand-name">{SITE.name}</span>
+    </a>
+    <nav class="nav" aria-label="القائمة الرئيسية">
+      <ul class="nav-list">
+        {UI.nav.map((item) => (
+          <li class="nav-item"><a class="nav-link" href={item.href} aria-current={current(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <a class="lang-switch" href={enHref} hreflang="en" lang="en" dir="ltr" data-cta="lang-en" aria-label={UI.langSwitchLabel}>{UI.langSwitch}</a>
+    <a class="header-phone" href={SITE.whatsapp.url} rel="noopener" target="_blank" aria-label={`واتساب ${SITE.phone.display}`}><Icon name="whatsapp" size={18} /><span class="hp-text ltr">{SITE.phone.display}</span></a>
+    <a class="btn btn-primary header-cta" href={SITE.bookingUrl} rel="noopener" data-cta="header-book">{UI.book}</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label={UI.menu} data-menu>
+      <Icon name="menu" size={26} />
+    </button>
+  </div>
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    {UI.nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    <a class="btn btn-primary" href={SITE.bookingUrl} rel="noopener" data-cta="menu-book">{UI.book}</a>
+    <a class="btn btn-wa" href={SITE.whatsapp.url} rel="noopener" target="_blank">واتساب <span class="ltr">{SITE.phone.display}</span></a>
+    <a href={enHref} hreflang="en" lang="en" dir="ltr">English</a>
+  </div>
+</header>

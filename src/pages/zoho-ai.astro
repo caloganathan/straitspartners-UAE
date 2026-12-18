@@ -1,0 +1,123 @@
+---
+import Base from '@/layouts/Base.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AiCore from '@/components/AiCore.astro';
+import Faq from '@/components/Faq.astro';
+import Sources from '@/components/Sources.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import Icon from '@/components/Icon.astro';
+import { FINDER, abs, SITE } from '@/lib/site';
+import { pageGraph } from '@/lib/page';
+import { serviceNode } from '@/lib/schema';
+
+const title = 'Zoho + AI for the UAE and the Gulf | Straits Partners';
+const description = 'How Straits Partners puts Zoho + AI to work for SME and mid-size firms in the UAE and the wider Gulf: Zia, agents and automation.';
+const answer = `Zoho + AI means using the AI built into Zoho, called Zia, together with automation and custom AI apps, inside the systems your team already uses. Straits Partners does this for SME and mid-size firms in ${SITE.marketsText}: we find where AI saves real time, switch on and tune Zia, build agents and automations, and prepare your data, so people stay in charge of decisions.`;
+const dateReviewed = new Date('2026-10-14');
+const sources = [
+  { label: 'Zia, Zoho', url: 'https://www.zoho.com/zia/' },
+  { label: 'Zoho CRM, Zoho India', url: 'https://www.zoho.com/in/crm/' },
+  { label: 'Zoho Books, Zoho India', url: 'https://www.zoho.com/in/books/' },
+  { label: 'Zoho Creator, Zoho', url: 'https://www.zoho.com/creator/' },
+  { label: 'Zoho Expense, Zoho India', url: 'https://www.zoho.com/in/expense/' },
+  { label: 'Zoho Recruit, Zoho', url: 'https://www.zoho.com/recruit/' },
+];
+const zia = [
+  { app: 'Zoho CRM', text: 'Zoho lists Zia for uses such as rewriting emails and detecting anomalies, and describes Zia Agents as a multi-agent platform.' },
+  { app: 'Zoho Books', text: 'Zoho lists AI in Accounting: plain-English questions, anomaly detection and automated collections.' },
+  { app: 'Zoho Expense', text: 'Zoho states that Zia reviews expenses against policy to flag duplicate claims and unusual spend.' },
+  { app: 'Zoho Recruit', text: 'Zoho describes Zia as an AI hiring assistant for drafting job descriptions and shortlisting candidates.' },
+  { app: 'Zoho Creator', text: 'Zoho lists Plan, Build and Test agents, and the option to use your own key from OpenAI, Google or Anthropic.' },
+  { app: 'Zia Chat', text: 'Zoho describes Zia Chat as an AI interface that understands context, answers and acts.' },
+];
+const services = [
+  { icon: 'ai', t: 'Zia enablement', d: 'We review which Zia features your plan includes, switch on the useful ones, and tune them to your data and roles.' },
+  { icon: 'dev', t: 'Agents and automation', d: 'Zia Agents, workflow rules, Deluge functions and n8n workflows that take routine steps off your team, with a person approving what matters.' },
+  { icon: 'creator', t: 'AI apps on Zoho Creator', d: 'Custom apps that use Zoho\'s AI or your chosen model, built, reviewed and documented by our developers.' },
+  { icon: 'compass', t: 'Data you can trust', d: 'Clean, well-structured records and access rules first, because AI answers are only as good as the data behind them.' },
+];
+const faq = [
+  { q: 'Do we pay extra for Zia?', a: 'Zoho states that Zia\'s AI features are part of its software rather than sold as separate AI licences or per-use fees. Which features you get depends on your Zoho edition, so we check this with you.' },
+  { q: 'Is our data used to train public AI models?', a: 'Zoho states that it owns its stack from the data centre to the application, which avoids exposing customer data to third-party processors. Read Zoho\'s privacy commitment, and we will review settings with you during set-up.' },
+  { q: 'Can we use ChatGPT, Gemini or Claude with Zoho?', a: 'Zoho lists the option to bring your own key from OpenAI, Google or Anthropic in Zoho Creator, and Zoho says Zia can work alongside ChatGPT in Zoho CRM. We design such connections with data protection in mind.' },
+  { q: 'Will AI replace our staff?', a: 'Our aim is to remove routine work, not people. We keep a person responsible for decisions such as approvals, pricing and hiring.' },
+  { q: 'Where should we start with AI?', a: 'Start where your team repeats the same task every day: follow-ups, expense checks, data entry. The requirement finder suggests a starting point in a minute.' },
+];
+const jsonLd = pageGraph({
+  path: '/zoho-ai/',
+  title,
+  description,
+  crumbs: [{ name: 'Zoho + AI', path: '/zoho-ai/' }],
+  faq,
+  dateModified: dateReviewed,
+  extra: [serviceNode({ url: abs('/zoho-ai/'), name: 'Zoho + AI solutions', description, serviceType: 'Zoho AI implementation' })],
+});
+---
+<Base title={title} description={description} path="/zoho-ai/" jsonLd={jsonLd} dateModified={dateReviewed}>
+  <section class="page-head page-head-ai">
+    <div class="container hero-ai-grid">
+      <div>
+        <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Zoho + AI' }]} />
+        <span class="kicker">Zia · AI agents · automation</span>
+        <h1>Zoho + AI for the UAE and the Gulf</h1>
+        <p class="answer">{answer}</p>
+        <div class="hero-actions" style="margin: 1.4rem 0 0">
+          <a class="btn btn-primary" href={SITE.bookingUrl} rel="noopener" data-cta="ai-book">Book a Consultation</a>
+          <a class="btn btn-ghost-light" href={FINDER.href}>{FINDER.label}</a>
+          <a class="btn btn-ghost-light" href="/contact/?service=zoho-development">Talk to us</a>
+        </div>
+      </div>
+      <div class="stage-in"><AiCore /></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 id="what-we-deliver">What we deliver</h2>
+        <p>Four pieces of work, in the order that usually pays back fastest.</p>
+      </div>
+      <div class="grid grid-2">
+        {services.map((s) => (
+          <div class="card reveal">
+            <span class="icon-tile"><Icon name={s.icon} /></span>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 id="where-zia-shows-up-in-zoho">Where Zia shows up in Zoho</h2>
+        <p>What Zoho states about AI in the applications we implement. Features depend on the edition and region; we confirm them with you.</p>
+      </div>
+      <div class="grid grid-3">
+        {zia.map((z) => (
+          <div class="card reveal">
+            <h3>{z.app}</h3>
+            <p class="mb-0">{z.text}</p>
+          </div>
+        ))}
+      </div>
+      <p class="byline" style="margin-top: 1rem">Zoho states that Zia's AI features are included in its software rather than sold as separate AI licences.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2 id="how-we-keep-ai-safe-and-useful">How we keep AI safe and useful</h2>
+      <ul>
+        <li><strong>A person decides.</strong> AI drafts, scores and suggests; approvals, pricing and hiring stay with your team.</li>
+        <li><strong>Data protection by design.</strong> We set access by role, keep personal data out of tools that do not need it and include privacy controls in the implementation review.</li>
+        <li><strong>Measured, then scaled.</strong> We pilot on one process, measure the time saved, then expand.</li>
+      </ul>
+      <Faq items={faq} />
+      <Sources sources={sources} dateReviewed={dateReviewed} />
+    </div>
+  </section>
+  <section class="section" style="padding-top: 0"><div class="container"><CtaBand /></div></section>
+</Base>

@@ -1,0 +1,68 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import { SITE } from '@/lib/site';
+import { pageGraph } from '@/lib/page';
+
+const title = 'Privacy Policy | Straits Partners';
+const description = 'How Straits Partners LLP collects, uses and protects personal data from this website and its enquiry forms under UAE data protection law.';
+const answer = 'This policy explains what personal data Straits Partners LLP collects through this website, why, who processes it, how long we keep it and how you can ask us to access, correct or delete it. We collect only what you submit in a form, with your consent, and we do not sell personal data.';
+const jsonLd = pageGraph({ path: '/privacy-policy/', title, description, crumbs: [{ name: 'Privacy policy', path: '/privacy-policy/' }] });
+---
+<Base title={title} description={description} path="/privacy-policy/" jsonLd={jsonLd}>
+  <PageHead title="Privacy policy" answer={answer} crumbs={[{ name: 'Home', href: '/' }, { name: 'Privacy policy' }]} />
+  <section class="section">
+    <div class="container prose">
+      <p class="byline">Last updated 15 December 2026. Applies to straitspartners.ae.</p>
+      <h2 id="who-we-are">Who we are</h2>
+      <p>This website is operated by {SITE.legalName} ("we", "us"). For questions about this policy, use the <a href="/contact/">contact form</a> or message us on <a href={SITE.whatsapp.url} rel="noopener" target="_blank">WhatsApp</a>. Our Dubai correspondence address is {SITE.addressLines.join(', ')}.</p>
+
+      <h2 id="what-we-collect">What we collect</h2>
+      <ul>
+        <li><strong>Enquiry form:</strong> your name, company, work email, phone or WhatsApp number (optional), country, company size, Zoho products of interest, current system, timeline, budget band (optional), service of interest (optional) and your message.</li>
+        <li><strong>Resource and requirement-finder forms:</strong> your name, company, work email and, for the requirement finder, the answers you chose.</li>
+        <li><strong>Context we add to a form:</strong> the first page you landed on, the page you sent the form from, campaign parameters in the link you followed (for example utm_source), the referring site and the time you gave consent.</li>
+        <li><strong>Security data:</strong> to stop abuse, we process a hashed form of your IP address for rate limiting, and our bot-check provider processes technical signals from your browser.</li>
+        <li><strong>Messages you send us:</strong> the content of your message and the contact details you use (for example your WhatsApp number).</li>
+      </ul>
+      <p>We do not ask for payment details, government identifiers or other sensitive data through this website, and we ask you not to send them.</p>
+
+      <h2 id="why-we-use-it">Why we use it</h2>
+      <ul>
+        <li>To reply to your enquiry and arrange a scoping call</li>
+        <li>To send you the resource you requested, such as workflow files</li>
+        <li>To keep the website secure and prevent spam</li>
+        <li>To improve the site by understanding which pages lead to enquiries</li>
+      </ul>
+      <p>We rely on your consent, which you give by ticking the consent box on the form. You can withdraw consent at any time by contacting us through the contact form or WhatsApp.</p>
+
+      <h2 id="who-processes-it-for-us">Who processes it for us</h2>
+      <ul>
+        <li><strong>Zoho CRM and Zoho Mail</strong> store enquiries and deliver a copy to our inbox so our team can respond. Zoho Corporation Private Limited processes this data on our behalf.</li>
+        <li><strong>WhatsApp:</strong> if you choose to message us on WhatsApp, your message is handled by WhatsApp under its own terms. The requirement finder only opens WhatsApp with a pre-filled message; nothing is sent until you press send.</li>
+        <li><strong>Cloudflare</strong> hosts the website, delivers it, protects it and provides the bot-check (Turnstile). It processes technical request data. A short-lived queue in Cloudflare's database holds an enquiry only if our CRM is unavailable, and the entry is deleted once delivered.</li>
+        <li><strong>Email provider:</strong> a copy of each enquiry is delivered to our team inbox by our email service.</li>
+      </ul>
+      <p>We do not sell personal data. We share it with others only where needed to provide the service you asked for, or where the law requires.</p>
+
+      <h2 id="cookies-and-tracking">Cookies and tracking</h2>
+      <p>This website does not use advertising cookies. The bot-check provider may set technical cookies or use browser storage to tell people from automated programs.</p>
+      <p><strong>Google Analytics.</strong> We use Google Analytics 4 to understand which pages and tools help visitors, for example how many people use the requirement finder or send an enquiry. Analytics cookies are set only if you choose "Accept analytics" in the banner. Until then, and if you decline, Google receives only cookieless signals without identifiers (Google Consent Mode). Advertising features are switched off. Your choice is stored in your browser; clear your site data to change it. Google LLC processes this data as our service provider.</p>
+
+      <h2 id="how-long-we-keep-it">How long we keep it</h2>
+      <p>We keep enquiry records for as long as needed for the purposes above, including a reasonable period to follow up and to answer later questions. When they are no longer needed, we delete or anonymise them. Entries that fail delivery to our CRM and stay in the retry queue are deleted automatically after 30 days.</p>
+
+      <h2 id="your-rights">Your rights</h2>
+      <p>Under the data protection law that applies to you, including the UAE's Federal Decree-Law No. 45 of 2021 on the Protection of Personal Data, you may have the right to ask us what personal data we hold about you, to ask us to correct or erase it, to withdraw consent and to complain. Use the <a href="/contact/">contact form</a> or <a href={SITE.whatsapp.url} rel="noopener" target="_blank">WhatsApp</a>, write "Privacy request" and tell us what you need. We will respond within the period the law requires.</p>
+
+      <h2 id="where-data-is-processed">Where data is processed</h2>
+      <p>Our providers may process data in more than one country, including outside the UAE (for example in India, where much of our team is based). We choose providers that offer appropriate safeguards and we limit the data we send to what is needed.</p>
+
+      <h2 id="children">Children</h2>
+      <p>This website is for businesses. We do not knowingly collect personal data from children.</p>
+
+      <h2 id="changes-to-this-policy">Changes to this policy</h2>
+      <p>We will post changes here and update the date above.</p>
+    </div>
+  </section>
+</Base>

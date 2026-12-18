@@ -1,0 +1,47 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import ContactForm from '@/components/ContactForm.astro';
+import Faq from '@/components/Faq.astro';
+import Icon from '@/components/Icon.astro';
+import { alternatesFor, SITE } from '@/lib/site';
+import { pageGraph } from '@/lib/page';
+
+const title = 'Zoho + AI Enquiries, UAE and the Gulf | Straits Partners';
+const description = 'Send a Zoho + AI enquiry for an SME or mid-size firm in the UAE or the wider Gulf. Company size, products and timeline help us reply.';
+const answer = 'To talk to Straits Partners about a Zoho project, use the form below, message us on WhatsApp at +971 52 150 6786, or book a call. Tell us your goal and your current tools. We reply with a scoping conversation and a written scope before any work starts.';
+const faq = [
+  { q: 'What happens after I send the form?', a: 'Your enquiry is delivered to our team inbox and recorded in our CRM. We reply by email to arrange a scoping call. We do not add you to marketing lists without your consent.' },
+  { q: 'Do you charge for the first call?', a: 'No. The scoping call is free. We quote licence, implementation and maintenance separately after scoping.' },
+  { q: 'Where are you based and which markets do you serve?', a: `We serve SME and mid-size firms in ${SITE.marketsText}. Our Dubai correspondence address is c/o Kothai Consulting FZCO, Business Bay, and our offices are in ${SITE.offices.join(', ')}.` },
+  { q: 'Can I book a time directly?', a: 'Yes. Use the Book a Consultation button to pick a slot on our scheduling page.' },
+  { q: 'Can I get a suggested plan before we talk?', a: 'Yes. The requirement finder suggests Zoho applications and services in about a minute, and you can send the plan to us from there.' },
+];
+const jsonLd = pageGraph({ path: '/contact/', title, description, crumbs: [{ name: 'Contact', path: '/contact/' }], faq, type: 'ContactPage' });
+---
+<Base title={title} description={description} path="/contact/" jsonLd={jsonLd} hasForm alternates={alternatesFor('/contact/')}>
+  <PageHead title="Contact Straits Partners" answer={answer} crumbs={[{ name: 'Home', href: '/' }, { name: 'Contact' }]} />
+  <section class="section">
+    <div class="container layout-2">
+      <div>
+        <h2 id="send-us-your-enquiry">Send us your enquiry</h2>
+        <ContactForm idPrefix="contact" />
+      </div>
+      <aside class="aside">
+        <div class="facts">
+          <h2 id="reach-us-directly">Reach us directly</h2>
+          <ul class="link-list">
+            <li><Icon name="whatsapp" size={16} /> <a href={SITE.whatsapp.url} rel="noopener" target="_blank">WhatsApp <span class="ltr">{SITE.phone.display}</span></a></li>
+            <li class="addr"><Icon name="pin" size={16} /> <address>{SITE.addressLines.map((l, i) => <>{i > 0 && <br />}{l}</>)}</address></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 id="prefer-to-talk">Prefer to talk?</h3>
+          <p>Pick a time that suits you on our scheduling page.</p>
+          <a class="btn btn-primary" href={SITE.bookingUrl} rel="noopener" data-cta="contact-book">Book a Consultation</a>
+        </div>
+      </aside>
+    </div>
+    <div class="container prose" style="margin-top: 2rem"><Faq items={faq} /></div>
+  </section>
+</Base>

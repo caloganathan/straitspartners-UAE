@@ -1,0 +1,7 @@
+# Copy to .dev.vars for local development with `npx wrangler dev`. Never commit .dev.vars.
+ENVIRONMENT=development
+SITE_ORIGIN=http://127.0.0.1:8788
+# Optional, only to test the CRM call against a real Zoho sandbox account (India data centre):
+# ZOHO_CLIENT_ID=
+# ZOHO_CLIENT_SECRET=
+# ZOHO_REFRESH_TOKEN=

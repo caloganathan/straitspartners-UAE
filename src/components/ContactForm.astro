@@ -1,0 +1,141 @@
+---
+import { SITE } from '@/lib/site';
+interface Props {
+  source?: 'contact-form' | 'resource-library';
+  service?: string;
+  submitLabel?: string;
+  idPrefix?: string;
+}
+const { source = 'contact-form', service = '', submitLabel = 'Send enquiry', idPrefix = 'f' } = Astro.props;
+const services = [
+  ['', 'Select (optional)'],
+  ['consulting-implementation', 'Consulting and implementation'],
+  ['data-migration', 'Data migration'],
+  ['training-support', 'Training and support'],
+  ['zoho-development', 'Zoho development'],
+  ['web-design-marketing', 'Web, design and digital marketing'],
+  ['other', 'Something else'],
+];
+const id = (n: string) => `${idPrefix}-${n}`;
+---
+<form class="form" method="post" action="/api/lead" data-lead-form data-thanks="/contact/thanks/"
+  data-msg-failed="We could not send your message. Please check the fields, or message us on WhatsApp." data-msg-network="Network problem. Please try again, or message us on WhatsApp.">
+  <input type="hidden" name="source" value={source} />
+  <input type="hidden" name="ts" value="" />
+  <input type="hidden" name="page" value="" />
+  <input type="hidden" name="utm" value="{}" />
+  <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+  <div class="row row-2">
+    <div class="field">
+      <label for={id('name')}>Your name <span class="req" aria-hidden="true">*</span></label>
+      <input id={id('name')} name="name" type="text" autocomplete="name" required maxlength="120" />
+    </div>
+    <div class="field">
+      <label for={id('company')}>Company <span class="req" aria-hidden="true">*</span></label>
+      <input id={id('company')} name="company" type="text" autocomplete="organization" required maxlength="160" />
+    </div>
+  </div>
+  <div class="row row-2">
+    <div class="field">
+      <label for={id('email')}>Work email <span class="req" aria-hidden="true">*</span></label>
+      <input id={id('email')} name="email" type="email" autocomplete="email" required maxlength="254" />
+    </div>
+    <div class="field">
+      <label for={id('phone')}>Phone</label>
+      <input id={id('phone')} name="phone" type="tel" autocomplete="tel" maxlength="40" />
+    </div>
+  </div>
+  {source === 'contact-form' && (
+    <>
+      <div class="row row-2">
+        <div class="field">
+          <label for={id('country')}>Country <span class="req" aria-hidden="true">*</span></label>
+          <select id={id('country')} name="country" required>
+            <option value="">Select</option>
+            <option value="uae" selected>UAE</option>
+            <option value="gulf">Other Gulf</option>
+            <option value="india">India</option>
+            <option value="usa">USA</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for={id('companySize')}>Company size <span class="req" aria-hidden="true">*</span></label>
+          <select id={id('companySize')} name="companySize" required>
+            <option value="">Select</option>
+            <option value="1-19">Under 20 people</option>
+            <option value="20-50">20 to 50</option>
+            <option value="51-200">51 to 200</option>
+            <option value="201-500">201 to 500</option>
+            <option value="500+">More than 500</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for={id('products')}>Zoho products of interest <span class="req" aria-hidden="true">*</span></label>
+        <select id={id('products')} name="products" multiple required size={6}>
+          <option value="zoho-books">Zoho Books</option>
+          <option value="zoho-crm">Zoho CRM</option>
+          <option value="zoho-inventory">Zoho Inventory</option>
+          <option value="zoho-one">Zoho One</option>
+          <option value="zoho-creator">Zoho Creator</option>
+          <option value="zoho-desk">Zoho Desk</option>
+          <option value="zoho-people">Zoho People</option>
+          <option value="not-sure">Not sure yet</option>
+        </select>
+        <p class="help">Hold Ctrl (or Command) to choose more than one.</p>
+      </div>
+      <div class="row row-2">
+        <div class="field">
+          <label for={id('currentSystem')}>Current system <span class="req" aria-hidden="true">*</span></label>
+          <select id={id('currentSystem')} name="currentSystem" required>
+            <option value="">Select</option>
+            <option value="spreadsheets">Spreadsheets</option>
+            <option value="quickbooks">QuickBooks</option>
+            <option value="another-zoho">Zoho already</option>
+            <option value="other">Another system</option>
+            <option value="none">No system yet</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for={id('timeline')}>Timeline <span class="req" aria-hidden="true">*</span></label>
+          <select id={id('timeline')} name="timeline" required>
+            <option value="">Select</option>
+            <option value="now">Ready to start</option>
+            <option value="quarter">This quarter</option>
+            <option value="year">This year</option>
+            <option value="exploring">Exploring</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for={id('budget')}>Budget band</label>
+        <select id={id('budget')} name="budget">
+          <option value="">Select (optional)</option>
+          <option value="discuss">Prefer to discuss after scoping</option>
+          <option value="first">A first application</option>
+          <option value="several">Several applications</option>
+          <option value="full">A full rollout</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for={id('service')}>What do you need help with?</label>
+        <select id={id('service')} name="service">
+          {services.map(([v, l]) => <option value={v} selected={v === service}>{l}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label for={id('message')}>A few words about your needs</label>
+        <textarea id={id('message')} name="message" maxlength="4000"></textarea>
+      </div>
+    </>
+  )}
+  <label class="consent">
+    <input type="checkbox" name="consent" required />
+    <span>I agree that {SITE.name} may contact me about this request and store my details as described in the <a href="/privacy-policy/">privacy policy</a>.</span>
+  </label>
+  <div data-turnstile-host></div>
+  <noscript><p class="notice">The spam check needs JavaScript. If you cannot enable it, please message us on <a href={SITE.whatsapp.url} rel="noopener">WhatsApp</a>.</p></noscript>
+  <div><button class="btn btn-primary" type="submit">{submitLabel}</button></div>
+  <p class="form-status" role="status" aria-live="polite" data-status></p>
+</form>

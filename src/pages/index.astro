@@ -1,0 +1,327 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import AiCore from '@/components/AiCore.astro';
+import PartnerBadges from '@/components/PartnerBadges.astro';
+import Icon from '@/components/Icon.astro';
+import AppIcon from '@/components/AppIcon.astro';
+import Faq from '@/components/Faq.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { HOME as AR_HOME } from '@/lib/ar';
+import { abs, alternatesFor, CLAIMS, FINDER, SITE } from '@/lib/site';
+import { pageGraph, fmtDate } from '@/lib/page';
+import { serviceNode } from '@/lib/schema';
+
+const title = 'Zoho Authorised Partner, Dubai and UAE | Straits Partners';
+const description = 'Zoho Authorised Partner and Zoho Finance Premium Partner for SME and mid-size firms in the UAE: Zoho + AI with UAE VAT and e-invoicing set-up.';
+const answer = `Straits Partners delivers Zoho + AI solutions for SME and mid-size firms in ${SITE.marketsText}, including Zoho Books set up for UAE VAT and e-invoicing. We plan, implement and support Zoho CRM, Books, Inventory, People, Creator and Zoho One, and put Zia and automation to work inside them. We are a Zoho Authorised Partner, a Zoho Finance Premium Partner and a Zoho Creator Registered Partner, with offices in ${SITE.offices.join(', ')}.`;
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const method = services.find((s) => s.id === 'consulting-implementation')!;
+const products = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
+const caseStudies = (await getCollection('caseStudies')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime()).slice(0, 3);
+const articles = (await getCollection('articles')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime()).slice(0, 3);
+const groups = ['Sell and engage', 'Finance and operations', 'People', 'Platform'] as const;
+const industries = [
+  ['manufacturing', 'Manufacturing'],
+  ['trading', 'Trading and distribution'],
+  ['retail', 'Retail and e-commerce'],
+  ['services', 'Professional services'],
+  ['healthcare', 'Healthcare'],
+  ['education', 'Education'],
+];
+
+/** Audience router (XP-01): one next step per visitor type. Copy uses only facts stated elsewhere on the site. */
+const SEGMENTS = [
+  { id: 'cfo', who: 'CFO or finance head', need: 'Books, VAT and approvals in one place', text: 'Accounting, invoicing, expenses and stock on Zoho, designed by a team with a finance and audit background.', href: '/zoho-products/zoho-books/', action: 'See Zoho Books' },
+  { id: 'it', who: 'IT head', need: 'One platform, clean data, integrations that hold', text: 'Data moved in with trial runs and reconciliation, and Zoho connected to your other systems through APIs.', href: '/services/data-migration/', action: 'See data migration' },
+  { id: 'sme', who: 'Founder or business owner', need: 'Start with one app and grow from there', text: 'Seven plain questions give you a suggested set of Zoho apps and services before the first call.', href: '/requirement-finder/', action: 'Find your Zoho fit' },
+  { id: 'tax', who: 'Tax and compliance team', need: 'UAE e-invoicing: be ready before your phase', text: 'What to fix in customer and supplier masters, invoices and controls before your phase of the UAE e-invoicing rollout.', href: '/blogs/uae-e-invoicing-zoho-books-cfo-guide-2027/', action: 'Read the e-invoicing guide' },
+];
+
+const faq = [
+  { q: 'What does Straits Partners do?', a: 'We deliver Zoho + AI solutions: consulting and implementation, Zia and automation, data migration, custom development with Deluge and APIs, training and ongoing support.' },
+  { q: 'Is Straits Partners a Zoho Authorized Partner?', a: 'Yes. Straits Partners LLP is a Zoho Authorised Partner and a Zoho Finance Premium Partner, and also holds the Zoho Creator Registered Partner badge. We plan, implement and support Zoho applications for clients; we are an independent partner, not Zoho Corporation. The official badges are shown on this page.' },
+  { q: 'What does Zoho Finance Premium Partner mean?', a: 'It is a partner status from Zoho for its finance applications, such as Zoho Books, Zoho Expense and Zoho Inventory. For you it means the team setting up your accounting, invoicing and stock control works on these products every day, with a finance and audit background behind the design.' },
+  { q: 'Which countries does Straits Partners serve as a Zoho partner?', a: `We work from offices in ${SITE.offices.join(', ')} and serve SME and mid-size firms in ${SITE.marketsText}. Working hours and language are agreed with each client at the start of a project, and every engagement follows the same scoping, build and hand-over steps wherever the client is based.` },
+  { q: 'Can you set up Zoho Books for UAE VAT and e-invoicing?', a: 'Yes. We configure the chart of accounts, tax and invoice settings in Zoho Books for UAE requirements, and prepare customer and supplier masters and invoice flows for UAE e-invoicing. Your accountant or tax adviser remains responsible for filing decisions and for confirming your e-invoicing phase.' },
+  { q: 'How do you use AI with Zoho?', a: 'We switch on and tune Zia inside your Zoho apps, design automations and agents that take routine work off your team, and connect AI tools to Zoho through APIs where it makes sense. See the Zoho + AI page.' },
+  { q: 'How do you quote a project?', a: 'In three separate parts: the Zoho licence, billed by Zoho; our implementation work; and annual maintenance. We share figures on request after scoping. Taxes are extra.' },
+  { q: 'Do you work in Arabic?', a: 'Our consultants work in English: meetings, training and project documents are in English. The Arabic pages on this site describe our services so that Arabic-speaking decision makers can find and assess us.' },
+  { q: 'How do we start?', a: 'Use the requirement finder for an instant suggested plan, or message us on WhatsApp at +971 52 150 6786.' },
+];
+const jsonLd = pageGraph({ path: '/', title, description, crumbs: [], faq, extra: [serviceNode({ url: abs('/'), name: 'Zoho + AI consulting', description, serviceType: 'Zoho consulting and implementation' })] });
+---
+<Base title={title} description={description} path="/" jsonLd={jsonLd} alternates={alternatesFor('/')}>
+  <section class="hero-ai hero-light hero-gulf">
+    <div class="container hero-ai-grid">
+      <div class="hero-copy">
+        <ul class="proof-strip rise" style="--d: 0.1s" aria-label="Zoho partner status">
+          <li><span class="pulse-dot" aria-hidden="true"></span>{CLAIMS.c1}</li>
+          <li>{CLAIMS.c2}</li>
+          {CLAIMS.c3Enabled && <li>{CLAIMS.c3}</li>}
+        </ul>
+        <h1><span class="grad">Zoho Partner for Dubai and the UAE,</span> Zoho + AI done right.</h1>
+        <p class="lead rise" style="--d: 0.2s">Consulting, implementation and support for SME and mid-size firms in the UAE, with Zoho Books set up for UAE VAT and e-invoicing, from one partner that stays after go-live.</p>
+        <div class="hero-actions rise" style="--d: 0.3s">
+          <a class="btn btn-primary btn-lg" href={SITE.bookingUrl} rel="noopener" data-cta="hero-book">Book a Consultation <Icon name="arrow" size={18} /></a>
+          <a class="btn btn-ghost-light btn-lg" href="/services/" data-cta="hero-services">Explore Services</a>
+        </div>
+        <p class="hero-ar hero-ar-strip rise" style="--d: 0.35s" lang="ar" dir="rtl">
+          <span class="hero-ar-h">{AR_HOME.hero.h1Lead.replace(/،$/, '')}</span>
+          <a class="btn btn-ghost-light btn-sm" href="/ar/" hreflang="ar" data-cta="hero-ar-site">تصفّحوا الموقع بالعربية</a>
+        </p>
+        <div class="hero-team rise" style="--d: 0.4s">
+          <p class="hero-team-title" id="hero-team-title"><span class="hero-team-rule" aria-hidden="true"></span>One in-house team on every project</p>
+          <ul class="hero-team-roles" aria-labelledby="hero-team-title">
+            <li class="role-tech"><span class="role-icon" aria-hidden="true"><Icon name="dev" size={18} /></span><span class="role-text"><strong>Technical</strong><small>Integrations, data, automation</small></span></li>
+            <li class="role-fin"><span class="role-icon" aria-hidden="true"><Icon name="books" size={18} /></span><span class="role-text"><strong>Financial</strong><small>Ledgers, tax, controls</small></span></li>
+            <li class="role-func"><span class="role-icon" aria-hidden="true"><Icon name="consult" size={18} /></span><span class="role-text"><strong>Functional</strong><small>Process, people, adoption</small></span></li>
+          </ul>
+          <p class="hero-team-note">All internal consultants, so your end-to-end business and workflows are understood and carried through every step of the implementation.</p>
+        </div>
+      </div>
+      <div class="stage-in hero-visual"><div class="parallax"><AiCore /></div></div>
+    </div>
+  </section>
+
+  <section class="proof-bar" aria-labelledby="proof-title">
+    <div class="container proof-bar-row">
+      <p class="proof-bar-title" id="proof-title">Official Zoho partner badges</p>
+      <PartnerBadges variant="band" />
+      <a class="proof-bar-link" href="/about/#partner-status">What each status means for you</a>
+    </div>
+  </section>
+
+  <section class="section section-alt router" aria-labelledby="router-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">Start where you are</p>
+        <h2 id="router-title">What brings you to Zoho?</h2>
+      </div>
+      <ul class="router-grid">
+        {SEGMENTS.map((s) => (
+          <li>
+            <a class="card router-card reveal" href={s.href} data-cta={`router-${s.id}`}>
+              <span class="router-who">{s.who}</span>
+              <h3>{s.need}</h3>
+              <p>{s.text}</p>
+              <span class="more">{s.action}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 id="what-we-do">What we do</h2>
+        <p>{answer}</p>
+      </div>
+      <div class="grid grid-3">
+        {services.map((s) => (
+          <a class="card reveal" href={`/services/${s.id}/`}>
+            <span class="icon-tile"><Icon name={s.data.icon} /></span>
+            <h3>{s.data.title}</h3>
+            <p>{s.data.description}</p>
+            <span class="more">Learn more</span>
+          </a>
+        ))}
+        <a class="card card-cta card-span reveal" href="/zoho-ai/">
+          <span class="icon-tile"><Icon name="ai" /></span>
+          <h3 id="zoho-ai">Zoho + AI</h3>
+          <p>Zia inside your Zoho apps, automations and agents that take routine work off your team.</p>
+          <span class="more" style="color: #7fdbff">Explore Zoho + AI</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section uae-band" aria-labelledby="uae-title">
+    <div class="container uae-grid">
+      <div class="reveal">
+        <p class="kicker" style="color: var(--orange)">UAE</p>
+        <h2 id="uae-title">Ready for UAE VAT and e-invoicing</h2>
+        <p>UAE e-invoicing becomes mandatory in phases, and every in-scope business must appoint an Accredited Service Provider. Your phase depends on revenue in your most recent accounting period.</p>
+        <p>We set up Zoho Books with clean customer and supplier masters, tested invoice and credit note flows, and a named owner for rejections. Your tax adviser confirms your phase and your transaction types.</p>
+        <p>Data location is a common Gulf question. Zoho announced data centres in Dubai and Abu Dhabi on 13 January 2026 (<a href="https://www.manageengine.com/news/zohocorporation-opens-datacentres-in-uae.html" rel="noopener" target="_blank">Zoho Corporation announcement</a>). Availability differs by application and plan, so we confirm it with Zoho for the apps you choose before we recommend them.</p>
+        <p class="hero-actions" style="margin: 1.2rem 0 0">
+          <a class="btn btn-primary" href="/blogs/uae-e-invoicing-zoho-books-cfo-guide-2027/" data-cta="uae-guide">Read the UAE e-invoicing guide</a>
+          <a class="btn btn-ghost-light" href="/zoho-partner-uae/" data-cta="uae-page">Zoho in the UAE</a>
+        </p>
+      </div>
+      <ul class="phase-list reveal" aria-label="UAE e-invoicing phases">
+        <li><span class="phase-date">1 Jan 2027</span><span class="phase-who">Revenue of AED 50 million or more</span><span class="phase-note">Phase 1, mandatory</span></li>
+        <li><span class="phase-date">1 Jul 2027</span><span class="phase-who">Revenue below AED 50 million</span><span class="phase-note">Phase 2, mandatory. Provider appointed by 31 Mar 2027</span></li>
+        <li><span class="phase-date">1 Oct 2027</span><span class="phase-who">Government entities</span><span class="phase-note">Phase 3, mandatory. Provider appointed by 31 Mar 2027</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="finder-teaser reveal">
+        <div>
+          <p class="kicker">Requirement finder · 60 seconds</p>
+          <h2 id="start-with-your-industry">Start with your industry</h2>
+          <p>Seven plain questions. You see a suggested set of Zoho apps and services instantly, then choose whether to send it to us by form or WhatsApp.</p>
+          <div class="hero-actions" style="margin: 1.2rem 0 0">
+            <a class="btn btn-ghost-light" href={FINDER.href} data-cta="industry-finder">Start the finder</a>
+            <a class="btn btn-ghost-light" href={SITE.whatsapp.url} rel="noopener" target="_blank">WhatsApp {SITE.phone.display}</a>
+          </div>
+        </div>
+        <div>
+          <p style="margin-bottom: 0.7rem"><strong style="color: #fff">Choose your industry for a suggested plan</strong></p>
+          <div class="chip-grid">
+            {industries.map(([v, l]) => <a href={`${FINDER.href}?industry=${v}`}>{l}</a>)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">Zoho + AI</p>
+        <h2 id="ai-that-works-inside-the-apps-your-team-already-uses">AI that works inside the apps your team already uses</h2>
+        <p>Zoho states that Zia's AI features are part of its software rather than separate AI licences. We decide with you where AI earns its place, configure it, and keep people in charge of decisions.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card reveal" style="background: rgb(255 255 255 / 6%); border-color: rgb(127 219 255 / 25%)">
+          <span class="icon-tile"><Icon name="ai" /></span>
+          <h3 id="zia-inside-zoho" style="color: #fff">Zia inside Zoho</h3>
+          <p style="color: var(--on-dark)">Zoho describes Zia Skills as AI features threaded through its apps. We switch on the ones that help and tune them to your data.</p>
+        </div>
+        <div class="card reveal" style="background: rgb(255 255 255 / 6%); border-color: rgb(127 219 255 / 25%)">
+          <span class="icon-tile"><Icon name="dev" /></span>
+          <h3 id="agents-and-automation" style="color: #fff">Agents and automation</h3>
+          <p style="color: var(--on-dark)">Zoho lists Zia Agents for specific business processes. We combine them with workflows, Deluge and n8n so routine steps run themselves.</p>
+        </div>
+        <div class="card reveal" style="background: rgb(255 255 255 / 6%); border-color: rgb(127 219 255 / 25%)">
+          <span class="icon-tile"><Icon name="compass" /></span>
+          <h3 id="answers-from-your-data" style="color: #fff">Answers from your data</h3>
+          <p style="color: var(--on-dark)">Zoho describes Zia Chat as an AI interface that understands context and answers. We prepare your data so the answers are worth trusting.</p>
+        </div>
+      </div>
+      <p style="margin-top: 1.5rem"><a class="btn btn-ghost-light" href="/zoho-ai/">How we deliver Zoho + AI</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 id="zoho-applications-we-implement">Zoho applications we implement</h2>
+        <p>Grouped by the job they do for your business. Each page lists what Zoho states about the product and what we configure around it.</p>
+      </div>
+      {groups.map((g) => (
+        <div style="margin-bottom: 2rem">
+          <h3 id={g.toLowerCase().replace(/[^a-z0-9]+/g, "-")}>{g}</h3>
+          <div class="grid grid-3">
+            {products.filter((p) => p.data.category === g).map((p) => (
+              <a class="card reveal" href={`/zoho-products/${p.id}/`}>
+                <AppIcon product={p.id} />
+                <h3>{p.data.title}</h3>
+                <p>{p.data.description}</p>
+                <span class="more">View {p.data.title}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 id="how-we-work">How we work</h2>
+        <p>The same five steps for every project, whatever the size. You approve the scope in writing before anything is built.</p>
+      </div>
+      <ol class="steps reveal">
+        {method.data.steps.map((st) => (
+          <li><h3>{st.title}</h3><p>{st.text}</p></li>
+        ))}
+      </ol>
+      <p class="section-exit"><a class="btn btn-primary" href={SITE.bookingUrl} rel="noopener" data-cta="how-book">Book a Consultation</a></p>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container layout-2">
+      <div class="reveal">
+        <h2 id="why-teams-work-with-us">Why teams work with us</h2>
+        <ul class="checklist">
+          <li><strong>Recognised by Zoho.</strong> Zoho Authorised Partner, Zoho Finance Premium Partner and Zoho Creator Registered Partner.</li>
+          <li><strong>Finance and controls background.</strong> Accounting, audit trail and data protection are built into the design by our in-house financial and technical consultants.</li>
+          <li><strong>Process first, AI where it pays.</strong> We fit Zoho to how your team works and add AI only where it saves real time.</li>
+          <li><strong>Clear quotes.</strong> Licence, implementation and maintenance are priced separately.</li>
+          <li><strong>Reachable, in English and Arabic.</strong> Offices in {SITE.offices.join(', ')}, plus WhatsApp on {SITE.phone.display}. Key pages of this site are also in Arabic.</li>
+        </ul>
+        <a class="btn btn-outline" href="/about/">About Straits Partners</a>
+      </div>
+      <aside class="aside">
+        <div class="card">
+          <p class="kicker">One accountable team</p>
+          <h3 id="technical-financial-and-functional-expertise">Technical, financial and functional expertise</h3>
+          <p>Our in-house consultants plan the process, configure the system and review controls together, so delivery does not depend on one person.</p>
+          <p><a href="/about/">How Straits Partners works</a></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  {caseStudies.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 id="client-results">Client results</h2>
+          <p>Real Zoho projects, published with each client's permission and with results the client has confirmed.</p>
+        </div>
+        <div class="grid grid-3">
+          {caseStudies.map((s) => (
+            <a class="card reveal" href={`/case-studies/${s.id}/`}>
+              <h3>{s.data.title}</h3>
+              <p>{s.data.description}</p>
+              <span class="more">{s.data.industry} · {s.data.country}</span>
+            </a>
+          ))}
+        </div>
+        <p class="section-exit"><a href="/case-studies/">All case studies</a></p>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 id="from-our-insights">From our insights</h2>
+        <p>Practical notes on getting more from Zoho, with every vendor claim tied to a source.</p>
+      </div>
+      <div class="grid grid-3">
+        {articles.map((a) => (
+          <a class="card reveal" href={`/blogs/${a.id}/`}>
+            <img class="card-cover" src={`/images/blog/${a.data.cover ?? a.id}.webp`} width="1200" height="450" alt="" loading="lazy" />
+            <h3>{a.data.title}</h3>
+            <p>{a.data.description}</p>
+            <span class="more">{fmtDate(a.data.date)}</span>
+          </a>
+        ))}
+      </div>
+      <p style="margin-top: 1.5rem"><a href="/blogs/">All insights</a></p>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container prose" style="max-width: 52rem">
+      <Faq items={faq} />
+      <p class="section-exit">Another question? <a href="/contact/">Ask us directly</a> or message us on <a href={SITE.whatsapp.url} rel="noopener" target="_blank">WhatsApp {SITE.phone.display}</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="container"><CtaBand /></div>
+  </section>
+</Base>

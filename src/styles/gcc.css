@@ -1,0 +1,673 @@
+/* GCC point of view (home page) and the hero two-vendor lockup. Consulting-report layout: executive summary, numbered exhibits, source lines. Motion: transform and opacity only, off for reduced motion. */
+
+.gcc {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fff 0%, var(--canvas) 100%);
+  border-top: 1px solid var(--line);
+}
+.gcc-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.gcc-glow {
+  position: absolute;
+  width: 46vmax;
+  height: 46vmax;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.16;
+}
+.gcc-glow.g1 {
+  top: -22vmax;
+  right: -14vmax;
+  background: radial-gradient(circle, #7fdbff, transparent 65%);
+}
+.gcc-glow.g2 {
+  bottom: -26vmax;
+  left: -16vmax;
+  background: radial-gradient(circle, #fba841, transparent 65%);
+}
+.gcc-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgb(11 36 71 / 4%) 1px, transparent 1px), linear-gradient(90deg, rgb(11 36 71 / 4%) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(180deg, #000, transparent 70%);
+}
+.gcc .container {
+  position: relative;
+}
+
+.gcc-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font: 700 0.8rem var(--font-display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--link);
+  margin: 0 0 1rem;
+}
+.gcc-rule {
+  display: inline-block;
+  width: 42px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--action), var(--orange));
+}
+.gcc-head {
+  max-width: 62rem;
+  margin-bottom: 2.4rem;
+}
+.gcc-head h2 {
+  font-size: clamp(2rem, 4.4vw, 3.3rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--navy);
+  margin-bottom: 0.6em;
+  max-width: none;
+}
+.gcc-head .grad {
+  background: linear-gradient(92deg, var(--action) 0%, #e8590c 35%, var(--blue) 75%, #6d28d9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.gcc-lead {
+  font-size: clamp(1.08rem, 1.6vw, 1.25rem);
+  color: var(--muted);
+  max-width: 50rem;
+}
+.gcc-lead strong {
+  color: var(--navy);
+}
+
+/* Key takeaways */
+.gcc-takeaways {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 2.6rem;
+}
+@media (min-width: 760px) {
+  .gcc-takeaways {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.gcc-take {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1.3rem 1.3rem 1.2rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--navy);
+  border-radius: 4px var(--radius) var(--radius) var(--radius);
+  box-shadow: var(--shadow);
+}
+.gcc-take:nth-child(2) {
+  border-top-color: var(--blue);
+}
+.gcc-take:nth-child(3) {
+  border-top-color: var(--orange);
+}
+.gcc-num {
+  font: 800 clamp(3rem, 6vw, 4.2rem) / 0.9 var(--font-display);
+  letter-spacing: -0.05em;
+  background: linear-gradient(160deg, var(--navy), var(--blue));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  min-width: 2.6rem;
+}
+.gcc-take p {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+.gcc-take strong {
+  display: block;
+  color: var(--navy);
+  font: 700 1.06rem var(--font-display);
+  margin-bottom: 0.2rem;
+}
+
+/* Exhibits */
+.gcc-exhibit {
+  container-type: inline-size;
+  margin: 0 0 2rem;
+  padding: 1.4rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.gcc-exhibit figcaption {
+  font: 700 1.1rem/1.35 var(--font-display);
+  color: var(--navy);
+  padding-bottom: 0.9rem;
+  margin-bottom: 1.2rem;
+  border-bottom: 2px solid var(--navy);
+}
+.gcc-exno {
+  display: inline-block;
+  margin-right: 0.6rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 4px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  vertical-align: 0.15em;
+}
+.gcc-source {
+  margin: 1rem 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* Exhibit 1: architecture */
+.gcc-arch {
+  display: grid;
+  gap: 1rem;
+}
+@container (min-width: 820px) {
+  .gcc-arch {
+    grid-template-columns: 1fr 15rem;
+  }
+}
+.gcc-layers {
+  position: relative;
+  display: grid;
+  gap: 0.6rem;
+  padding: 1rem;
+  border-radius: 12px;
+  background: linear-gradient(160deg, #0b2447 0%, #0a1c38 100%);
+}
+.gcc-rail {
+  position: absolute;
+  left: 2.05rem;
+  top: 1.6rem;
+  bottom: 3.6rem;
+  width: 2px;
+  background: linear-gradient(0deg, rgb(127 219 255 / 10%), rgb(127 219 255 / 55%));
+}
+.gcc-rail span {
+  position: absolute;
+  left: -3px;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  opacity: 0;
+}
+.gcc-rail span::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #7fdbff;
+  box-shadow: 0 0 12px #7fdbff;
+}
+.gcc-layer {
+  position: relative;
+  display: grid;
+  gap: 0.7rem;
+  align-items: center;
+  padding: 0.75rem 0.9rem 0.75rem 0.6rem;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 6%);
+  border: 1px solid rgb(127 219 255 / 18%);
+}
+@container (min-width: 560px) {
+  .gcc-layer {
+    grid-template-columns: 13.5rem 1fr;
+  }
+}
+.gcc-layer.tone-0 {
+  background: linear-gradient(90deg, rgb(196 181 253 / 18%), rgb(127 219 255 / 10%));
+  border-color: rgb(196 181 253 / 45%);
+}
+.gcc-layer-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #fff;
+}
+.gcc-layer-label strong {
+  display: block;
+  font: 700 0.98rem var(--font-display);
+}
+.gcc-layer-label small {
+  display: block;
+  color: var(--on-dark);
+  font-size: 0.8rem;
+}
+.gcc-layer-no {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: #13315c;
+  border: 1px solid rgb(127 219 255 / 55%);
+  color: #7fdbff;
+  font: 800 0.72rem var(--font-display);
+}
+.gcc-apps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.gcc-apps li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.3rem 0.8rem 0.3rem 0.3rem;
+  border-radius: var(--radius-pill);
+  background: #fff;
+  color: var(--navy);
+  font: 700 0.86rem var(--font-display);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 20%);
+}
+.gcc-apps .app-icon,
+.gcc-phase-apps .app-icon {
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 3px;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: none;
+}
+.gcc-foundation {
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #c8161d, #e8590c);
+  color: #fff;
+  font-size: 0.92rem;
+  text-align: center;
+}
+.gcc-foundation strong {
+  font-family: var(--font-display);
+  margin-right: 0.5rem;
+}
+.gcc-partner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.2rem 1.2rem 1rem;
+  border-radius: 12px;
+  color: #fff;
+  background: linear-gradient(180deg, #1d6db7 0%, #0f4c8a 100%);
+  overflow: hidden;
+}
+.gcc-partner::after {
+  content: '';
+  position: absolute;
+  inset: -40% -60%;
+  background: linear-gradient(115deg, transparent 40%, rgb(255 255 255 / 16%) 50%, transparent 60%);
+  transform: translateX(-60%);
+  pointer-events: none;
+}
+.gcc-partner-tag {
+  align-self: flex-start;
+  padding: 0.15rem 0.55rem;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 18%);
+  font: 700 0.72rem var(--font-display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.gcc-partner > strong {
+  font: 800 1.35rem var(--font-display);
+  margin: 0.5rem 0 0.8rem;
+}
+.gcc-partner ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+  counter-reset: p;
+}
+.gcc-partner li {
+  counter-increment: p;
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  font-size: 0.93rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 10%);
+}
+.gcc-partner li::before {
+  content: counter(p);
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--link);
+  font: 800 0.72rem var(--font-display);
+}
+
+/* Exhibits 2 and 3 side by side */
+.gcc-two {
+  display: grid;
+  gap: 0 1.5rem;
+  align-items: start;
+}
+@media (min-width: 1040px) {
+  .gcc-two {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+}
+.gcc-table-wrap {
+  overflow-x: auto;
+}
+.gcc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.gcc-table th,
+.gcc-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.7rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+.gcc-table thead th {
+  font: 700 0.76rem var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 2px solid var(--line);
+}
+.gcc-table tbody th {
+  color: var(--navy);
+  font-weight: 700;
+}
+.gcc-table td {
+  color: var(--muted);
+}
+.gcc-table .gcc-us {
+  background: rgb(29 109 183 / 7%);
+  color: var(--navy);
+  font-weight: 600;
+}
+.gcc-table thead .gcc-us {
+  color: var(--link);
+}
+.gcc-table td.gcc-us svg {
+  color: var(--green);
+  vertical-align: -3px;
+}
+
+.gcc-phases {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+.gcc-phases li {
+  position: relative;
+  padding: 0.9rem 1rem 0.9rem 1.1rem;
+  border-radius: 10px;
+  background: var(--canvas);
+  border-left: 4px solid var(--navy);
+}
+.gcc-phases li:nth-child(2) {
+  border-left-color: var(--blue);
+}
+.gcc-phases li:nth-child(3) {
+  border-left-color: var(--orange);
+}
+.gcc-phase-step {
+  font: 700 0.72rem var(--font-display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--link);
+}
+.gcc-phases h3 {
+  margin: 0.2rem 0 0.3rem;
+  font-size: 1.08rem;
+}
+.gcc-phases p {
+  margin: 0 0 0.6rem;
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+.gcc-phase-apps {
+  display: flex;
+  gap: 0.35rem;
+}
+.gcc-phase-apps .app-icon {
+  border: 1px solid var(--line);
+}
+
+/* Call to action */
+.gcc-cta {
+  display: grid;
+  gap: 1.4rem;
+  align-items: center;
+  margin-top: 0.5rem;
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  border-radius: 18px;
+  color: #fff;
+  background: radial-gradient(120% 140% at 0% 0%, #13315c 0%, #0b2447 55%, #071a35 100%);
+  box-shadow: 0 20px 50px rgb(11 36 71 / 25%);
+}
+@media (min-width: 900px) {
+  .gcc-cta {
+    grid-template-columns: 1.3fr 1fr;
+  }
+}
+.gcc-cta .gcc-kicker {
+  color: #7fdbff;
+}
+.gcc-cta h3 {
+  color: #fff;
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  line-height: 1.2;
+  margin: 0 0 0.5rem;
+}
+.gcc-cta p {
+  color: var(--on-dark);
+  margin: 0;
+}
+.gcc-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+.gcc-cta-actions .btn {
+  white-space: nowrap;
+}
+.gcc-cta .gcc-cta-links {
+  flex-basis: 100%;
+  font-size: 0.92rem;
+}
+.gcc-cta-links a {
+  color: #fff;
+}
+
+/* Hero: two-vendor lockup */
+.hero-gcc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.5rem;
+  margin: 0 0 1.3rem;
+  padding: 0;
+  list-style: none;
+  max-width: 38rem;
+}
+.hero-gcc li {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.6rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid rgb(127 219 255 / 30%);
+  background: rgb(255 255 255 / 6%);
+  color: #fff;
+  font: 700 1rem/1.2 var(--font-display);
+}
+.hero-gcc li small {
+  font: 600 0.7rem var(--font-text);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7fdbff;
+  margin-bottom: 0.15rem;
+}
+.hero-gcc .op {
+  align-self: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fba841;
+  font-size: 1.4rem;
+}
+.hero-gcc .total {
+  border-color: rgb(251 168 65 / 55%);
+  background: linear-gradient(120deg, rgb(251 168 65 / 18%), rgb(200 22 29 / 14%));
+}
+.hero-gcc .total small {
+  color: #fba841;
+}
+.chip-link {
+  text-decoration: none;
+}
+.chip-link:hover {
+  border-color: rgb(251 168 65 / 70%);
+}
+.chip.chip-new {
+  border-color: rgb(251 168 65 / 55%);
+  background: rgb(251 168 65 / 12%);
+  color: #ffe2bd;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gcc-glow {
+    animation: gcc-drift 18s ease-in-out infinite alternate;
+  }
+  .gcc-rail span {
+    animation: gcc-flow 3.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  .gcc-rail span:nth-child(2) {
+    animation-delay: 1.2s;
+  }
+  .gcc-rail span:nth-child(3) {
+    animation-delay: 2.4s;
+  }
+  .gcc-partner::after {
+    animation: gcc-sheen 5s ease-in-out infinite;
+  }
+  .gcc-apps li {
+    transition: transform 0.25s ease;
+  }
+  .gcc-apps li:hover {
+    transform: translateY(-3px);
+  }
+  .hero-gcc .total {
+    animation: gcc-pulse 3s ease-in-out infinite;
+  }
+  @supports (animation-timeline: view()) {
+    .gcc-layer {
+      animation: gcc-stack linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 30%;
+    }
+    .gcc-phases li {
+      animation: gcc-slide linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+  }
+  @keyframes gcc-drift {
+    to {
+      transform: translate3d(-6vmax, 4vmax, 0) scale(1.1);
+    }
+  }
+  @keyframes gcc-flow {
+    0% {
+      transform: translateY(0);
+      opacity: 0;
+    }
+    15% {
+      opacity: 1;
+    }
+    85% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+  }
+  @keyframes gcc-sheen {
+    0%,
+    55% {
+      transform: translateX(-60%);
+    }
+    100% {
+      transform: translateX(60%);
+    }
+  }
+  @keyframes gcc-pulse {
+    50% {
+      box-shadow: 0 0 0 6px rgb(251 168 65 / 12%);
+    }
+  }
+  @keyframes gcc-stack {
+    from {
+      opacity: 0;
+      transform: translateY(24px) scale(0.98);
+    }
+  }
+  @keyframes gcc-slide {
+    from {
+      opacity: 0;
+      transform: translateX(-24px);
+    }
+  }
+}
+
+.btn.btn-round {
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border-radius: 50%;
+  justify-content: center;
+}
+
+@media (max-width: 639px) {
+  .gcc-rail {
+    display: none;
+  }
+  .gcc-layers {
+    padding: 0.7rem;
+  }
+  .gcc-apps li {
+    font-size: 0.8rem;
+    padding-right: 0.65rem;
+  }
+  .gcc-exhibit {
+    padding: 1rem;
+  }
+}
