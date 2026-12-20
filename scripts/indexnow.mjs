@@ -1,6 +1,6 @@
 // Tells Bing and other IndexNow engines about new or changed pages (Bing feeds Copilot and ChatGPT search).
 //   node scripts/indexnow.mjs                          every URL in the live sitemap
-//   node scripts/indexnow.mjs https://straitspartners.in/x/ ...   explicit URLs
+//   node scripts/indexnow.mjs https://straitspartners.ae/x/ ...   explicit URLs
 //   node scripts/indexnow.mjs --since <git-ref>        only the pages whose own source changed since <git-ref>
 //                                                      (post-deploy workflow; SEO handover v2, AEO-08)
 //   add --dry-run to print the URL list without submitting
@@ -12,7 +12,7 @@ import path from 'node:path';
 import { SOURCES } from './build-lastmod.mjs';
 
 const root = process.cwd();
-const HOST = 'straitspartners.in';
+const HOST = 'straitspartners.ae';
 const keyFile = fs.readdirSync(path.join(root, 'public')).find((f) => /^[a-f0-9]{32}\.txt$/.test(f));
 if (!keyFile) throw new Error('IndexNow key file not found in public/');
 const key = keyFile.replace('.txt', '');
