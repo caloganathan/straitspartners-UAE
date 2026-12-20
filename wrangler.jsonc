@@ -32,6 +32,11 @@
     // MAIL_FROM is deliberately unset: the Worker then sends from MAIL_TO, which must be a mailbox in the
     // Zoho Mail account behind ZOHO_MAIL_ACCOUNT_ID (set that as a secret/var once the mailbox exists).
     "MAIL_TO": "connect@straitspartners.in",
+    // Sending account: the mailbox that created the Zoho refresh token (Logan, loganathan.a@straitspartners.co).
+    // connect@straitspartners.in is an alias on another mailbox, so the Zoho Mail API would refuse it as the From address;
+    // enquiries are sent From a Logan alias and delivered To connect@straitspartners.in.
+    "ZOHO_MAIL_ACCOUNT_ID": "8421268000000008002",
+    "MAIL_FROM": "loganathan.a@straitspartners.in",
     // No careers pages on the UAE site: /api/apply answers 404 and the daily careers digest is not sent.
     "CAREERS_ENABLED": "false"
     // ZOHO_LEAD_OWNER_ID intentionally omitted: the India value is a user id in the India team's CRM.
