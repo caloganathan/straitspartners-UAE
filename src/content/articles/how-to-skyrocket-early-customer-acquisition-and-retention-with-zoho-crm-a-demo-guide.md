@@ -15,8 +15,8 @@ faq:
   - q: What is Zia?
     a: Zia is the AI assistant in Zoho CRM. Zoho lists uses such as rewriting emails and detecting anomalies.
 sources:
-  - label: Zoho CRM, Zoho India
-    url: https://www.zoho.com/in/crm/
+  - label: Zoho CRM
+    url: https://www.zoho.com/crm/
 dateReviewed: 2026-10-13
 ---
 

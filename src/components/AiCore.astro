@@ -40,6 +40,15 @@ const outer = place(
 );
 const pct = (v: number) => `${((v / 600) * 100).toFixed(3)}%`;
 const nodes = [...inner.map((n, i) => ({ ...n, ring: 'in', i })), ...outer.map((n, i) => ({ ...n, ring: 'out', i: i + 4 }))];
+interface Props {
+  /** Language of the console text: the Arabic home passes "ar" so no English shows on /ar/. */
+  lang?: 'en' | 'ar';
+}
+const { lang = 'en' } = Astro.props;
+const CONSOLE = {
+  en: { head: 'AI assistant · illustration', lines: ['Monthly MIS for the parent: dashboards refreshed', 'Payroll inputs checked: exceptions flagged', 'Service request near SLA: escalated to owner'] },
+  ar: { head: 'مساعد ذكاء اصطناعي · رسم توضيحي', lines: ['تقارير MIS الشهرية للشركة الأم: تم تحديث لوحات المتابعة', 'مراجعة مدخلات الرواتب: تم تمييز الاستثناءات', 'طلب خدمة يقترب من حدّ SLA: تم تصعيده إلى المسؤول'] },
+}[lang];
 ---
 <div class="ai-stage" aria-hidden="true">
   <div class="ai-orbit-wrap">
@@ -93,9 +102,9 @@ const nodes = [...inner.map((n, i) => ({ ...n, ring: 'in', i })), ...outer.map((
     </div>
   </div>
   <div class="ai-console">
-    <p class="ai-console-head"><span class="live"></span> AI assistant · illustration</p>
-    <p class="ai-line" style="--d:1.2s">Monthly MIS for the parent: dashboards refreshed</p>
-    <p class="ai-line" style="--d:2.4s">Payroll inputs checked: exceptions flagged</p>
-    <p class="ai-line" style="--d:3.6s">Service request near SLA: escalated to owner</p>
+    <p class="ai-console-head"><span class="live"></span> {CONSOLE.head}</p>
+    <p class="ai-line" style="--d:1.2s">{CONSOLE.lines[0]}</p>
+    <p class="ai-line" style="--d:2.4s">{CONSOLE.lines[1]}</p>
+    <p class="ai-line" style="--d:3.6s">{CONSOLE.lines[2]}</p>
   </div>
 </div>

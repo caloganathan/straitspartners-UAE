@@ -5,6 +5,7 @@ import '../styles/brand-motion.css';
 import '../styles/orbit.css';
 import '../styles/gcc.css';
 import '../styles/hero-map.css';
+import { hreflangCluster } from '@/lib/hreflang';
 import { SITE, abs } from '@/lib/site';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
@@ -28,7 +29,7 @@ interface Props {
   /** og:locale for this page. Default: the site's own (SITE.ogLocale, else en_IN). */
   locale?: string;
 }
-const { title, description, path, noindex = false, jsonLd, ogImage, ogType = 'website', datePublished, dateModified, hasForm = false, alternates = [], locale } = Astro.props;
+const { title, description, path, noindex = false, jsonLd, ogImage, ogType = 'website', datePublished, dateModified, hasForm = false, alternates = hreflangCluster(path), locale } = Astro.props;
 const ogLocale = locale ?? (SITE as { ogLocale?: string }).ogLocale ?? 'en_IN';
 const canonical = abs(path);
 const og = ogImage ?? (noindex ? abs('/og/index.png') : abs(`/og${path === '/' ? '/index' : path.replace(/\/$/, '')}.png`));
@@ -88,7 +89,7 @@ const bingVerification = (import.meta.env.PUBLIC_BING_VERIFICATION ?? '').trim()
       {SITE.phone.tel && <a class="mobile-cta-icon" href={`tel:${SITE.phone.tel}`} aria-label={`Call ${SITE.phone.display}`} data-cta="sticky-call"><Icon name="phone" size={20} /><span>Call</span></a>}
       {SITE.email && <a class="mobile-cta-icon" href={`mailto:${SITE.email}`} aria-label={`Email ${SITE.email}`} data-cta="sticky-email"><Icon name="mail" size={20} /><span>Email</span></a>}
       {!SITE.phone.tel && <a class="mobile-cta-icon" href={SITE.whatsapp.url} rel="noopener" target="_blank" aria-label={`WhatsApp ${SITE.phone.display}`} data-cta="sticky-whatsapp"><Icon name="whatsapp" size={20} /><span>WhatsApp</span></a>}
-      {!SITE.email && <a class="mobile-cta-icon" href="/contact/" aria-label="Send an enquiry" data-cta="sticky-form"><Icon name="mail" size={20} /><span>Enquire</span></a>}
+      {!SITE.email && <a class="mobile-cta-icon" href="/contact/" aria-label="Enquire (contact form)" data-cta="sticky-form"><Icon name="mail" size={20} /><span>Enquire</span></a>}
     </nav>
     <aside class="wa-float-region" aria-label="WhatsApp">
       <a class="wa-float" href={`${SITE.whatsapp.url}?text=${encodeURIComponent('Hello Straits Partners, I would like to talk about Zoho.')}`} rel="noopener" target="_blank" aria-label={`Chat on WhatsApp, ${SITE.phone.display}`} data-pagefind-ignore>

@@ -1,15 +1,11 @@
 import { getCollection } from 'astro:content';
-import { abs, AR_PAIRS } from '@/lib/site';
+import { abs } from '@/lib/site';
+import { hreflangCluster } from '@/lib/hreflang';
 import LASTMOD from '@/data/lastmod.json';
 
 const lm = LASTMOD as Record<string, string>;
-/** hreflang alternates (xhtml:link) for pages that exist in English and Arabic. */
-const EN_OF: Record<string, string> = Object.fromEntries(Object.entries(AR_PAIRS).map(([en, ar]) => [ar, en]));
-const links = (loc: string) => {
-  const en = AR_PAIRS[loc] ? loc : EN_OF[loc];
-  if (!en) return '';
-  return `<xhtml:link rel="alternate" hreflang="en" href="${abs(en)}"/><xhtml:link rel="alternate" hreflang="ar" href="${abs(AR_PAIRS[en])}"/><xhtml:link rel="alternate" hreflang="x-default" href="${abs(en)}"/>`;
-};
+/** hreflang alternates (xhtml:link): the same cross-domain cluster the page's <head> carries (src/lib/hreflang.ts). */
+const links = (loc: string) => hreflangCluster(loc).map((a) => `<xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${a.href}"/>`).join('');
 const day = (d: Date) => d.toISOString().slice(0, 10);
 /** The later of the page's own last change (git, scripts/build-lastmod.mjs) and the newest item it lists. */
 const latest = (...d: (string | undefined)[]) => d.filter(Boolean).sort().at(-1);

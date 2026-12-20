@@ -9,7 +9,7 @@ import { parse } from 'node-html-parser';
 const dist = path.join(process.cwd(), 'dist', 'ar');
 const ARABIC = /[؀-ۿ]/;
 const LATIN = /(?<![&#A-Za-z0-9])[A-Za-z][A-Za-z0-9]*(?:(?: \+ | |[.\-])[A-Za-z0-9]+)*(?![A-Za-z0-9;])/g;
-const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'SVG', 'BDI', 'TITLE', 'CODE', 'TEXTAREA', 'OPTION']);
+const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'SVG', 'BDI', 'TITLE', 'CODE', 'TEXTAREA', 'OPTION', 'NOSCRIPT']);
 
 function skip(el) {
   for (let e = el; e && e.tagName; e = e.parentNode) {

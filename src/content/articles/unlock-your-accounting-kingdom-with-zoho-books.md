@@ -15,8 +15,8 @@ faq:
   - q: Can I use it on my phone?
     a: Zoho states that Zoho Books works across the web, mobile and a Windows desktop app.
 sources:
-  - label: Zoho Books, Zoho India
-    url: https://www.zoho.com/in/books/
+  - label: Zoho Books
+    url: https://www.zoho.com/books/
 dateReviewed: 2026-10-13
 ---
 

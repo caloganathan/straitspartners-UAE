@@ -27,7 +27,7 @@ const jsonLd = pageGraph({
   lang: 'ar',
   crumbs: [],
   faq: HOME.faq.map((f) => ({ q: f.q, a: f.a })),
-  extra: [serviceNode({ url: abs('/ar/'), name: 'Zoho + AI consulting', description, serviceType: 'Zoho consulting and implementation' })],
+  extra: [serviceNode({ url: abs('/ar/'), name: 'استشارات Zoho والذكاء الاصطناعي وتنفيذها', description, serviceType: 'استشارات Zoho وتنفيذها' })],
 });
 ---
 <BaseAr title={title} description={description} path="/ar/" jsonLd={jsonLd}>
@@ -55,7 +55,7 @@ const jsonLd = pageGraph({
           <p class="hero-team-note">{hero.teamNote}</p>
         </div>
       </div>
-      <div class="stage-in hero-visual" aria-hidden="true"><div class="parallax"><AiCore /></div></div>
+      <div class="stage-in hero-visual" aria-hidden="true"><div class="parallax"><AiCore lang="ar" /></div></div>
     </div>
   </section>
 
@@ -122,8 +122,8 @@ const jsonLd = pageGraph({
       </div>
       <ul class="phase-list reveal" aria-label="مراحل الفوترة الإلكترونية في الإمارات">
         <li><span class="phase-date">1 يناير 2027</span><span class="phase-who">إيرادات 50 مليون درهم إماراتي فأكثر</span><span class="phase-note">المرحلة 1، إلزامية</span></li>
-        <li><span class="phase-date">1 يوليو 2027</span><span class="phase-who">إيرادات أقل من 50 مليون درهم إماراتي</span><span class="phase-note">المرحلة 2، إلزامية. تعيين مزوّد الخدمة قبل 31 مارس 2027</span></li>
-        <li><span class="phase-date">1 أكتوبر 2027</span><span class="phase-who">الجهات الحكومية</span><span class="phase-note">المرحلة 3، إلزامية. تعيين مزوّد الخدمة قبل 31 مارس 2027</span></li>
+        <li><span class="phase-date">1 يوليو 2027</span><span class="phase-who">إيرادات أقل من 50 مليون درهم إماراتي</span><span class="phase-note">المرحلة 2، إلزامية. تعيين مزوّد الخدمة في موعد أقصاه 31 مارس 2027</span></li>
+        <li><span class="phase-date">1 أكتوبر 2027</span><span class="phase-who">الجهات الحكومية</span><span class="phase-note">المرحلة 3، إلزامية. تعيين مزوّد الخدمة في موعد أقصاه 31 مارس 2027</span></li>
       </ul>
     </div>
   </section>

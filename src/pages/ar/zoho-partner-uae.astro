@@ -16,7 +16,7 @@ const jsonLd = pageGraph({
   lang: 'ar',
   crumbs: [{ name: 'Zoho في الإمارات', path: '/ar/zoho-partner-uae/' }],
   faq: P.faq.map((f) => ({ q: f.q, a: f.a })),
-  extra: [serviceNode({ url: abs('/ar/zoho-partner-uae/'), name: 'Zoho consulting and implementation in the UAE', description: P.description, serviceType: 'Zoho consulting and implementation' })],
+  extra: [serviceNode({ url: abs('/ar/zoho-partner-uae/'), name: 'استشارات Zoho وتنفيذها في الإمارات', description: P.description, serviceType: 'استشارات Zoho وتنفيذها' })],
 });
 ---
 <BaseAr title={P.title} description={P.description} path="/ar/zoho-partner-uae/" jsonLd={jsonLd}>
@@ -40,7 +40,7 @@ const jsonLd = pageGraph({
         <p>{P.addressNote} <a href={SITE.bookingUrl} rel="noopener">{UI.book}</a> · <a href={SITE.whatsapp.url} rel="noopener" target="_blank">واتساب <span class="ltr">{SITE.phone.display}</span></a></p>
         <h2 id="partner-status">{P.statusTitle}</h2>
         <p dir="ltr" style="text-align: start">{CLAIMS.c1} · {CLAIMS.c2}</p>
-        <p><a href="/ar/about/#partner-status">ماذا تعني كل صفة لكم</a></p>
+        <p><a href="/ar/about/#partner-status">ماذا تعني كل شارة بالنسبة لكم</a></p>
         <Faq items={[...P.faq]} heading="أسئلة شائعة" />
       </div>
       <aside class="aside">

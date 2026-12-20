@@ -32,8 +32,8 @@ faq:
   - q: Can you move our current stock data in?
     a: Yes. We clean the item list, map units and opening stock, run a trial import, and verify counts with you before go-live.
 sources:
-  - label: Zoho Inventory, Zoho India
-    url: https://www.zoho.com/in/inventory/
+  - label: Zoho Inventory
+    url: https://www.zoho.com/inventory/
 dateReviewed: 2026-10-13
 signupUrl: https://store.zoho.com/ResellerCustomerSignUp.do?id=6c6667ffe96e2765284d4ccadc08b315
 ---

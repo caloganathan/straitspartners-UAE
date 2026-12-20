@@ -1,6 +1,6 @@
 // Nightly production check: every sitemap URL returns 200 with a self-referencing canonical and exactly one H1.
 //   node scripts/check-sitemap-live.mjs https://straitspartners.in
-const base = (process.argv[2] ?? 'https://straitspartners.in').replace(/\/$/, '');
+const base = (process.argv[2] ?? 'https://straitspartners.ae').replace(/\/$/, '');
 const xml = await (await fetch(base + '/sitemap.xml')).text();
 const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 if (!urls.length) {

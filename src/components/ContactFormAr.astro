@@ -106,7 +106,7 @@ const opts = (rows: readonly (readonly [string, string])[], selected = '') => ro
   )}
   <label class="consent">
     <input type="checkbox" name="consent" required />
-    <span>{FORM.consent} <a href="/privacy-policy/" hreflang="en" lang="en">{FORM.consentLink}</a> {UI.englishOnly}.</span>
+    <span>{FORM.consent} <a href="/privacy-policy/" hreflang="en">{FORM.consentLink}</a> {UI.englishOnly}.</span>
   </label>
   <div data-turnstile-host></div>
   <noscript><p class="notice">{FORM.noscript} <a href={SITE.whatsapp.url} rel="noopener"><span class="ltr">{SITE.phone.display}</span></a>.</p></noscript>

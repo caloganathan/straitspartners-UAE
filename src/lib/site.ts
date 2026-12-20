@@ -1,3 +1,5 @@
+import { hreflangCluster } from './hreflang';
+
 /**
  * straitspartners.ae (UAE market variant): single source for every company fact on the UAE site.
  * Overlay of src/lib/site.ts (markets/ae/files). Shared exports keep the same names so shared components work unchanged.
@@ -149,15 +151,9 @@ export const AR_PAIRS: Record<string, string> = {
   '/contact/': '/ar/contact/',
 };
 const EN_PAIRS = Object.fromEntries(Object.entries(AR_PAIRS).map(([en, ar]) => [ar, en]));
-/** hreflang links for a page that exists in both languages, else none. */
+/** hreflang links for a page: the cross-domain cluster (.in English, .ae English for the Gulf, .ae Arabic), else none. */
 export function alternatesFor(path: string): { hreflang: string; href: string }[] {
-  const en = AR_PAIRS[path] ? path : EN_PAIRS[path];
-  if (!en) return [];
-  return [
-    { hreflang: 'en', href: abs(en) },
-    { hreflang: 'ar', href: abs(AR_PAIRS[en]) },
-    { hreflang: 'x-default', href: abs(en) },
-  ];
+  return hreflangCluster(path);
 }
 /** The other-language path for the language switch, or the other language's home when the page has no pair. */
 export const otherLanguagePath = (path: string) => AR_PAIRS[path] ?? EN_PAIRS[path] ?? (path.startsWith('/ar/') ? '/' : '/ar/');
