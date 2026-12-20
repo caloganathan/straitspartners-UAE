@@ -49,7 +49,7 @@ export async function ogImage(title: string, eyebrow: string): Promise<Uint8Arra
             ],
           },
         },
-        { type: 'div', props: { style: { display: 'flex', width: '100%', fontSize: 26, color: '#c9d6e8' }, children: 'Zoho consulting, implementation and support · Coimbatore · Pune · Kolkata · Jakarta · Tokyo' } },
+        { type: 'div', props: { style: { display: 'flex', width: '100%', fontSize: 26, color: '#c9d6e8' }, children: 'Zoho consulting, implementation and support · Serving the UAE and the Gulf' } },
       ],
     },
   };

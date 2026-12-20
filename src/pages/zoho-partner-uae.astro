@@ -49,7 +49,7 @@ const phases = [
           <li><a href="/zoho-ai/">Zoho + AI</a>: Zia, automation and agents inside the apps your team already uses.</li>
         </ul>
         <h2 id="uae-e-invoicing-phases">UAE e-invoicing phases</h2>
-        <p>UAE e-invoicing becomes mandatory in phases under two <a href="https://mof.gov.ae/ministry-of-finance-announces-the-issuance-of-two-ministerial-decisions-on-the-scope-of-obligations-and-the-timelines-for-implementing-the-electronic-invoicing-system-2" rel="noopener" target="_blank">Ministry of Finance Ministerial Decisions</a>, and every in-scope business must appoint an Accredited Service Provider. Your phase depends on revenue in your most recent accounting period.</p>
+        <p>UAE e-invoicing becomes mandatory in phases under two <a href="https://mof.gov.ae/ministry-of-finance-announces-the-issuance-of-two-ministerial-decisions-on-the-scope-of-obligations-and-the-timelines-for-implementing-the-electronic-invoicing-system-2" rel="noopener" target="_blank">Ministry of Finance Ministerial Decisions</a> (Nos. 243 and 244 of 2025), and every in-scope business must appoint an Accredited Service Provider. Your phase depends on revenue in your most recent accounting period.</p>
         <table tabindex="0" aria-labelledby="uae-e-invoicing-phases">
           <thead><tr><th scope="col">Phase</th><th scope="col">Who</th><th scope="col">Mandatory from</th></tr></thead>
           <tbody>{phases.map((r) => <tr><td>{r[0]}</td><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody>
@@ -59,7 +59,7 @@ const phases = [
         <p>Zoho announced data centres in Dubai and Abu Dhabi on 13 January 2026 (<a href="https://www.manageengine.com/news/zohocorporation-opens-datacentres-in-uae.html" rel="noopener" target="_blank">Zoho Corporation announcement</a>). Availability differs by application and plan, so we confirm it with Zoho for the apps you choose before we recommend them.</p>
         <h2 id="our-dubai-address">Our Dubai address</h2>
         <p class="addr"><Icon name="pin" size={18} /> <address>{SITE.addressLines.map((l, i) => <>{i > 0 && <br />}{l}</>)}</address></p>
-        <p>This is our correspondence address, c/o Kothai Consulting FZCO. Working hours and language are agreed with each client at the start of a project. To meet the team, <a href={SITE.bookingUrl} rel="noopener">book a consultation</a> or message us on <a href={SITE.whatsapp.url} rel="noopener" target="_blank">WhatsApp <span class="ltr">{SITE.phone.display}</span></a>.</p>
+        <p>This is our correspondence address, c/o Kothai Consulting FZCO. Working hours are agreed with each client at the start of a project; meetings and documents are in English. To meet the team, <a href={SITE.bookingUrl} rel="noopener">book a consultation</a> or message us on <a href={SITE.whatsapp.url} rel="noopener" target="_blank">WhatsApp <span class="ltr">{SITE.phone.display}</span></a>.</p>
         <h2 id="zoho-partner-status">Zoho partner status</h2>
         <p>{CLAIMS.c1} and {CLAIMS.c2}. <a href="/about/#partner-status">What each status means for you</a>.</p>
         <p>This page is also available <a href="/ar/zoho-partner-uae/" hreflang="ar" lang="ar">بالعربية</a>.</p>

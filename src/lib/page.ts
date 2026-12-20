@@ -39,7 +39,7 @@ export function pageGraph(o: Opts): string {
     organizationNode(),
     websiteNode(),
     webPageNode({ url, name: o.title, description: o.description, type: o.type, datePublished: o.datePublished, dateModified: o.dateModified ?? contentDate(o.path), lastReviewed: o.lastReviewed, image: o.image, lang: o.lang }),
-    o.path === '/' ? null : breadcrumbNode([{ name: 'Home', url: abs('/') }, ...o.crumbs.map((c) => ({ name: c.name, url: abs(c.path) }))]),
+    o.path === '/' ? null : breadcrumbNode([o.lang === 'ar' ? { name: 'الرئيسية', url: abs('/ar/') } : { name: 'Home', url: abs('/') }, ...o.crumbs.map((c) => ({ name: c.name, url: abs(c.path) }))]),
     o.itemList ? itemListNode(url, o.itemList.map((it) => ({ name: it.name, url: abs(it.path) }))) : null,
     faqNode(o.faq),
     ...(o.extra ?? []),

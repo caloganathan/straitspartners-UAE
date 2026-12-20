@@ -31,8 +31,8 @@ faq:
   - q: Can employees submit from their phones?
     a: Yes. Zoho lists mobile apps. We help roll them out and train employees.
 sources:
-  - label: Zoho Expense, Zoho India
-    url: https://www.zoho.com/in/expense/
+  - label: Zoho Expense
+    url: https://www.zoho.com/expense/
 dateReviewed: 2026-10-13
 signupUrl: https://store.zoho.com/ResellerCustomerSignUp.do?id=8bf1b099de3d4072c1e796fa3df4b38b
 ---

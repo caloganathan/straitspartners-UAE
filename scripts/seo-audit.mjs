@@ -11,7 +11,7 @@ import { parse } from 'node-html-parser';
 
 const root = process.cwd();
 const dist = path.join(root, 'dist');
-const SITE = 'https://straitspartners.in';
+const SITE = 'https://straitspartners.ae';
 const SP08 = '/blogs/one-business-one-platform-experience-the-power-of-zoho/';
 
 const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');

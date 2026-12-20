@@ -33,8 +33,8 @@ faq:
   - q: Do you also train our team?
     a: Yes. Training is part of the engagement, and we can run refresher sessions or provide ongoing support after go-live.
 sources:
-  - label: Zoho CRM, Zoho India
-    url: https://www.zoho.com/in/crm/
+  - label: Zoho CRM
+    url: https://www.zoho.com/crm/
   - label: Zoho Books and Zoho CRM integration, Zoho help
     url: https://www.zoho.com/us/books/help/integrations/crm-integration.html
 dateReviewed: 2026-10-13

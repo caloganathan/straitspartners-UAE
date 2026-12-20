@@ -3,7 +3,7 @@ import { CLAIMS, SITE, abs } from './site';
 /** JSON-LD builders. One shared Organization node referenced by @id from every other node (playbook section 5.4). */
 export const ORG_ID = `${SITE.url}/#organization`;
 export const SITE_ID = `${SITE.url}/#website`;
-export const FOUNDER_ID = `${SITE.url}/about#founder`;
+export const FOUNDER_ID = `${SITE.url}/about/#founder`;
 
 /** Languages the site is published in. India: English only. Market variants may add more (SITE.languages). */
 const LANGS: string[] = [...((SITE as unknown as { languages?: readonly string[] }).languages ?? ['en'])];
@@ -13,6 +13,8 @@ export function organizationNode() {
     '@type': ['Organization', 'ProfessionalService'],
     '@id': ORG_ID,
     name: SITE.name,
+    /** Arabic spelling of the brand, for entity matching on Arabic queries (structured data only; visible copy keeps the Latin name). */
+    alternateName: 'ستريتس بارتنرز',
     legalName: SITE.legalName,
     url: `${SITE.url}/`,
     logo: abs(SITE.logo),
@@ -104,7 +106,7 @@ export function founderPersonNode() {
     name: SITE.founderName,
     honorificPrefix: 'CA',
     honorificSuffix: SITE.credentials,
-    url: `${SITE.url}/about#founder`,
+    url: `${SITE.url}/about/#founder`,
     jobTitle: 'Founder',
     worksFor: { '@id': ORG_ID },
     sameAs: SITE.founderProfiles.map((p) => p.url),

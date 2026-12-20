@@ -37,8 +37,8 @@ faq:
   - q: Do you support us after go-live?
     a: Yes. Support and annual maintenance are quoted separately from the licence and the implementation, so you can see what each part costs.
 sources:
-  - label: Zoho Books, Zoho India (product features)
-    url: https://www.zoho.com/in/books/
+  - label: Zoho Books (product features)
+    url: https://www.zoho.com/books/
   - label: Ministry of Finance, UAE e-invoicing Ministerial Decisions
     url: https://mof.gov.ae/ministry-of-finance-announces-the-issuance-of-two-ministerial-decisions-on-the-scope-of-obligations-and-the-timelines-for-implementing-the-electronic-invoicing-system-2
 dateReviewed: 2026-11-27

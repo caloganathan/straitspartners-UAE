@@ -80,10 +80,10 @@ const bingVerification = (import.meta.env.PUBLIC_BING_VERIFICATION ?? '').trim()
     <FooterAr />
     <nav class="mobile-cta" aria-label={UI.quickContact} data-pagefind-ignore>
       <a class="btn btn-primary" href={SITE.bookingUrl} rel="noopener" data-cta="sticky-book">{UI.book}</a>
-      <a class="mobile-cta-icon" href={SITE.whatsapp.url} rel="noopener" target="_blank" aria-label={`WhatsApp ${SITE.phone.display}`} data-cta="sticky-whatsapp"><Icon name="whatsapp" size={20} /><span>واتساب</span></a>
-      <a class="mobile-cta-icon" href="/ar/contact/" aria-label={UI.contact} data-cta="sticky-form"><Icon name="mail" size={20} /><span>{UI.formLabel}</span></a>
+      <a class="mobile-cta-icon" href={SITE.whatsapp.url} rel="noopener" target="_blank" aria-label={`واتساب ${SITE.phone.display}`} data-cta="sticky-whatsapp"><Icon name="whatsapp" size={20} /><span>واتساب</span></a>
+      <a class="mobile-cta-icon" href="/ar/contact/" aria-label={UI.formLabel} data-cta="sticky-form"><Icon name="mail" size={20} /><span>{UI.formLabel}</span></a>
     </nav>
-    <aside class="wa-float-region" aria-label="WhatsApp">
+    <aside class="wa-float-region" aria-label="واتساب">
       <a class="wa-float" href={`${SITE.whatsapp.url}?text=${encodeURIComponent(UI.whatsappHello)}`} rel="noopener" target="_blank" aria-label={`واتساب ${SITE.phone.display}`} data-pagefind-ignore>
         <Icon name="whatsapp" size={28} />
       </a>
