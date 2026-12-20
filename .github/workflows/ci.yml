@@ -57,7 +57,7 @@ jobs:
         run: |
           printf 'ENVIRONMENT=development\nSITE_ORIGIN=http://127.0.0.1:8788\n' > .dev.vars
           npx wrangler d1 migrations apply straitspartners-leads-ae --local
-          npx wrangler dev --local --port 8788 --ip 127.0.0.1 > wrangler.log 2>&1 &
+          npx wrangler dev --local --port 8788 --ip 127.0.0.1 --local-upstream 127.0.0.1:8788 > wrangler.log 2>&1 &
           for i in $(seq 1 60); do curl -fs http://127.0.0.1:8788/api/health && break || sleep 2; done
           node scripts/test-redirects-live.mjs http://127.0.0.1:8788
           node scripts/check-sitemap-live.mjs http://127.0.0.1:8788
