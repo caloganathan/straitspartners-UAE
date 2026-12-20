@@ -66,6 +66,13 @@ for (const l of fs.readFileSync(path.join(root, 'redirects/redirect-map.csv'), '
   if (status === '200' && src.endsWith('/') && !pages.has(src)) err('redirect-map.csv', `live URL ${src} is not in the build`);
 }
 
+// 1b. every path the cross-domain hreflang cluster claims for this site is actually built (src/lib/hreflang.ts)
+{
+  const src = fs.readFileSync(path.join(root, 'src/lib/hreflang.ts'), 'utf8');
+  const block = src.slice(src.indexOf('export const SHARED_PATHS'), src.indexOf('];', src.indexOf('export const SHARED_PATHS')));
+  for (const [, p] of block.matchAll(/'([^']+)'/g)) if (!pages.has(p)) err('src/lib/hreflang.ts', `SHARED_PATHS lists ${p}, which this site does not build`);
+}
+
 // 2. per-page checks
 const indexable = new Set();
 const gz = (p) => zlib.gzipSync(fs.readFileSync(path.join(dist, p))).length;
@@ -128,6 +135,8 @@ for (const [u, { file, doc }] of pages) {
     if (!set.has('x-default')) err(name, 'hreflang set has no x-default');
     if (![...set.values()].includes(SITE + u)) err(name, 'hreflang set does not include the page itself');
     for (const [lang, href] of set) {
+      // Cross-domain alternates (straitspartners.in) are built by the sister repo, which runs the same reciprocity rule.
+      if (!href.startsWith(SITE + '/')) continue;
       const target = pages.get(href.replace(SITE, ''));
       if (!target) { err(name, `hreflang ${lang} points to ${href}, which is not built`); continue; }
       const back = target.doc.querySelectorAll('link[rel="alternate"][hreflang]').map((a) => a.getAttribute('href'));
@@ -319,7 +328,9 @@ if (MARKET_ORIGIN) {
       if (/mailto:/i.test(text)) err(rel(f), 'contains a mailto: link');
       if (/href="tel:/i.test(text)) err(rel(f), 'contains a tel: link (WhatsApp only)');
     }
-    if (/straitspartners\.in\b/.test(text)) err(rel(f), 'refers to straitspartners.in');
+    // hreflang alternates to the sister site are metadata, not leakage (src/lib/hreflang.ts): strip them before the check.
+    const noHreflang = text.replace(/<(?:xhtml:)?link rel="alternate" hreflang="[^"]+" href="https:\/\/straitspartners\.in\/[^"]*"\s*\/?>/g, '');
+    if (/straitspartners\.in\b/.test(noHreflang)) err(rel(f), 'refers to straitspartners.in');
   }
 }
 

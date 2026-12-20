@@ -5,6 +5,7 @@ import '../styles/brand-motion.css';
 import '../styles/orbit.css';
 import '../styles/gcc.css';
 import '../styles/hero-map.css';
+import { hreflangCluster } from '@/lib/hreflang';
 import { SITE, abs } from '@/lib/site';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
@@ -28,7 +29,7 @@ interface Props {
   /** og:locale for this page. Default: the site's own (SITE.ogLocale, else en_IN). */
   locale?: string;
 }
-const { title, description, path, noindex = false, jsonLd, ogImage, ogType = 'website', datePublished, dateModified, hasForm = false, alternates = [], locale } = Astro.props;
+const { title, description, path, noindex = false, jsonLd, ogImage, ogType = 'website', datePublished, dateModified, hasForm = false, alternates = hreflangCluster(path), locale } = Astro.props;
 const ogLocale = locale ?? (SITE as { ogLocale?: string }).ogLocale ?? 'en_IN';
 const canonical = abs(path);
 const og = ogImage ?? (noindex ? abs('/og/index.png') : abs(`/og${path === '/' ? '/index' : path.replace(/\/$/, '')}.png`));
