@@ -22,12 +22,14 @@ const current = (href: string) => path.startsWith(href);
         ))}
       </ul>
     </nav>
-    <a class="lang-switch" href={enHref} hreflang="en" lang="en" dir="ltr" data-cta="lang-en" aria-label={UI.langSwitchLabel}>{UI.langSwitch}</a>
-    <a class="header-phone" href={SITE.whatsapp.url} rel="noopener" target="_blank" aria-label={`واتساب ${SITE.phone.display}`}><Icon name="whatsapp" size={18} /><span class="hp-text ltr">{SITE.phone.display}</span></a>
-    <a class="btn btn-primary header-cta" href={SITE.bookingUrl} rel="noopener" data-cta="header-book">{UI.book}</a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label={UI.menu} data-menu>
-      <Icon name="menu" size={26} />
-    </button>
+    <div class="header-actions">
+      <a class="lang-switch" href={enHref} hreflang="en" lang="en" dir="ltr" data-cta="lang-en" aria-label={UI.langSwitchLabel}>{UI.langSwitch}</a>
+      <a class="header-phone" href={SITE.whatsapp.url} rel="noopener" target="_blank" aria-label={`واتساب ${SITE.phone.display}`}><Icon name="whatsapp" size={18} /><span class="hp-text ltr">{SITE.phone.display}</span></a>
+      <a class="btn btn-primary header-cta" href={SITE.bookingUrl} rel="noopener" data-cta="header-book">{UI.book}</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label={UI.menu} data-menu>
+        <Icon name="menu" size={26} />
+      </button>
+    </div>
   </div>
   <div class="mobile-nav" id="mobile-nav" hidden>
     {UI.nav.map((item) => <a href={item.href}>{item.label}</a>)}

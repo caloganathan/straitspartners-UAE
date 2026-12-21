@@ -19,6 +19,7 @@
     "test:claims": "node scripts/check-claims.mjs",
     "test:content": "node scripts/validate-content.mjs",
     "test:dist": "node scripts/validate-dist.mjs",
+    "test:header": "node scripts/check-header.mjs",
     "lighthouse": "lhci autorun",
     "validate": "npm run test:secrets && npm run test:content && npm run check && npm run build && npm run test:dist && npm run test:banned && npm run test:claims && npm test",
     "deploy": "npm run build && node scripts/require-turnstile.mjs && wrangler deploy",

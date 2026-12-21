@@ -43,12 +43,14 @@ const current = (href: string) => (href === '/' ? path === '/' : path.startsWith
         ))}
       </ul>
     </nav>
-    <a class="lang-switch" href={arHref} hreflang="ar" lang="ar" data-cta="lang-ar" aria-label="عرض هذه الصفحة بالعربية (Arabic)">العربية</a>
-    <a class="header-phone" href={SITE.whatsapp.url} rel="noopener" target="_blank" aria-label={`WhatsApp ${SITE.phone.display}`}><Icon name="whatsapp" size={18} /><span class="hp-text">{SITE.phone.display}</span></a>
-    <a class="btn btn-primary header-cta" href={SITE.bookingUrl} rel="noopener" data-cta="header-book">Book a Consultation</a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu" data-menu>
-      <Icon name="menu" size={26} />
-    </button>
+    <div class="header-actions">
+      <a class="lang-switch" href={arHref} hreflang="ar" lang="ar" data-cta="lang-ar" aria-label="عرض هذه الصفحة بالعربية (Arabic)">العربية</a>
+      <a class="header-phone" href={SITE.whatsapp.url} rel="noopener" target="_blank" aria-label={`WhatsApp ${SITE.phone.display}`}><Icon name="whatsapp" size={18} /><span class="hp-text">{SITE.phone.display}</span></a>
+      <a class="btn btn-primary header-cta" href={SITE.bookingUrl} rel="noopener" data-cta="header-book">Book a Consultation</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu" data-menu>
+        <Icon name="menu" size={26} />
+      </button>
+    </div>
   </div>
   <div class="mobile-nav" id="mobile-nav" hidden>
     {NAV.map((item) =>

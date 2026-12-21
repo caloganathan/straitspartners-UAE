@@ -1,0 +1,209 @@
+/* ==========================================================================
+   Header: single source of truth (21 Dec 2026).
+   Replaces the header rules that were spread over global, ai, brand-motion and gulf CSS and fought each other:
+   at laptop widths the language switch, WhatsApp pill and menu overlapped and the Book button ran off the screen.
+
+   Layout rule: brand | nav (desktop only) | actions. The actions group never shrinks and never overlaps the nav.
+   - below 1280px   hamburger menu; the language / region pill stays in the bar
+   - 1280px+        full menu; WhatsApp is an icon button; the header gets a wider container
+   - 1600px+        WhatsApp shows the number
+
+   Selectors start with .site-header so this file wins over the older shared rules without !important.
+   scripts/check-header.mjs (npm run test:header) fails the build if any header element overlaps or leaves the screen.
+   KEEP IN STEP with the same file in the other repository (India / UAE).
+   ========================================================================== */
+
+.site-header .header-row {
+  gap: 0.75rem;
+}
+.site-header .brand {
+  flex: none;
+}
+.site-header .header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+  flex: none;
+}
+.site-header .header-actions > * {
+  flex: none;
+}
+.site-header .menu-toggle {
+  margin-left: 0;
+}
+.site-header .header-cta {
+  white-space: nowrap;
+}
+.site-header .header-phone {
+  display: none;
+}
+
+/* ---------- Pills: language switch (UAE) and region switch (India) ---------- */
+.site-header .lang-switch,
+.site-header .region-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0 0.95rem;
+  border: 1px solid #c3cfe0;
+  border-radius: var(--radius-pill);
+  background: #fff;
+  color: var(--navy);
+  font: 700 0.95rem/1 var(--font-display);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-header .lang-switch[lang='ar'] {
+  font-family: var(--font-ar-text, var(--font-display));
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.site-header .lang-switch:hover,
+.site-header .lang-switch:focus-visible,
+.site-header .region-switch:hover,
+.site-header .region-switch:focus-visible {
+  border-color: var(--blue);
+  background: #eef4fb;
+  color: var(--navy);
+}
+.site-header .region-switch .flag {
+  display: block;
+  width: 22px;
+  height: 15px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgb(11 36 71 / 18%);
+  flex: none;
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 1280px) {
+  .site-header .header-row {
+    max-width: 1360px;
+  }
+  .site-header .nav-list {
+    gap: 0.1rem;
+  }
+  .site-header .nav-link,
+  .site-header .nav-btn {
+    padding: 0.55rem 0.6rem;
+    font-size: 0.95rem;
+  }
+  .site-header .header-actions {
+    margin-left: 0.5rem;
+  }
+  .site-header .header-phone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid #c3cfe0;
+    border-radius: var(--radius-pill);
+    background: #fff;
+    color: var(--navy);
+    font: 700 0.92rem var(--font-display);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .site-header .header-phone:hover,
+  .site-header .header-phone:focus-visible {
+    background: #eef4fb;
+    border-color: var(--blue);
+  }
+  .site-header .header-phone[href^='https://wa.me'] {
+    border-color: #b9dfc9;
+    color: #0f7a40;
+  }
+  .site-header .header-phone[href^='https://wa.me']:hover,
+  .site-header .header-phone[href^='https://wa.me']:focus-visible {
+    background: #eefaf2;
+    border-color: #0f7a40;
+  }
+  .site-header .header-phone .hp-text {
+    display: none;
+  }
+}
+@media (min-width: 1600px) {
+  .site-header .header-row {
+    max-width: 1440px;
+  }
+  .site-header .header-phone {
+    padding-inline: 0.9rem;
+  }
+  .site-header .header-phone[href^='https://wa.me'] {
+    color: var(--navy);
+  }
+  .site-header .header-phone .hp-text {
+    display: inline;
+  }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 520px) {
+  .site-header .header-row {
+    gap: 0.5rem;
+  }
+  .site-header .brand {
+    flex: 0 1 auto;
+    min-width: 0;
+    gap: 0.4rem;
+  }
+  .site-header .brand-name {
+    font-size: 0.98rem;
+  }
+  .site-header .brand img {
+    height: 32px;
+  }
+  .site-header .menu-toggle {
+    width: 42px;
+    height: 42px;
+  }
+  .site-header .header-actions {
+    gap: 0.4rem;
+  }
+  .site-header .lang-switch,
+  .site-header .region-switch {
+    min-height: 40px;
+    padding: 0 0.7rem;
+  }
+}
+
+/* ---------- Mobile menu: region hand-over link (India site) ---------- */
+.mobile-nav .region-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid #c3cfe0;
+  border-radius: 12px;
+  background: #eef4fb;
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: none;
+}
+.mobile-nav .region-link .flag {
+  flex: none;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgb(11 36 71 / 18%);
+}
+.mobile-nav .region-link small {
+  display: block;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* ---------- Arabic (RTL): mirror the push-to-the-end margins ---------- */
+html[dir='rtl'] .site-header .header-actions {
+  margin-left: 0;
+  margin-right: auto;
+}
+@media (min-width: 1280px) {
+  html[dir='rtl'] .site-header .header-actions {
+    margin-right: 0.5rem;
+  }
+}

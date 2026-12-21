@@ -785,20 +785,6 @@
     clip: rect(0 0 0 0);
   }
 }
-.header-phone {
-  display: none;
-  align-items: center;
-  gap: 0.35rem;
-  color: var(--navy);
-  font: 700 0.92rem var(--font-display);
-  text-decoration: none;
-  white-space: nowrap;
-}
-@media (min-width: 1240px) {
-  .header-phone {
-    display: inline-flex;
-  }
-}
 .social {
   display: flex;
   gap: 0.6rem;
