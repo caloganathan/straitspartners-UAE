@@ -113,3 +113,19 @@ Owner brief: a light hero with a digital map of the markets served and the five 
 | Orbit | Kept on the right, restyled for light; the illustrative AI console is hidden in this hero |
 | Delivery-team panel | Replaces the founder line under the hero actions: Technical, Financial and Functional consultants, all in-house |
 | Reduced motion | Every loop sits inside `prefers-reduced-motion: no-preference`; `document.getAnimations()` is 0 under reduce (tested) |
+
+## Header (21 Dec 2026)
+
+Why: header rules had grown across four stylesheets and contradicted each other. At laptop widths the language switch, WhatsApp pill and menu overlapped, and between 1024 and 1279 px the Book button ran off the screen. One file now owns the header: `src/styles/header.css`. Do not add header rules anywhere else.
+
+| Rule | Requirement |
+| --- | --- |
+| Structure | `brand` \| `nav` (desktop only) \| `header-actions` (pill, phone, Book, menu). The actions group never shrinks and never overlaps the nav |
+| Below 1280 px | Hamburger menu. The pill (العربية / English language switch) stays in the bar next to it. No desktop menu below 1280 px: six menu items plus actions do not fit |
+| 1280 px and up | Full menu. Phone is an icon button (44 px). Header container widens to 1360 px |
+| 1600 px and up | Phone shows its number. Header container widens to 1440 px |
+| Touch targets | Every control in the header is at least 44 px high on desktop and 40 px on phones |
+| Pills | White, 1 px `#c3cfe0` border, navy text, 700 weight; hover is `#eef4fb` with the blue border. Contrast of navy on white is above 14:1 |
+| Gate | `npm run test:header` opens real pages at 20 widths from 360 to 2560 px and fails on any overlap, any control off-screen or any sideways scroll. Run it after `npm run build` and before any header or nav change (set `CHROMIUM_PATH` if Playwright's own browser is not installed) |
+
+The Arabic header (`HeaderAr.astro`) uses the same structure and the same stylesheet; RTL only mirrors the push-to-the-end margin (last block of `header.css`).

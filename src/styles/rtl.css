@@ -58,14 +58,6 @@ html[dir='rtl'] .nav {
   margin-left: 0;
   margin-right: auto;
 }
-html[dir='rtl'] .menu-toggle {
-  margin-left: 0;
-  margin-right: auto;
-}
-html[dir='rtl'] .header-cta {
-  margin-left: 0;
-  margin-right: 0.5rem;
-}
 html[dir='rtl'] .dropdown {
   left: auto;
   right: 0;

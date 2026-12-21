@@ -108,3 +108,15 @@ export function hreflangCluster(path: string): Alternate[] {
   out.push({ hreflang: 'x-default', href: xDefault });
   return out;
 }
+
+/** Market pages that are twins of each other across the two sites. */
+const MARKET_PAIR_AE: Readonly<Record<string, string>> = { '/zoho-partner-india/': '/zoho-partner-uae/' };
+
+/**
+ * Where the header "UAE" button on straitspartners.in sends a visitor: the same page on straitspartners.ae when it is
+ * published there (SHARED_PATHS), the UAE market page for the India market page, otherwise the .ae home page.
+ */
+export function aeUrlFor(path: string): string {
+  if (SHARED_PATHS.includes(path)) return AE_ORIGIN + path;
+  return AE_ORIGIN + (MARKET_PAIR_AE[path] ?? '/');
+}

@@ -16,6 +16,7 @@ Split out on 18 Dec 2026 from `caloganathan/straitspartners-v3` (the India site)
 | `npm run validate` | Secrets, content rules, type check, build, built-site checks, banned terms, partner claims, unit tests |
 | `npm run preview` | Serve `dist/` with the real Worker at http://127.0.0.1:8788 (copy `.dev.vars.example` to `.dev.vars` first) |
 | `npm run test:e2e` | Playwright (desktop and mobile) with axe accessibility checks (run `npx playwright install chromium` once) |
+| `npm run test:header` | Header layout check at 20 widths after a build: fails on overlap, off-screen controls, sideways scroll (needs Chrome; see `docs/DESIGN.md`, Header) |
 | `npm run lighthouse` | Lighthouse CI against the preview (needs Chrome) |
 | `npm run deploy` | Build, refuse if the Turnstile site key is missing, `wrangler deploy` |
 

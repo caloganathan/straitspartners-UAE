@@ -101,24 +101,7 @@
   }
 }
 
-/* Header fit with the larger wordmark: the call to action never wraps; the phone shows only on wide screens. */
-.header-cta {
-  white-space: nowrap;
-}
-@media (max-width: 1359px) {
-  .header-phone {
-    display: none;
-  }
-}
-@media (min-width: 1024px) and (max-width: 1199px) {
-  .nav-link,
-  .nav-btn {
-    padding-inline: 0.55rem;
-  }
-  .brand {
-    font-size: 1.3rem;
-  }
-}
+/* Header rules live in header.css (single source). */
 
 /* Footer: no underlines; underline only on hover and keyboard focus so links still read as links. */
 .site-footer a {
