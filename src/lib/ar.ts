@@ -13,6 +13,26 @@
  *  - No claim here that is not also on the English page: Arabic is a translation, not new content.
  */
 
+/** Arabic names of the offices in SITE.offices. A new office without an entry here fails the build (see officesAr). */
+const OFFICE_NAMES_AR: Record<string, string> = {
+  Coimbatore: 'كويمباتور',
+  Pune: 'بونه',
+  Kolkata: 'كولكاتا',
+  Jakarta: 'جاكرتا',
+  Tokyo: 'طوكيو',
+};
+/** Arabic office list ("أ وب وج") from SITE.offices, so Arabic copy never drifts from the English list. */
+export function officesAr(offices: readonly string[]): string {
+  const names = offices.map((o) => {
+    const ar = OFFICE_NAMES_AR[o];
+    if (!ar) throw new Error(`ar.ts: no Arabic name for office "${o}" (add it to OFFICE_NAMES_AR)`);
+    return ar;
+  });
+  return names.length < 2 ? names.join('') : `${names.slice(0, -1).join(' و')} و${names[names.length - 1]}`;
+}
+/** Fills the {offices} token in Arabic copy. */
+export const withOffices = (text: string, offices: readonly string[]) => text.replace('{offices}', officesAr(offices));
+
 export const AR_META = {
   lang: 'ar',
   dir: 'rtl',
@@ -59,20 +79,20 @@ export const UI = {
 
 export const HOME = {
   title: 'شريك Zoho (زوهو) المعتمد في الإمارات | Straits Partners',
-  description: 'شريك معتمد لدى Zoho (زوهو) وشريك مميّز لدى Zoho للتطبيقات المالية. حلول زوهو والذكاء الاصطناعي، وتهيئة Zoho Books للفوترة الإلكترونية في الإمارات.',
+  description: 'شريك معتمد لدى Zoho (زوهو) وشريك مميّز لدى Zoho للتطبيقات المالية في دبي والإمارات: حلول Zoho والذكاء الاصطناعي، وتهيئة Zoho Books للفوترة الإلكترونية.',
   hero: {
     h1Lead: 'شريك Zoho (زوهو) لأعمالكم في دبي والإمارات،',
     h1Tail: 'حلول Zoho والذكاء الاصطناعي منفّذة بإتقان.',
     lead: 'استشارات وتنفيذ ودعم للشركات الصغيرة والمتوسطة في الإمارات، مع تهيئة Zoho Books وفق متطلبات ضريبة القيمة المضافة والفوترة الإلكترونية في الإمارات، من شريك واحد يبقى معكم بعد بدء التشغيل.',
     primary: 'احجز استشارة',
     secondary: 'استعرض خدماتنا',
-    teamTitle: 'فريق واحد من شركتنا في كل مشروع',
+    teamTitle: 'فريق واحد في كل مشروع',
     roles: [
       { name: 'تقني', text: 'التكامل والبيانات والأتمتة' },
       { name: 'مالي', text: 'الدفاتر المحاسبية والضرائب والضوابط الرقابية' },
-      { name: 'تشغيلي', text: 'العمليات والموارد البشرية وتبنّي النظام' },
+      { name: 'تشغيلي', text: 'العمليات والمستخدمون وتبنّي النظام' },
     ],
-    teamNote: 'جميع مستشارينا من داخل شركتنا، فالفريق الذي يفهم نشاطكم وسير عملكم بصورة شاملة هو نفسه الذي يرافقكم في كل خطوة من خطوات التنفيذ.',
+    teamNote: 'يرافق مشروعكم المستشارون التقنيون والماليون والتشغيليون أنفسهم من تحديد النطاق حتى بدء التشغيل، فمن يتعرّف على نشاطكم وسير عملكم هو نفسه من ينفّذ النظام.',
   },
   badges: { title: 'شارات شراكة Zoho الرسمية', link: 'ماذا تعني كل شارة بالنسبة لكم' },
   router: {
@@ -87,7 +107,7 @@ export const HOME = {
   },
   what: {
     title: 'ما نقدّمه',
-    answer: 'تقدّم Straits Partners حلول زوهو (Zoho) والذكاء الاصطناعي للشركات الصغيرة والمتوسطة في الإمارات ومنطقة الخليج، ولدينا مكاتب في كويمباتور وبونه وكولكاتا وجاكرتا وطوكيو. نخطّط لتطبيقات Zoho CRM وBooks وInventory وPeople وCreator وZoho One وننفّذها وندعمها، ونوظّف Zia والأتمتة داخلها. نحن شريك معتمد لدى Zoho (Zoho Authorised Partner)، وشريك مميّز لدى Zoho للتطبيقات المالية (Zoho Finance Premium Partner)، وشريك مسجّل لـ Zoho Creator (Zoho Creator Registered Partner).',
+    answer: 'تقدّم Straits Partners حلول زوهو (Zoho) والذكاء الاصطناعي للشركات الصغيرة والمتوسطة في الإمارات ومنطقة الخليج، من مكاتبنا في {offices}، ولدينا عنوان للمراسلة في دبي. نخطّط لتطبيقات Zoho CRM وBooks وInventory وPeople وCreator وZoho One وننفّذها وندعمها، ونوظّف Zia والأتمتة داخلها. نحن شريك معتمد لدى Zoho (Zoho Authorised Partner)، وشريك مميّز لدى Zoho للتطبيقات المالية (Zoho Finance Premium Partner)، وشريك مسجّل لـ Zoho Creator (Zoho Creator Registered Partner).',
   },
   services: [
     { id: 'consulting-implementation', title: 'الاستشارات والتنفيذ', text: 'نخطّط لتطبيق Zoho ونهيّئه وفق عملياتكم، من تحديد النطاق حتى بدء التشغيل.' },
@@ -182,7 +202,7 @@ export const ABOUT = {
   title: 'عن Straits Partners | فريق تنفيذ زوهو (Zoho) في الإمارات',
   description: 'تقدّم Straits Partners LLP حلول زوهو (Zoho) والذكاء الاصطناعي بصفتها شريكاً معتمداً لدى Zoho وشريكاً مميّزاً لدى Zoho للتطبيقات المالية في الإمارات.',
   h1: 'عن Straits Partners',
-  answer: 'تقدّم Straits Partners LLP حلول Zoho والذكاء الاصطناعي بصفتها شريكاً معتمداً لدى Zoho، وشريكاً مميّزاً لدى Zoho للتطبيقات المالية، وشريكاً مسجّلاً لـ Zoho Creator. يعمل مستشارونا التقنيون والماليون ومستشارو الأعمال من داخل شركتنا، من مكاتبنا في كويمباتور وبونه وكولكاتا وجاكرتا وطوكيو، مع الشركات الصغيرة والمتوسطة في الإمارات ومنطقة الخليج.',
+  answer: 'تقدّم Straits Partners LLP حلول Zoho والذكاء الاصطناعي بصفتها شريكاً معتمداً لدى Zoho، وشريكاً مميّزاً لدى Zoho للتطبيقات المالية، وشريكاً مسجّلاً لـ Zoho Creator. يعمل مستشارونا التقنيون والماليون ومستشارو الأعمال من مكاتبنا في {offices}، مع الشركات الصغيرة والمتوسطة في الإمارات ومنطقة الخليج.',
   sections: [
     { h: 'مهمتنا', p: 'نساعد الشركات على العمل بكفاءة على Zoho دون عناء: نفهم أولاً كيف يعمل فريقكم، ثم نختار التطبيقات المناسبة، ونهيّئها ونربطها، وننقل بياناتكم بأمان، ونتأكد من أن فريقكم يستخدم النظام فعلياً.' },
   ],

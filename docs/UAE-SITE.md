@@ -47,7 +47,8 @@ This repository holds the UAE site only. It was split out on 18 Dec 2026 from `c
 | --- | --- | --- |
 | Email only embedded in the contact form, never in plain text | No address, `mailto:` or schema email in any page, script or sitemap. Enquiries are delivered server-side to `MAIL_TO` in `wrangler.jsonc` | `validate-dist.mjs` market mode fails the build on any email pattern, `mailto:`, `tel:` link or `straitspartners.in` reference in `dist/` |
 | WhatsApp +971 52 150 6786 | `SITE.whatsapp`; WhatsApp is the only direct channel | Entity check compares the number on the footer, contact page and `llms.txt` |
-| Address | C/O Kothai Consulting FZCO, Office 208, PO Box 29583, Rawdat Al Wasl Building, Business Bay, Sheikh Zayed Road, Dubai, UAE | Visible text and schema `PostalAddress` |
+| Address | C/O Kothai Consulting FZCO, Office 208, PO Box 29583, Rawdat Al Wasl Building, Business Bay, Sheikh Zayed Road, Dubai, UAE. Correspondence only (owner, 21 Dec 2026): not a Straits Partners office or licence | Visible text only, labelled as a correspondence address. The Organization JSON-LD has no `PostalAddress` and no `ProfessionalService`/`LocalBusiness` type; `validate-dist.mjs` fails the build if either returns |
+| Consultant wording (owner, 21 Dec 2026) | Neutral: no "in-house" or "internal consultants" claim (employment status not stated). Hero: "The same technical, financial and functional consultants stay with your project from scoping to go-live" | Home and About, English and Arabic |
 
 ## 5. Verification record
 
@@ -96,6 +97,19 @@ Status: the edits above were made after the second round and were not re-reviewe
 | Zoho Books supports UAE VAT and e-invoicing integration | Not claimed as a vendor claim | Search snippets only. The product page states set-up work we do, not Zoho features. Verify on zoho.com/ae before adding any vendor claim |
 | Federal Decree-Law No. 45 of 2021 (personal data protection) cited in the privacy policy | [Verified] as the PDPL by multiple law-firm sources; executive regulations status [Unverified] | Privacy policy needs UAE counsel review |
 | Partner badges and wording (Authorised, Finance Premium, Creator Registered) | Carried over from the reviewed India site | Badge names are never translated |
+
+### 5.4 Home page review (21 Dec 2026)
+
+| Item | Change |
+| --- | --- |
+| Offices vs "Dubai" headline | Copy says UAE clients are served from the offices in `SITE.offices`, with a Dubai correspondence address. Arabic office names come from `officesAr()` in `ar.ts` (build fails if an office has no Arabic name) |
+| Schema | Organization only, no address (see section 4) |
+| Arabic "تشغيلي" role | «العمليات والموارد البشرية» (reads as HR) replaced by «العمليات والمستخدمون وتبنّي النظام». [Unverified] pending native-speaker sign-off |
+| English pricing FAQ | "Taxes are extra" replaced by "Prices exclude UAE VAT" (matches the Arabic) |
+| Hero headline gradient | Restarts on each line and blends in OKLCH, so the grey-brown midpoint no longer falls on "Dubai" |
+| Arabic team title | 0.95rem, no letter spacing (it was sized for English small capitals) |
+| Meta descriptions | English 150, Arabic 151 characters; both name Dubai |
+| E-invoicing dates | Go-live dates match EY, Deloitte and KPMG (Ministerial Decisions 243 and 244 of 2025). [Unverified] 31 Mar 2027 provider deadline and the Phase 1 provider deadline: mof.gov.ae was not reachable from the build environment. Check the Ministry PDF before deploy |
 
 ## 6. Go-live checklist (owner)
 

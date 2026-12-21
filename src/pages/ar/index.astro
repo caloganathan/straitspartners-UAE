@@ -5,7 +5,7 @@ import PartnerBadges from '@/components/PartnerBadges.astro';
 import Icon from '@/components/Icon.astro';
 import Faq from '@/components/Faq.astro';
 import CtaBandAr from '@/components/CtaBandAr.astro';
-import { HOME, UI } from '@/lib/ar';
+import { HOME, UI, withOffices } from '@/lib/ar';
 import { CLAIMS, SITE } from '@/lib/site';
 import { pageGraph } from '@/lib/page';
 import { serviceNode } from '@/lib/schema';
@@ -92,7 +92,7 @@ const jsonLd = pageGraph({
     <div class="container">
       <div class="section-head reveal">
         <h2 id="what-we-do">{HOME.what.title}</h2>
-        <p>{HOME.what.answer}</p>
+        <p>{withOffices(HOME.what.answer, SITE.offices)}</p>
       </div>
       <div class="grid grid-3">
         {HOME.services.map((s) => (

@@ -13,8 +13,8 @@ import { pageGraph, fmtDate } from '@/lib/page';
 import { serviceNode } from '@/lib/schema';
 
 const title = 'Zoho Authorised Partner, Dubai and UAE | Straits Partners';
-const description = 'Zoho Authorised Partner and Zoho Finance Premium Partner for SME and mid-size firms in the UAE: Zoho + AI with UAE VAT and e-invoicing set-up.';
-const answer = `Straits Partners delivers Zoho + AI solutions for SME and mid-size firms in ${SITE.marketsText}, including Zoho Books set up for UAE VAT and e-invoicing. We plan, implement and support Zoho CRM, Books, Inventory, People, Creator and Zoho One, and put Zia and automation to work inside them. We are a Zoho Authorised Partner, a Zoho Finance Premium Partner and a Zoho Creator Registered Partner, with offices in ${SITE.offices.join(', ')}.`;
+const description = 'Zoho Authorised Partner and Zoho Finance Premium Partner for SMEs in Dubai and the UAE: Zoho + AI, with Zoho Books set up for UAE VAT and e-invoicing.';
+const answer = `Straits Partners delivers Zoho + AI solutions for SME and mid-size firms in ${SITE.marketsText}, including Zoho Books set up for UAE VAT and e-invoicing. We plan, implement and support Zoho CRM, Books, Inventory, People, Creator and Zoho One, and put Zia and automation to work inside them. We are a Zoho Authorised Partner, a Zoho Finance Premium Partner and a Zoho Creator Registered Partner. We serve UAE clients from our offices in ${SITE.offices.join(', ')}, with a correspondence address in Dubai.`;
 
 const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
 const method = services.find((s) => s.id === 'consulting-implementation')!;
@@ -43,10 +43,10 @@ const faq = [
   { q: 'What does Straits Partners do?', a: 'We deliver Zoho + AI solutions: consulting and implementation, Zia and automation, data migration, custom development with Deluge and APIs, training and ongoing support.' },
   { q: 'Is Straits Partners a Zoho Authorized Partner?', a: 'Yes. Straits Partners LLP is a Zoho Authorised Partner and a Zoho Finance Premium Partner, and also holds the Zoho Creator Registered Partner badge. We plan, implement and support Zoho applications for clients; we are an independent partner, not Zoho Corporation. The official badges are shown on this page.' },
   { q: 'What does Zoho Finance Premium Partner mean?', a: 'It is a partner status from Zoho for its finance applications, such as Zoho Books, Zoho Expense and Zoho Inventory. For you it means the team setting up your accounting, invoicing and stock control works on these products every day, with a finance and audit background behind the design.' },
-  { q: 'Which countries does Straits Partners serve as a Zoho partner?', a: `We work from offices in ${SITE.offices.join(', ')} and serve SME and mid-size firms in ${SITE.marketsText}. Working hours are agreed with each client at the start of a project, and every engagement follows the same scoping, build and hand-over steps wherever the client is based.` },
+  { q: 'Which countries does Straits Partners serve as a Zoho partner?', a: `We serve SME and mid-size firms in ${SITE.marketsText} from our offices in ${SITE.offices.join(', ')}. Our Dubai address is a correspondence address, not an office. Working hours are agreed with each client at the start of a project, and every engagement follows the same scoping, build and hand-over steps wherever the client is based.` },
   { q: 'Can you set up Zoho Books for UAE VAT and e-invoicing?', a: 'Yes. We configure the chart of accounts, tax and invoice settings in Zoho Books for UAE requirements, and prepare customer and supplier masters and invoice flows for UAE e-invoicing. Your accountant or tax adviser remains responsible for filing decisions and for confirming your e-invoicing phase.' },
   { q: 'How do you use AI with Zoho?', a: 'We switch on and tune Zia inside your Zoho apps, design automations and agents that take routine work off your team, and connect AI tools to Zoho through APIs where it makes sense. See the Zoho + AI page.' },
-  { q: 'How do you quote a project?', a: 'In three separate parts: the Zoho licence, billed by Zoho; our implementation work; and annual maintenance. We share figures on request after scoping. Taxes are extra.' },
+  { q: 'How do you quote a project?', a: 'In three separate parts: the Zoho licence, billed by Zoho; our implementation work; and annual maintenance. We share figures on request after scoping. Prices exclude UAE VAT.' },
   { q: 'Do you work in Arabic?', a: 'Our consultants work in English: meetings, training and project documents are in English. The Arabic pages on this site describe our services so that Arabic-speaking decision makers can find and assess us.' },
   { q: 'How do we start?', a: 'Use the requirement finder for an instant suggested plan, or message us on WhatsApp at +971 52 150 6786.' },
 ];
@@ -72,13 +72,13 @@ const jsonLd = pageGraph({ path: '/', title, description, crumbs: [], faq, extra
           <a class="btn btn-ghost-light btn-sm" href="/ar/" hreflang="ar" data-cta="hero-ar-site">تصفّحوا الموقع بالعربية</a>
         </p>
         <div class="hero-team rise" style="--d: 0.4s">
-          <p class="hero-team-title" id="hero-team-title"><span class="hero-team-rule" aria-hidden="true"></span>One in-house team on every project</p>
+          <p class="hero-team-title" id="hero-team-title"><span class="hero-team-rule" aria-hidden="true"></span>One team on every project</p>
           <ul class="hero-team-roles" aria-labelledby="hero-team-title">
             <li class="role-tech"><span class="role-icon" aria-hidden="true"><Icon name="dev" size={18} /></span><span class="role-text"><strong>Technical</strong><small>Integrations, data, automation</small></span></li>
             <li class="role-fin"><span class="role-icon" aria-hidden="true"><Icon name="books" size={18} /></span><span class="role-text"><strong>Financial</strong><small>Ledgers, tax, controls</small></span></li>
             <li class="role-func"><span class="role-icon" aria-hidden="true"><Icon name="consult" size={18} /></span><span class="role-text"><strong>Functional</strong><small>Process, people, adoption</small></span></li>
           </ul>
-          <p class="hero-team-note">All internal consultants, so your end-to-end business and workflows are understood and carried through every step of the implementation.</p>
+          <p class="hero-team-note">The same technical, financial and functional consultants stay with your project from scoping to go-live, so the people who learn how your business runs are the people who implement it.</p>
         </div>
       </div>
       <div class="stage-in hero-visual"><div class="parallax"><AiCore /></div></div>
@@ -255,10 +255,10 @@ const jsonLd = pageGraph({ path: '/', title, description, crumbs: [], faq, extra
         <h2 id="why-teams-work-with-us">Why teams work with us</h2>
         <ul class="checklist">
           <li><strong>Recognised by Zoho.</strong> Zoho Authorised Partner, Zoho Finance Premium Partner and Zoho Creator Registered Partner.</li>
-          <li><strong>Finance and controls background.</strong> Accounting, audit trail and data protection are built into the design by our in-house financial and technical consultants.</li>
+          <li><strong>Finance and controls background.</strong> Accounting, audit trail and data protection are built into the design by our financial and technical consultants.</li>
           <li><strong>Process first, AI where it pays.</strong> We fit Zoho to how your team works and add AI only where it saves real time.</li>
           <li><strong>Clear quotes.</strong> Licence, implementation and maintenance are priced separately.</li>
-          <li><strong>Easy to reach.</strong> Offices in {SITE.offices.join(', ')}, plus WhatsApp on {SITE.phone.display}. Key pages of this site are also in Arabic; consulting and project documents are in English.</li>
+          <li><strong>Easy to reach.</strong> Offices in {SITE.offices.join(', ')}, a correspondence address in Dubai, and WhatsApp on {SITE.phone.display}. Key pages of this site are also in Arabic; consulting and project documents are in English.</li>
         </ul>
         <a class="btn btn-outline" href="/about/">About Straits Partners</a>
       </div>
@@ -266,7 +266,7 @@ const jsonLd = pageGraph({ path: '/', title, description, crumbs: [], faq, extra
         <div class="card">
           <p class="kicker">One accountable team</p>
           <h3 id="technical-financial-and-functional-expertise">Technical, financial and functional expertise</h3>
-          <p>Our in-house consultants plan the process, configure the system and review controls together, so delivery does not depend on one person.</p>
+          <p>Our consultants plan the process, configure the system and review controls together, so delivery does not depend on one person.</p>
           <p><a href="/about/">How Straits Partners works</a></p>
         </div>
       </aside>
