@@ -1,16 +1,16 @@
 ---
 title: "UAE e-invoicing with Zoho Books: what CFOs must have ready before 1 January 2027 and 1 July 2027"
 seoTitle: "UAE E-Invoicing in Zoho Books: CFO Guide | Straits Partners"
-description: "UAE e-invoicing starts 1 January 2027 for larger businesses. What CFOs on Zoho Books must fix in master data, invoices and controls before their phase."
-answer: "UAE e-invoicing becomes mandatory in phases: from 1 January 2027 for businesses with revenue of AED 50 million or more, and from 1 July 2027 for those below it, with government entities following on 1 October 2027. Every in-scope business needs an Accredited Service Provider. For companies on Zoho Books, readiness means clean customer and supplier masters, tested invoice and credit note flows, and a named owner for rejections."
+description: "UAE e-invoicing timeline for 2027 and the 31 March 2027 provider deadline, plus what CFOs on Zoho Books must fix in master data, invoices and controls."
+answer: "UAE e-invoicing becomes mandatory in phases: 1 January 2027 for businesses with revenue of AED 50 million or more, 1 July 2027 for those below it, and 1 October 2027 for government entities. Businesses below AED 50 million must appoint an Accredited Service Provider by 31 March 2027. On Zoho Books, prepare clean masters, tested invoices and a rejection owner."
 date: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-22
 product: zoho-books
 tags: [E-Invoicing, Zoho Books, UAE VAT]
 coverAlt: UAE e-invoicing readiness for CFOs using Zoho Books
 keyFacts:
-  - Businesses with revenue of AED 50 million or more go live on 1 January 2027; their provider deadline was 30 October 2026.
-  - Businesses below AED 50 million must appoint a provider by 31 March 2027 and go live on 1 July 2027.
+  - Businesses with revenue of AED 50 million or more had to appoint a provider by 30 October 2026 and go live on 1 January 2027.
+  - Businesses below AED 50 million appoint a provider by 31 March 2027 and go live on 1 July 2027.
   - Government entities appoint a provider by 31 March 2027 and go live on 1 October 2027.
   - Both the issuer and the recipient of an in-scope invoice need an Accredited Service Provider.
   - Zoho Software Trading LLC is on the Ministry of Finance list of Accredited Service Providers.
@@ -22,10 +22,12 @@ faq:
   - q: Does UAE e-invoicing apply to purchase invoices?
     a: Yes. The issuer and the recipient must each appoint a provider, so your business must also receive supplier e-invoices through its provider and match them in Zoho Books.
   - q: Are any transactions outside UAE e-invoicing?
-    a: Yes. Exclusions include sovereign government activity, certain international air passenger and air cargo transport, VAT-exempt and zero-rated financial services, and, for 24 months from 1 January 2027, transactions within the same VAT group. Business-to-consumer transactions are out of scope until a further decision. Confirm your own transaction types with your tax adviser.
+    a: Yes. Exclusions include sovereign government activity, certain international air passenger and air cargo transport, VAT-exempt and zero-rated financial services, and, for 24 months from 1 January 2027, transactions within the same Tax Group. Business-to-consumer transactions are out of scope until a further decision. Confirm your own transaction types with your tax adviser.
   - q: We also have companies in India and Singapore. Can we use one Zoho Books organisation?
     a: No. Keep one Zoho Books organisation per legal entity, each in its own country edition, so tax rules and e-invoicing formats stay correct for each country.
-dateReviewed: 2026-11-27
+  - q: What happens if a business misses its UAE e-invoicing deadline?
+    a: Cabinet Decision No. 173 of 2026 sets administrative penalties for failing to implement the system, including failing to appoint an Accredited Service Provider, and for failing to issue e-invoices or e-credit notes through it. The decision caps some of these penalties over a set period. Ask your tax adviser how it applies to your business.
+dateReviewed: 2026-12-22
 ---
 
 ## What is the UAE e-invoicing timeline?
@@ -34,20 +36,20 @@ UAE e-invoicing becomes mandatory in phases, and every in-scope business must wo
 
 | Phase | Who | Appoint an Accredited Service Provider by | Starts |
 | --- | --- | --- | --- |
-| Pilot | Taxpayer working group selected by the Ministry of Finance; others may adopt voluntarily | Not applicable | 1 July 2026 (voluntary) |
-| Phase 1 | Revenue of AED 50 million or more | 30 October 2026 (extended from 31 July 2026; now passed) | 1 January 2027 (mandatory) |
-| Phase 2 | Revenue below AED 50 million | 31 March 2027 | 1 July 2027 (mandatory) |
-| Phase 3 | Government entities | 31 March 2027 | 1 October 2027 (mandatory) |
+| Pilot and voluntary adoption | Taxpayer working group notified by the Ministry of Finance; any business may adopt voluntarily | Not applicable | 1 July 2026 |
+| Phase 1 | Revenue of AED 50 million or more | 30 October 2026 (extended from 31 July 2026) | 1 January 2027 |
+| Phase 2 | Revenue below AED 50 million | 31 March 2027 | 1 July 2027 |
+| Phase 3 | Government entities | 31 March 2027 | 1 October 2027 |
 
-The framework sits in Ministerial Decision No. 243 of 2025 on the Electronic Invoicing System and Ministerial Decision No. 244 of 2025 on its implementation, as amended in 2026 by Ministerial Decisions No. 197 and No. 66. Penalties for non-compliance are set by Cabinet Decision No. 173 of 2026. Two 2026 changes matter for daily work: an e-invoice must generally be issued within 14 business days of the transaction, and transactions within the same VAT group are excluded for 24 months from 1 January 2027.
+The framework sits in Ministerial Decision No. 243 of 2025 on the Electronic Invoicing System and Ministerial Decision No. 244 of 2025 on its implementation, as amended in 2026 by Ministerial Decisions No. 197 and No. 66. Penalties for non-compliance are set by Cabinet Decision No. 173 of 2026. Two 2026 changes matter for daily work: an e-invoice must generally be issued within 14 business days of the transaction, and transactions within the same Tax Group are excluded for 24 months from 1 January 2027.
 
 ## How does the UAE e-invoicing model work?
 
-The UAE uses a decentralised, five-corner model on the Peppol network, with invoices in the PINT AE format. You issue the invoice from your accounting system. Your Accredited Service Provider validates it and sends it to your buyer's provider, which delivers it to the buyer. Both providers report the tax data to the government platform.
+The UAE uses a decentralised, five-corner model on the Peppol network, with invoices in the PINT AE format. You issue the invoice from your accounting system. Your Accredited Service Provider validates it and sends it to your buyer's provider, which delivers it to the buyer. Both providers report the tax data to the Federal Tax Authority (FTA).
 
 In practice, an invoice is no longer a PDF you email. It is structured data that must pass validation before your customer receives it.
 
-Zoho Software Trading LLC appears on the Ministry of Finance list of Accredited Service Providers, and Zoho Books UAE supports sending and receiving e-invoices over Peppol in the PINT AE format. That makes Zoho a natural choice for Zoho Books users, but the provider decision is still yours: compare service terms, support and how rejections are reported.
+Zoho Software Trading LLC appears on the Ministry of Finance list of Accredited Service Providers, and Zoho Books UAE supports sending and receiving e-invoices over Peppol in the PINT AE format. In Zoho Books UAE, invoices and credit notes go out, and bills and vendor credits come in, through Peppol. Once a transaction is pushed, you cannot edit the fields that affect the e-invoice or delete it, so you correct it with a credit note. A failed validation shows the error on the transaction. That makes Zoho a natural choice for Zoho Books users, but the provider decision is still yours: compare service terms, support and how rejections are reported.
 
 ## Why does it matter for CFOs and finance teams?
 
@@ -72,6 +74,8 @@ Zoho Software Trading LLC appears on the Ministry of Finance list of Accredited 
 | 7. Test end to end | Send test invoices and credit notes through the provider and record each result | Test log kept for audit |
 | 8. Set up rejection handling | Decide who corrects and resends a rejected invoice, and within what time | Daily rejection report reviewed |
 
+Before you connect a provider, enable taxes in Zoho Books and enter your TRN. Set-up includes verifying the registered business name, TIN, TRN, address and the email registered with the FTA, and then connecting through EmaraTax.
+
 Start the master data clean-up first. It takes the longest and causes most rejected invoices.
 
 ## What are the risks and limits?
@@ -83,6 +87,10 @@ Start the master data clean-up first. It takes the longest and causes most rejec
 - **Audit trail.** Keep the test log, provider confirmations and rejection reports. They are your evidence that the process was controlled from day one.
 
 This article is general guidance, not tax advice. Confirm scope and treatment with your tax adviser.
+
+## UAE Zoho support
+
+Straits Partners works with SME and mid-size firms in the UAE and the wider Gulf on Zoho Books, UAE VAT set-up and e-invoicing readiness. See [Zoho partner in the UAE](/zoho-partner-uae/), or [send us an enquiry](/contact/?service=consulting-implementation) for an e-invoicing readiness check.
 
 Related reading: [Board and investor MIS in Zoho Analytics: one monthly pack for every entity, built from live data](/blogs/zoho-analytics-board-investor-mis-cfo/).
 
