@@ -53,7 +53,7 @@ for (const kind of Object.keys(sets)) {
 }
 
 // Every internal path that exists, for link checking.
-const known = new Set(['/', '/about/', '/services/', '/zoho-products/', '/blogs/', '/careers/', '/careers/zoho-developer/', '/careers/accounts-assistant/', '/careers/accounts-intern/', '/contact/', '/free-n8n-workflows/', '/privacy-policy/', '/blogs/feed.xml', '/requirement-finder/', '/zoho-ai/', '/editorial-policy/', '/zoho-partner-india/']);
+const known = new Set(['/', '/about/', '/services/', '/zoho-products/', '/blogs/', '/careers/', '/careers/zoho-developer/', '/careers/accounts-assistant/', '/careers/accounts-intern/', '/contact/', '/free-n8n-workflows/', '/privacy-policy/', '/blogs/feed.xml', '/requirement-finder/', '/zoho-ai/', '/editorial-policy/', '/zoho-partner-india/', '/zoho-partner-uae/']);
 for (const s of sets.services) known.add(`/services/${s.slug}/`);
 for (const s of sets.products) known.add(`/zoho-products/${s.slug}/`);
 for (const s of sets.articles) known.add(`/blogs/${s.slug}/`);
