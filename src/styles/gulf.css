@@ -308,3 +308,21 @@ html[dir='rtl'] h3 {
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
+
+/* Review 21 Dec 2026. Hero headline: the gradient spanned the whole two-line inline box, so the orange-to-blue midpoint
+   (a grey-brown) fell on "Dubai". Restart it on each line, and blend in OKLCH where supported (no grey midpoint). */
+.hero-gulf h1 .grad {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+@supports (background: linear-gradient(in oklch 90deg, red, blue)) {
+  .hero-gulf h1 .grad {
+    background-image: linear-gradient(in oklch 92deg, var(--action) 0%, #e8590c 30%, var(--blue) 72%, #6d28d9 100%);
+  }
+}
+/* The English team title uses small letter-spaced capitals; Arabic has no capitals, so at that size it read too small. */
+html[dir='rtl'] .hero-team-title {
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  text-transform: none;
+}

@@ -10,7 +10,12 @@ const LANGS: string[] = [...((SITE as unknown as { languages?: readonly string[]
 
 export function organizationNode() {
   const node: Record<string, unknown> = {
-    '@type': ['Organization', 'ProfessionalService'],
+    /**
+     * Organization only, with no address: the Dubai address is a correspondence address (c/o Kothai Consulting FZCO), not
+     * Straits Partners premises. ProfessionalService (a LocalBusiness type) or a PostalAddress here would tell search engines
+     * the firm has a place of business in Dubai. The address stays in visible text, labelled as a correspondence address.
+     */
+    '@type': 'Organization',
     '@id': ORG_ID,
     name: SITE.name,
     /** Arabic spelling of the brand, for entity matching on Arabic queries (structured data only; visible copy keeps the Latin name). */
@@ -21,7 +26,6 @@ export function organizationNode() {
     ...(SITE.email ? { email: SITE.email } : {}),
     ...(SITE.phone.tel ? { telephone: SITE.phone.tel } : {}),
     description: SITE.description,
-    address: { '@type': 'PostalAddress', ...((SITE as { streetAddress?: string }).streetAddress ? { streetAddress: (SITE as { streetAddress?: string }).streetAddress } : {}), ...((SITE as { poBox?: string }).poBox ? { postOfficeBoxNumber: (SITE as { poBox?: string }).poBox } : {}), addressLocality: SITE.headOffice, addressRegion: SITE.region, addressCountry: SITE.countryCode },
     areaServed: SITE.countries.map((c) => ({ '@type': 'Country', name: c.name })),
     knowsAbout: ['Zoho CRM', 'Zoho Books', 'Zoho Inventory', 'Zoho Expense', 'Zoho People', 'Zoho Recruit', 'Zoho SalesIQ', 'Zoho One', 'Zoho Creator', 'Zoho Finance suite', 'Deluge scripting', 'Data migration'],
     memberOf: [

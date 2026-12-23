@@ -186,7 +186,9 @@ for (const [u, { file, doc }] of pages) {
     for (const t of ['Review', 'AggregateRating', 'Offer']) if (find(t).length || JSON.stringify(nodes).includes(`"${t}"`)) err(name, `JSON-LD contains ${t} (not published on the page)`);
     const ldText = JSON.stringify(nodes);
     if (/CISA|CDPSE/.test(ldText) && !ldText.includes('FCA · CISA · CDPSE · CFE')) err(name, 'credential line in JSON-LD is not exactly "FCA · CISA · CDPSE · CFE"');
-    if (u === '/' && !(org && typesOf(org).includes('ProfessionalService'))) err(name, 'home JSON-LD has no ProfessionalService');
+    if (u === '/' && !org) err(name, 'home JSON-LD has no Organization');
+    // The UAE address is correspondence only: the Organization must not claim premises (no LocalBusiness type, no PostalAddress).
+    if (org && (typesOf(org).some((t) => /ProfessionalService|LocalBusiness/.test(t)) || org.address)) err(name, 'Organization JSON-LD claims a place of business (correspondence address only)');
     if (u === '/about/' && !find('AboutPage').length) err(name, 'About page JSON-LD has no AboutPage');
     if (['/blogs/', '/services/', '/zoho-products/'].includes(u)) {
       if (!find('CollectionPage').length) err(name, 'hub JSON-LD has no CollectionPage');
