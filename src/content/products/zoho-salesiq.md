@@ -1,6 +1,6 @@
 ---
 title: Zoho SalesIQ
-seoTitle: Zoho SalesIQ Live Chat Setup for Websites | Straits Partners
+seoTitle: Zoho SalesIQ Live Chat Setup, UAE | Straits Partners
 description: Zoho SalesIQ configured for website live chat, visitor tracking, chatbots and lead hand-off to Zoho CRM, with training and support.
 answer: Zoho SalesIQ is Zoho's live chat and visitor tracking platform for websites, mobile apps and messaging channels. Straits Partners installs the chat widget, designs triggers and chatbot flows, scores and routes leads into Zoho CRM, and trains your team to respond, so website visitors reach a person or a useful bot quickly.
 order: 2
