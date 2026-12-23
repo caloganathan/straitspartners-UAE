@@ -1,0 +1,38 @@
+name: Post-deploy (IndexNow)
+
+# After a merge to main that changes pages, wait for the production build, then tell IndexNow engines (Bing and others)
+# which addresses changed. No SITE_LIVE switch: the site is live, and an unset switch would skip this without a trace.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - '!src/styles/**'
+  workflow_dispatch: # submits the whole sitemap
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # compares this push with the previous main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Wait for the production deploy
+        if: github.event_name == 'push'
+        run: sleep 300
+      - name: Submit the changed addresses
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -n "$BEFORE" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            node scripts/indexnow.mjs --since "$BEFORE"
+          else
+            node scripts/indexnow.mjs
+          fi
