@@ -80,7 +80,7 @@ for (const [kind, list] of Object.entries(sets)) {
     else {
       if (!/ \| Straits Partners$/.test(d.seoTitle)) bad(f, 'seoTitle must end with " | Straits Partners"');
       if ((d.seoTitle.match(/Straits Partners/g) ?? []).length > 1) bad(f, 'seoTitle repeats the brand name');
-      if (d.seoTitle.length > 60) bad(f, `seoTitle is ${d.seoTitle.length} characters (max 60: Google truncates longer titles)`);
+      if (d.seoTitle.length > 59) bad(f, `seoTitle is ${d.seoTitle.length} characters (max 59: the daily search monitor reports 60 as too long)`);
       if (seenTitles.has(d.seoTitle)) bad(f, `duplicate seoTitle with ${seenTitles.get(d.seoTitle)}`);
       seenTitles.set(d.seoTitle, slug);
     }

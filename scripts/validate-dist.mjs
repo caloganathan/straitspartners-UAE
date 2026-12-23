@@ -87,8 +87,8 @@ for (const [u, { file, doc }] of pages) {
   if (h1.length !== 1) err(name, `has ${h1.length} <h1> (must be exactly 1)`);
   const title = doc.querySelector('title')?.text.trim();
   if (!title) err(name, 'missing <title>');
-  // Indexable pages: 60 characters at most, so Google shows the whole title (SEO handoff v2, task 8).
-  else if (title.length > (noindex ? 75 : 60)) err(name, `title is ${title.length} characters (max ${noindex ? 75 : 60})`);
+  // Indexable pages: under 60 characters. The daily search monitor reports 60 as too long.
+  else if (title.length > (noindex ? 75 : 59)) err(name, `title is ${title.length} characters (max ${noindex ? 75 : 59})`);
   const desc = doc.querySelector('meta[name="description"]')?.getAttribute('content');
   if (!desc || desc.length < 50) err(name, 'missing or short meta description');
   if (!noindex) {
