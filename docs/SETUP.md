@@ -97,7 +97,7 @@ The old WordPress site had MonsterInsights installed but no Analytics property c
 
 ## 8. Cut-over
 
-Follow `docs/CUTOVER.md`. After the domain is live, set the repository variable `SITE_LIVE=true` so the nightly and post-deploy workflows start.
+Follow `docs/CUTOVER.md`. After the domain is live, `.github/workflows/post-deploy.yml` sends changed addresses to IndexNow after each merge to `main`. The key file is `public/6c1db991afb2491fe6eb9d41f2b3bbf8.txt` (public by design); do not generate a second one. To resubmit the whole sitemap, run that workflow by hand.
 
 ## 9. Cloudflare challenge and the nightly check
 
