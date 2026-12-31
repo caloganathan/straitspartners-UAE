@@ -62,7 +62,7 @@ Zoho One bundles a wide range of Zoho apps under one licence, so many product up
 - The approval interface change on 15 February 2027 is automatic. Test existing approvals in the new interface before that date.
 - AI features may use model credits or third-party model keys. Confirm what your Zoho One edition includes.
 
-Related reading: [Zoho CRM, November 2026: approval processes for Standard and Professional, Vibe, and a 31 December security deadline](/blogs/zoho-crm-approvals-vibe-tls-deadline/) and [Zoho Desk 2026: blended AI agents, Automation Studio and PII protection for customer service](/blogs/zoho-desk-blended-agents-automation-studio/).
+Related reading: [Zoho CRM, November 2026: approval processes for Standard and Professional, Vibe, and the TLS security deadline](/blogs/zoho-crm-approvals-vibe-tls-deadline/) and [Zoho Desk 2026: blended AI agents, Automation Studio and PII protection for customer service](/blogs/zoho-desk-blended-agents-automation-studio/).
 
 ## How can Straits Partners help?
 
