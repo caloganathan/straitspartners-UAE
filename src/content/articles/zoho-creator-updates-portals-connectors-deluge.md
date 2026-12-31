@@ -63,7 +63,7 @@ Earlier, on 12 October 2026, Creator On-Premise v2.6.3 began blocking internal h
 - Ask Zoho for the security advisory behind the Java fix if your change process needs it.
 - AI coding tools speed up work but do not replace review, and their extensions need the same scrutiny as any other software you install.
 
-Related reading: [Connecting Claude and ChatGPT to Zoho Books and Zoho CRM: what changed in November 2026, and the controls finance needs](/blogs/claude-chatgpt-zoho-books-crm-controls/) and [Zoho CRM, November 2026: approval processes for Standard and Professional, Vibe, and a 31 December security deadline](/blogs/zoho-crm-approvals-vibe-tls-deadline/).
+Related reading: [Connecting Claude and ChatGPT to Zoho Books and Zoho CRM: what changed in November 2026, and the controls finance needs](/blogs/claude-chatgpt-zoho-books-crm-controls/) and [Zoho CRM, November 2026: approval processes for Standard and Professional, Vibe, and the TLS security deadline](/blogs/zoho-crm-approvals-vibe-tls-deadline/).
 
 ## How can Straits Partners help?
 
