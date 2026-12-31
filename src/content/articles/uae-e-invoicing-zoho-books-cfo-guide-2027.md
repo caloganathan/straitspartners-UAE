@@ -100,7 +100,7 @@ Ministerial Decision No. 269 of 2026 amends the list of Excluded Transactions in
 - **Natural persons who are not taxable persons.** Business transactions carried out by a natural person who is not a Taxable Person.
 - **Imports through an import agent.** Transactions relating to the import of goods through an import agent under Article 50 of the VAT Executive Regulation, including the agent's fees for services related to those transactions, but only if all three conditions are met: the customs value of the goods does not exceed AED 1,000, the customs clearance is done by an agent registered for VAT, and the goods are customs-cleared no later than 30 June 2027.
 
-The decision also rewords the financial services exclusion. It now reads as financial services that are exempt from VAT, including cases where they are subject to VAT at the zero rate, under Article 42 of the VAT Executive Regulation. The other exclusions stay: sovereign government activity, certain airline international passenger and goods transport, and transactions within the same Tax Group for 24 months from 1 January 2027.
+The decision also rewords the financial services exclusion. It now reads as financial services that are exempt from VAT, including cases where they are subject to VAT at the zero rate, under Article 42 of the VAT Executive Regulation. The other exclusions stay: sovereign government activity, certain airline international passenger transport, airline goods transport under an airway bill (only for 24 months from the date the system becomes effective), and transactions within the same Tax Group for 24 months from 1 January 2027.
 
 If you tag excluded transactions in Zoho Books, review those tags against the amended list with your tax adviser.
 
